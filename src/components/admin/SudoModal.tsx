@@ -53,7 +53,8 @@ export const SudoModal: React.FC<SudoModalProps> = ({
 
       const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.message || data.error || 'Reautenticación fallida.');
+        const rawMsg = typeof data?.message === 'string' ? data.message : typeof data?.error === 'string' ? data.error : (data?.error?.message || data?.message?.message || 'Reautenticación fallida.');
+        setErrorMsg(String(rawMsg));
       } else if (data.sudoTicket) {
         setPassword('');
         setTotpCode('');
@@ -61,7 +62,7 @@ export const SudoModal: React.FC<SudoModalProps> = ({
         onClose();
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Error de conexión con el servidor.');
+      setErrorMsg(typeof err?.message === 'string' ? err.message : 'Error de conexión con el servidor.');
     } finally {
       setIsSubmitting(false);
     }
@@ -148,7 +149,7 @@ export const SudoModal: React.FC<SudoModalProps> = ({
 
           {errorMsg && (
             <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">
-              {errorMsg}
+              {typeof errorMsg === 'string' ? errorMsg : String((errorMsg as any)?.message || 'Error en la solicitud.')}
             </p>
           )}
 

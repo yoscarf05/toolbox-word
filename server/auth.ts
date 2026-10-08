@@ -139,7 +139,7 @@ export interface Pending2FAChallenge {
 export const pendingChallenges = new Map<string, Pending2FAChallenge>();
 
 // Clean up expired challenges periodically
-setInterval(() => {
+const challengeCleanup = setInterval(() => {
   const now = Date.now();
   for (const [token, challenge] of pendingChallenges.entries()) {
     if (challenge.expiresAt < now) {
@@ -147,6 +147,9 @@ setInterval(() => {
     }
   }
 }, 60000);
+if (typeof challengeCleanup.unref === 'function') {
+  challengeCleanup.unref();
+}
 
 // Verify if Super Admin is present; if not, log notice to run bootstrap script
 export function initializeSuperAdmin() {

@@ -82,16 +82,22 @@ export const UserAuthModals: React.FC<UserAuthModalsProps> = ({ lang, onNavigate
   // Helper to ensure any error is rendered strictly as text, preventing Minified React Error #31
   const renderSafeErrorText = (err: any): string => {
     if (!err) return '';
-    if (typeof err === 'string') return err;
-    if (typeof err === 'object') {
-      if (typeof err.message === 'string') return err.message;
-      if (typeof err.error === 'string') return err.error;
-      if (typeof err.code === 'string') return `Error (${err.code})`;
-      try {
-        return JSON.stringify(err);
-      } catch {
-        return 'Ocurrió un error inesperado.';
+    if (typeof err === 'string') {
+      if (err.includes('A server error has occurred') || err.includes('FUNCTION_INVOCATION')) {
+        return isEs ? 'Error al iniciar sesión. Comprueba tus datos e inténtalo nuevamente.' : 'Login error. Please verify your credentials and try again.';
       }
+      return err;
+    }
+    if (typeof err === 'object') {
+      if (typeof err.message === 'string' && err.message.trim()) {
+        if (err.message.includes('A server error has occurred') || err.message.includes('FUNCTION_INVOCATION')) {
+          return isEs ? 'Error al iniciar sesión. Comprueba tus datos e inténtalo nuevamente.' : 'Login error. Please verify your credentials and try again.';
+        }
+        return err.message;
+      }
+      if (typeof err.error === 'string' && err.error.trim()) return err.error;
+      if (typeof err.code === 'string') return `Error (${err.code})`;
+      return isEs ? 'Error al iniciar sesión. Comprueba tus datos e inténtalo nuevamente.' : 'Login error. Please try again.';
     }
     return String(err);
   };
@@ -335,7 +341,11 @@ export const UserAuthModals: React.FC<UserAuthModalsProps> = ({ lang, onNavigate
           return;
         }
         if (!result.success) {
-          setErrorMsg(result.error || (isEs ? 'Credenciales incorrectas.' : 'Invalid credentials.'));
+          const rawErr = result.error;
+          const displayErr = (typeof rawErr === 'string' && rawErr.trim() && !rawErr.includes('A server error has occurred') && !rawErr.includes('FUNCTION_INVOCATION'))
+            ? rawErr
+            : (isEs ? 'Credenciales incorrectas. Verifica tu correo y contraseña.' : 'Invalid credentials. Please verify your email and password.');
+          setErrorMsg(displayErr);
         } else if (result.requires2FA && result.tempToken) {
           // Super Admin requires 2FA: smoothly switch to TOTP prompt
           setPending2FA({
@@ -351,7 +361,8 @@ export const UserAuthModals: React.FC<UserAuthModalsProps> = ({ lang, onNavigate
         }
       }
     } catch (err: any) {
-      setErrorMsg(err.message || (isEs ? 'Error de conexión.' : 'Connection error.'));
+      const errMsg = typeof err?.message === 'string' && err.message.trim() ? err.message : '';
+      setErrorMsg(errMsg || (isEs ? 'Error al iniciar sesión. Comprueba tus datos e inténtalo nuevamente.' : 'Login error. Please verify your credentials and try again.'));
     } finally {
       setIsSubmitting(false);
     }

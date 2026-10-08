@@ -16,7 +16,7 @@ interface RateLimitBucket {
 const rateLimitStore = new Map<string, RateLimitBucket>();
 
 // Clean up stale rate limit entries every 5 minutes
-setInterval(() => {
+const rateLimitCleanup = setInterval(() => {
   const now = Date.now();
   for (const [key, bucket] of rateLimitStore.entries()) {
     if (bucket.blockedUntil && bucket.blockedUntil < now && now - bucket.firstRequest > 300000) {
@@ -24,6 +24,9 @@ setInterval(() => {
     }
   }
 }, 300000);
+if (typeof rateLimitCleanup.unref === 'function') {
+  rateLimitCleanup.unref();
+}
 
 export function rateLimiter(options: {
   windowMs: number;

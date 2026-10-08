@@ -9,7 +9,7 @@ export const analyticsRouter = express.Router();
 export const activeHeartbeats = new Map<string, { timestamp: number; path: string; isRegistered: boolean }>();
 
 // Clean heartbeats older than 30 minutes
-setInterval(() => {
+const heartbeatCleanup = setInterval(() => {
   const cutoff = Date.now() - 30 * 60 * 1000;
   for (const [key, val] of activeHeartbeats.entries()) {
     if (val.timestamp < cutoff) {
@@ -17,6 +17,9 @@ setInterval(() => {
     }
   }
 }, 60000);
+if (typeof heartbeatCleanup.unref === 'function') {
+  heartbeatCleanup.unref();
+}
 
 function getIpHash(req: Request): string {
   const rawIp = req.ip || (req.headers['x-forwarded-for'] as string) || '127.0.0.1';

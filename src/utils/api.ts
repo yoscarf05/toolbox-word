@@ -69,6 +69,15 @@ export async function safeFetchJson<T = any>(
         extractedMessage = `Error del servidor (${json.code})`;
       }
 
+      // Convert Vercel serverless raw errors into user-friendly messages
+      if (
+        extractedMessage === 'A server error has occurred' ||
+        extractedMessage.includes('FUNCTION_INVOCATION') ||
+        (res.status >= 500 && extractedMessage === 'Ocurrió un error en la solicitud.')
+      ) {
+        extractedMessage = 'Error en el servidor. Por favor inténtalo nuevamente.';
+      }
+
       let extractedError = `Error_${res.status}`;
       if (typeof json?.error === 'string' && json.error.trim()) {
         extractedError = json.error;
