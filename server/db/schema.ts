@@ -137,6 +137,7 @@ export const systemSettings = pgTable('system_settings', {
   sessionTimeoutMinutes: integer('session_timeout_minutes').notNull().default(120),
   maxLoginAttempts: integer('max_login_attempts').notNull().default(5),
   lockoutMinutes: integer('lockout_minutes').notNull().default(15),
+  adConfig: jsonb('ad_config').$type<Record<string, any>>().notNull().default({}),
   updatedAt: bigint('updated_at', { mode: 'number' }).notNull()
 });
 

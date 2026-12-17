@@ -93,13 +93,22 @@ export function parseUserAgent(userAgentHeader = ''): { device: string; browser:
   return { device, browser, os };
 }
 
+const RUNTIME_SIGNING_FALLBACK = crypto.randomBytes(32).toString('hex');
+
+function getSigningSecret(): string {
+  return (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim()) || RUNTIME_SIGNING_FALLBACK;
+}
+
 export function createSession(
   user: UserRecord,
   req: { ip?: string; headers: Record<string, any> }
 ): SessionRecord {
   const id = crypto.randomBytes(32).toString('hex');
-  const ip = req.ip || req.headers['x-forwarded-for'] || '127.0.0.1';
-  const ua = req.headers['user-agent'] || '';
+  const rawForwarded = req.headers?.['x-forwarded-for'];
+  const rawIp = req.ip || (Array.isArray(rawForwarded) ? rawForwarded[0] : rawForwarded) || '127.0.0.1';
+  const ip = String(rawIp).split(',')[0].trim() || '127.0.0.1';
+  const rawUa = req.headers?.['user-agent'] || '';
+  const ua = Array.isArray(rawUa) ? rawUa[0] : String(rawUa);
   const { device, browser, os } = parseUserAgent(ua);
   const now = Date.now();
   const settings = db.getData().settings;
@@ -109,7 +118,7 @@ export function createSession(
     id,
     userId: user.id,
     role: user.role,
-    ip: String(ip).split(',')[0].trim(),
+    ip,
     userAgent: ua.slice(0, 200),
     device,
     browser,
@@ -125,7 +134,7 @@ export function createSession(
   return session;
 }
 
-// Temporary in-memory pending 2FA challenges
+// Temporary in-memory pending 2FA challenges (backed by PostgreSQL auth_challenges for Vercel serverless)
 export interface Pending2FAChallenge {
   tempToken: string;
   userId: string;
@@ -172,21 +181,49 @@ export interface SudoTicket {
 export const sudoTickets = new Map<string, SudoTicket>();
 
 export function createSudoTicket(userId: string, role: UserRole): string {
-  const ticketId = crypto.randomBytes(24).toString('hex');
+  const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
+  const nonce = crypto.randomBytes(12).toString('hex');
+  const payload = Buffer.from(JSON.stringify({ u: userId, r: role, e: expiresAt, n: nonce })).toString('base64url');
+  const sig = crypto.createHmac('sha256', getSigningSecret()).update(payload).digest('base64url');
+  const ticketId = `${payload}.${sig}`;
+
   sudoTickets.set(ticketId, {
     userId,
     role,
-    expiresAt: Date.now() + 5 * 60 * 1000 // 5 minutes
+    expiresAt
   });
   return ticketId;
 }
 
 export function verifySudoTicket(ticketId: string, userId: string): boolean {
   const ticket = sudoTickets.get(ticketId);
-  if (!ticket) return false;
-  if (ticket.userId !== userId || ticket.expiresAt < Date.now()) {
-    sudoTickets.delete(ticketId);
+  if (ticket) {
+    if (ticket.userId !== userId || ticket.expiresAt < Date.now()) {
+      sudoTickets.delete(ticketId);
+      return false;
+    }
+    return true;
+  }
+
+  // Stateless HMAC verification fallback for cross-instance serverless environments
+  const parts = String(ticketId || '').split('.');
+  if (parts.length !== 2) return false;
+  const [payload, sig] = parts;
+  if (!payload || !sig) return false;
+
+  try {
+    const expectedSig = crypto.createHmac('sha256', getSigningSecret()).update(payload).digest('base64url');
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expectedSig);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      return false;
+    }
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf-8'));
+    if (!decoded || decoded.u !== userId || Number(decoded.e) < Date.now()) {
+      return false;
+    }
+    return true;
+  } catch {
     return false;
   }
-  return true;
 }

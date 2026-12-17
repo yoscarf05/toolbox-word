@@ -17,6 +17,12 @@ import { SudoModal } from './SudoModal';
 export const AdminSettings: React.FC = () => {
   const { isSuperAdmin } = useAuth();
   const [adsEnabled, setAdsEnabled] = useState(true);
+  const [adProvider, setAdProvider] = useState<'adsense' | 'ethicalads' | 'carbon' | 'both'>('adsense');
+  const [adsenseClientId, setAdsenseClientId] = useState('ca-pub-1281772257761582');
+  const [adsenseSlotId, setAdsenseSlotId] = useState('');
+  const [ethicalAdsPublisher, setEthicalAdsPublisher] = useState('');
+  const [carbonServeId, setCarbonServeId] = useState('');
+  const [carbonPlacement, setCarbonPlacement] = useState('');
   const [globalBanner, setGlobalBanner] = useState(false);
   const [bannerText, setBannerText] = useState('Nueva actualización: herramientas disponibles con privacidad total.');
   const [authToken, setAuthToken] = useState('');
@@ -43,6 +49,12 @@ export const AdminSettings: React.FC = () => {
         const data = await res.json();
         if (data.settings) {
           setAdsEnabled(data.settings.adsEnabled ?? true);
+          setAdProvider(data.settings.adProvider || 'adsense');
+          setAdsenseClientId(data.settings.adsenseClientId || 'ca-pub-1281772257761582');
+          setAdsenseSlotId(data.settings.adsenseSlotId || '');
+          setEthicalAdsPublisher(data.settings.ethicalAdsPublisher || '');
+          setCarbonServeId(data.settings.carbonServeId || '');
+          setCarbonPlacement(data.settings.carbonPlacement || '');
           setGlobalBanner(data.settings.bannerEnabled ?? data.settings.globalBanner ?? false);
           setBannerText(data.settings.globalBannerText ?? data.settings.bannerText ?? '');
         }
@@ -93,14 +105,22 @@ export const AdminSettings: React.FC = () => {
         headers['x-sudo-ticket'] = activeSudo;
       }
 
+      const payload = {
+        adsEnabled,
+        adProvider,
+        adsenseClientId,
+        adsenseSlotId,
+        ethicalAdsPublisher,
+        carbonServeId,
+        carbonPlacement,
+        bannerEnabled: globalBanner,
+        globalBannerText: bannerText
+      };
+
       const res = await fetch('/api/admin/settings', {
         method: 'PUT',
         headers,
-        body: JSON.stringify({
-          adsEnabled,
-          bannerEnabled: globalBanner,
-          globalBannerText: bannerText
-        })
+        body: JSON.stringify(payload)
       });
 
       const data = await res.json();
@@ -117,6 +137,9 @@ export const AdminSettings: React.FC = () => {
         }
         throw new Error(data.message || data.error || 'Error al guardar la configuración');
       }
+
+      localStorage.setItem('toolbox_ads_active', String(adsEnabled));
+      window.dispatchEvent(new CustomEvent('toolbox:settings-updated', { detail: data.settings || payload }));
 
       setSavedSuccess(true);
       setAuthToken('');
@@ -162,23 +185,28 @@ export const AdminSettings: React.FC = () => {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Monetization & Advertising */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+          <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
                 <DollarSign className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Monetización y Publicidad (Google AdSense)
-                </h3>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Monetización y Anuncios
+                  </h3>
+                  <span className={`text-[11px] font-bold ${adsEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}`}>
+                    · {adsEnabled ? 'Activos' : 'Pausados'}
+                  </span>
+                </div>
                 <p className="text-xs text-slate-500">
-                  Activa o pausa globalmente los bloques publicitarios en toda la aplicación
+                  Activa o desactiva globalmente los anuncios. Si una red aún no muestra anuncios reales, los espacios permanecen ocultos automáticamente.
                 </p>
               </div>
             </div>
 
-            <label className="relative inline-flex items-center cursor-pointer">
+            <label className="relative inline-flex items-center cursor-pointer shrink-0">
               <input
                 type="checkbox"
                 checked={adsEnabled}
@@ -187,6 +215,150 @@ export const AdminSettings: React.FC = () => {
               />
               <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
             </label>
+          </div>
+
+          {adsEnabled && (
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Red publicitaria respetuosa con políticas
+                </label>
+                <select
+                  value={adProvider}
+                  onChange={(e) => setAdProvider(e.target.value as 'adsense' | 'ethicalads' | 'carbon' | 'both')}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="adsense">Google AdSense (Recomendado principal)</option>
+                  <option value="both">Google AdSense + EthicalAds (Complementario sin rastreadores)</option>
+                  <option value="ethicalads">Solo EthicalAds (Privacidad total para herramientas y guías)</option>
+                  <option value="carbon">Solo Carbon Ads (Anuncios minimalistas de productividad/tech)</option>
+                </select>
+              </div>
+
+              {(adProvider === 'adsense' || adProvider === 'both') && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      ID de Editor Google AdSense
+                    </label>
+                    <input
+                      type="text"
+                      value={adsenseClientId}
+                      onChange={(e) => setAdsenseClientId(e.target.value)}
+                      placeholder="ca-pub-1281772257761582"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Slot ID de Bloque Manual (Opcional)
+                    </label>
+                    <input
+                      type="text"
+                      value={adsenseSlotId}
+                      onChange={(e) => setAdsenseSlotId(e.target.value)}
+                      placeholder="Vacío = Anuncios Automáticos"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {(adProvider === 'ethicalads' || adProvider === 'both') && (
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    Publisher ID de EthicalAds (Opcional)
+                  </label>
+                  <input
+                    type="text"
+                    value={ethicalAdsPublisher}
+                    onChange={(e) => setEthicalAdsPublisher(e.target.value)}
+                    placeholder="ej. toolbox-word"
+                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              )}
+
+              {adProvider === 'carbon' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Carbon Serve ID
+                    </label>
+                    <input
+                      type="text"
+                      value={carbonServeId}
+                      onChange={(e) => setCarbonServeId(e.target.value)}
+                      placeholder="ej. CK7I42QE"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Carbon Placement
+                    </label>
+                    <input
+                      type="text"
+                      value={carbonPlacement}
+                      onChange={(e) => setCarbonPlacement(e.target.value)}
+                      placeholder="ej. toolboxwordcom"
+                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Live & Future Advertising Flow Blueprint */}
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Flujo actual y futuro de los anuncios en Toolbox Word
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                <span className="font-bold text-slate-900 dark:text-white block">
+                  1. Control Maestro
+                </span>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {adsEnabled
+                    ? 'Estado: ACTIVADOS. Se autoriza la carga del script oficial cuando el dominio esté listo.'
+                    : 'Estado: PAUSADOS. Se bloquea por completo cualquier bloque o anuncio automático.'}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                <span className="font-bold text-slate-900 dark:text-white block">
+                  2. Sin Recuadros Vacíos
+                </span>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Mientras Google AdSense evalúa el sitio o no envía creatividad real, la página se muestra limpia al 100% sin huecos ni tarjetas vacías.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                <span className="font-bold text-slate-900 dark:text-white block">
+                  3. Ubicación Responsiva
+                </span>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  En móvil/tablet se intercalan entre secciones y al pie de guías; en PC amplio (≥1536px) se suman laterales externos sin tapar botones.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-1">
+                <span className="font-bold text-slate-900 dark:text-white block">
+                  4. Red / Respaldo Activo
+                </span>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {adProvider === 'both'
+                    ? 'Google AdSense como red principal y EthicalAds como respaldo respetuoso de privacidad.'
+                    : adProvider === 'ethicalads'
+                      ? 'EthicalAds activo sin rastreadores invasivos.'
+                      : adProvider === 'carbon'
+                        ? 'Carbon Ads activo en formato minimalista.'
+                        : adsenseSlotId
+                          ? `Google AdSense con bloque manual (${adsenseSlotId}) y anuncios automáticos.`
+                          : 'Google AdSense en modo Anuncios Automáticos (sin bloques manuales vacíos).'}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -306,6 +478,12 @@ export const AdminSettings: React.FC = () => {
         consequences="Afecta el despliegue global de anuncios, banners y directivas de seguridad en tiempo real para todos los visitantes."
         paramsToChange={{
           adsEnabled,
+          adProvider,
+          adsenseClientId,
+          adsenseSlotId,
+          ethicalAdsPublisher,
+          carbonServeId,
+          carbonPlacement,
           bannerEnabled: globalBanner,
           globalBannerText: bannerText
         }}

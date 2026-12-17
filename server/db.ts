@@ -9,6 +9,10 @@ import type {
   AuditLogRecord,
   AdminAlertRecord,
   ChangeRequestRecord,
+  SupportTicketRecord,
+  SupportTicketStatus,
+  SupportReplyRecord,
+  AuthChallengeRecord,
   SystemSettingsRecord,
   DatabaseSchema,
   UserRole,
@@ -60,8 +64,15 @@ class PostgresDatabase {
       auditLogs: [],
       adminAlerts: [],
       changeRequests: [],
+      supportTickets: [],
       settings: {
         adsEnabled: true,
+        adProvider: 'adsense',
+        adsenseClientId: 'ca-pub-1281772257761582',
+        adsenseSlotId: '',
+        ethicalAdsPublisher: '',
+        carbonServeId: '',
+        carbonPlacement: '',
         maintenanceMode: false,
         globalBannerText: 'Nueva actualización: 20 herramientas disponibles 100% privadas.',
         bannerEnabled: false,
@@ -82,9 +93,17 @@ class PostgresDatabase {
       // Check if system settings exist, if not insert defaults
       const settingsRes = await this.pool.query("SELECT * FROM system_settings WHERE id = 'singleton'");
       if (settingsRes.rows.length === 0) {
+        const defaultAdConfig = {
+          adProvider: this.data.settings.adProvider || 'adsense',
+          adsenseClientId: this.data.settings.adsenseClientId || 'ca-pub-1281772257761582',
+          adsenseSlotId: this.data.settings.adsenseSlotId || '',
+          ethicalAdsPublisher: this.data.settings.ethicalAdsPublisher || '',
+          carbonServeId: this.data.settings.carbonServeId || '',
+          carbonPlacement: this.data.settings.carbonPlacement || ''
+        };
         await this.pool.query(
-          `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, updated_at)
-           VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8)
+          `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, ad_config, updated_at)
+           VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8, $9)
            ON CONFLICT (id) DO NOTHING`,
           [
             this.data.settings.adsEnabled,
@@ -94,6 +113,7 @@ class PostgresDatabase {
             this.data.settings.sessionTimeoutMinutes,
             this.data.settings.maxLoginAttempts,
             this.data.settings.lockoutMinutes,
+            JSON.stringify(defaultAdConfig),
             this.data.settings.updatedAt
           ]
         );
@@ -122,15 +142,19 @@ class PostgresDatabase {
       console.log('[POSTGRES-DB] PostgreSQL Database service initialized and ready.');
     } catch (err) {
       console.error('[POSTGRES-DB] Error during PostgreSQL initialization:', err);
-      this.isInitialized = true;
+      this.initPromise = null;
+      throw err;
     }
   }
 
   public async ensureReady(): Promise<void> {
     if (this.isInitialized) return;
-    if (this.initPromise) {
-      await this.initPromise;
+    if (!this.initPromise) {
+      this.initPromise = this.init().catch((err) => {
+        console.error('[POSTGRES-DB] Retry initialization error:', err);
+      });
     }
+    await this.initPromise;
   }
 
   public async syncFromPostgres(): Promise<void> {
@@ -139,8 +163,17 @@ class PostgresDatabase {
       const setRes = await this.pool.query("SELECT * FROM system_settings WHERE id = 'singleton'");
       if (setRes.rows.length > 0) {
         const s = setRes.rows[0];
+        const rawAdCfg = s.ad_config
+          ? (typeof s.ad_config === 'string' ? JSON.parse(s.ad_config) : s.ad_config)
+          : {};
         this.data.settings = {
           adsEnabled: Boolean(s.ads_enabled),
+          adProvider: rawAdCfg.adProvider || 'adsense',
+          adsenseClientId: rawAdCfg.adsenseClientId || 'ca-pub-1281772257761582',
+          adsenseSlotId: rawAdCfg.adsenseSlotId || '',
+          ethicalAdsPublisher: rawAdCfg.ethicalAdsPublisher || '',
+          carbonServeId: rawAdCfg.carbonServeId || '',
+          carbonPlacement: rawAdCfg.carbonPlacement || '',
           maintenanceMode: Boolean(s.maintenance_mode),
           globalBannerText: s.global_banner_text || '',
           bannerEnabled: Boolean(s.banner_enabled),
@@ -274,6 +307,14 @@ class PostgresDatabase {
         userAgent: ev.user_agent || undefined,
         timestamp: Number(ev.timestamp)
       }));
+
+      // 9. Support Tickets
+      try {
+        const stRes = await this.pool.query('SELECT * FROM support_tickets ORDER BY updated_at DESC LIMIT 200');
+        this.data.supportTickets = stRes.rows.map((row: any) => this.mapSupportTicketRow(row));
+      } catch {
+        this.data.supportTickets = this.data.supportTickets || [];
+      }
     } catch (err) {
       console.error('[POSTGRES-DB] Error reading from PostgreSQL tables:', err);
     }
@@ -281,9 +322,17 @@ class PostgresDatabase {
 
   public async importFromData(data: Partial<DatabaseSchema>): Promise<void> {
     if (data.settings) {
+      const adCfg = {
+        adProvider: data.settings.adProvider || 'adsense',
+        adsenseClientId: data.settings.adsenseClientId || 'ca-pub-1281772257761582',
+        adsenseSlotId: data.settings.adsenseSlotId || '',
+        ethicalAdsPublisher: data.settings.ethicalAdsPublisher || '',
+        carbonServeId: data.settings.carbonServeId || '',
+        carbonPlacement: data.settings.carbonPlacement || ''
+      };
       await this.pool.query(
-        `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, updated_at)
-         VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8)
+        `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, ad_config, updated_at)
+         VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8, $9)
          ON CONFLICT (id) DO UPDATE SET
            ads_enabled = EXCLUDED.ads_enabled,
            maintenance_mode = EXCLUDED.maintenance_mode,
@@ -292,6 +341,7 @@ class PostgresDatabase {
            session_timeout_minutes = EXCLUDED.session_timeout_minutes,
            max_login_attempts = EXCLUDED.max_login_attempts,
            lockout_minutes = EXCLUDED.lockout_minutes,
+           ad_config = EXCLUDED.ad_config,
            updated_at = EXCLUDED.updated_at`,
         [
           data.settings.adsEnabled,
@@ -301,6 +351,7 @@ class PostgresDatabase {
           data.settings.sessionTimeoutMinutes,
           data.settings.maxLoginAttempts,
           data.settings.lockoutMinutes,
+          JSON.stringify(adCfg),
           data.settings.updatedAt
         ]
       );
@@ -499,9 +550,17 @@ class PostgresDatabase {
 
     try {
       // 1. Settings
+      const syncedAdCfg = {
+        adProvider: this.data.settings.adProvider || 'adsense',
+        adsenseClientId: this.data.settings.adsenseClientId || 'ca-pub-1281772257761582',
+        adsenseSlotId: this.data.settings.adsenseSlotId || '',
+        ethicalAdsPublisher: this.data.settings.ethicalAdsPublisher || '',
+        carbonServeId: this.data.settings.carbonServeId || '',
+        carbonPlacement: this.data.settings.carbonPlacement || ''
+      };
       await this.pool.query(
-        `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, updated_at)
-         VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8)
+        `INSERT INTO system_settings (id, ads_enabled, maintenance_mode, global_banner_text, banner_enabled, session_timeout_minutes, max_login_attempts, lockout_minutes, ad_config, updated_at)
+         VALUES ('singleton', $1, $2, $3, $4, $5, $6, $7, $8, $9)
          ON CONFLICT (id) DO UPDATE SET
            ads_enabled = EXCLUDED.ads_enabled,
            maintenance_mode = EXCLUDED.maintenance_mode,
@@ -510,6 +569,7 @@ class PostgresDatabase {
            session_timeout_minutes = EXCLUDED.session_timeout_minutes,
            max_login_attempts = EXCLUDED.max_login_attempts,
            lockout_minutes = EXCLUDED.lockout_minutes,
+           ad_config = EXCLUDED.ad_config,
            updated_at = EXCLUDED.updated_at`,
         [
           this.data.settings.adsEnabled,
@@ -519,6 +579,7 @@ class PostgresDatabase {
           this.data.settings.sessionTimeoutMinutes,
           this.data.settings.maxLoginAttempts,
           this.data.settings.lockoutMinutes,
+          JSON.stringify(syncedAdCfg),
           this.data.settings.updatedAt
         ]
       );
@@ -890,6 +951,211 @@ class PostgresDatabase {
     } catch (err) {
       console.error('[POSTGRES-DB] Error querying session from public.sessions:', err);
       return this.data.sessions.find((s) => s.id === id && s.isValid) || null;
+    }
+  }
+
+  public async saveAuthChallenge(challenge: AuthChallengeRecord): Promise<void> {
+    await this.ensureReady();
+    try {
+      await this.pool.query(
+        `INSERT INTO public.auth_challenges (token, user_id, expires_at, setup_mode, secret, recovery_codes, attempts)
+         VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7)
+         ON CONFLICT (token) DO UPDATE SET
+           attempts = EXCLUDED.attempts,
+           expires_at = EXCLUDED.expires_at`,
+        [
+          challenge.token,
+          challenge.userId,
+          challenge.expiresAt,
+          Boolean(challenge.setupMode),
+          challenge.secret || null,
+          JSON.stringify(challenge.recoveryCodes || []),
+          challenge.attempts || 0
+        ]
+      );
+    } catch (err) {
+      console.error('[POSTGRES-DB] Error persisting auth challenge:', err);
+    }
+  }
+
+  public async findAuthChallenge(token: string): Promise<AuthChallengeRecord | null> {
+    await this.ensureReady();
+    try {
+      const res = await this.pool.query(
+        'SELECT * FROM public.auth_challenges WHERE token = $1 LIMIT 1',
+        [token]
+      );
+      if (res.rows.length === 0) return null;
+      const row = res.rows[0];
+      return {
+        token: row.token,
+        userId: row.user_id,
+        expiresAt: Number(row.expires_at),
+        setupMode: Boolean(row.setup_mode),
+        secret: row.secret || undefined,
+        recoveryCodes: typeof row.recovery_codes === 'string' ? JSON.parse(row.recovery_codes) : (row.recovery_codes || []),
+        attempts: Number(row.attempts || 0)
+      };
+    } catch (err) {
+      console.error('[POSTGRES-DB] Error reading auth challenge:', err);
+      return null;
+    }
+  }
+
+  public async deleteAuthChallenge(token: string): Promise<void> {
+    await this.ensureReady();
+    try {
+      await this.pool.query('DELETE FROM public.auth_challenges WHERE token = $1', [token]);
+    } catch (err) {
+      console.error('[POSTGRES-DB] Error deleting auth challenge:', err);
+    }
+  }
+
+  public mapSupportTicketRow(row: any): SupportTicketRecord {
+    return {
+      id: row.id,
+      ticketCode: row.ticket_code,
+      userId: row.user_id || undefined,
+      name: row.name,
+      email: row.email,
+      subject: row.subject,
+      message: row.message,
+      status: (row.status || 'open') as SupportTicketStatus,
+      replies: typeof row.replies === 'string' ? JSON.parse(row.replies) : (row.replies || []),
+      createdAt: Number(row.created_at),
+      updatedAt: Number(row.updated_at)
+    };
+  }
+
+  private async ensureSupportTicketsTable(): Promise<void> {
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS public.support_tickets (
+        id TEXT PRIMARY KEY,
+        ticket_code TEXT NOT NULL UNIQUE,
+        user_id TEXT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        message TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'open',
+        replies JSONB NOT NULL DEFAULT '[]'::jsonb,
+        created_at BIGINT NOT NULL,
+        updated_at BIGINT NOT NULL
+      )
+    `);
+  }
+
+  public async saveSupportTicket(ticket: SupportTicketRecord): Promise<void> {
+    await this.ensureReady();
+    if (!this.data.supportTickets) this.data.supportTickets = [];
+    const idx = this.data.supportTickets.findIndex((t) => t.id === ticket.id);
+    if (idx !== -1) {
+      this.data.supportTickets[idx] = ticket;
+    } else {
+      this.data.supportTickets.unshift(ticket);
+    }
+
+    const params = [
+      ticket.id,
+      ticket.ticketCode,
+      ticket.userId || null,
+      ticket.name,
+      ticket.email,
+      ticket.subject,
+      ticket.message,
+      ticket.status,
+      JSON.stringify(ticket.replies || []),
+      ticket.createdAt,
+      ticket.updatedAt
+    ];
+    const upsertSql = `INSERT INTO public.support_tickets (id, ticket_code, user_id, name, email, subject, message, status, replies, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11)
+       ON CONFLICT (id) DO UPDATE SET
+         status = EXCLUDED.status,
+         replies = EXCLUDED.replies,
+         updated_at = EXCLUDED.updated_at`;
+
+    try {
+      await this.pool.query(upsertSql, params);
+    } catch (err: any) {
+      if (err?.code === '42P01' || err?.message?.includes('does not exist')) {
+        await this.ensureSupportTicketsTable();
+        await this.pool.query(upsertSql, params);
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  public async listSupportTickets(): Promise<SupportTicketRecord[]> {
+    await this.ensureReady();
+    try {
+      const res = await this.pool.query('SELECT * FROM public.support_tickets ORDER BY updated_at DESC LIMIT 300');
+      const mapped = res.rows.map((r: any) => this.mapSupportTicketRow(r));
+      this.data.supportTickets = mapped;
+      return mapped;
+    } catch (err: any) {
+      if (err?.code === '42P01' || err?.message?.includes('does not exist')) {
+        try {
+          await this.ensureSupportTicketsTable();
+          const res = await this.pool.query('SELECT * FROM public.support_tickets ORDER BY updated_at DESC LIMIT 300');
+          const mapped = res.rows.map((r: any) => this.mapSupportTicketRow(r));
+          this.data.supportTickets = mapped;
+          return mapped;
+        } catch (retryErr) {
+          console.error('[POSTGRES-DB] Error listing support tickets after table check:', retryErr);
+        }
+      } else {
+        console.error('[POSTGRES-DB] Error listing support tickets:', err);
+      }
+      return this.data.supportTickets || [];
+    }
+  }
+
+  public async findSupportTicketById(id: string): Promise<SupportTicketRecord | null> {
+    await this.ensureReady();
+    try {
+      const res = await this.pool.query('SELECT * FROM public.support_tickets WHERE id = $1 LIMIT 1', [id]);
+      if (res.rows.length === 0) return null;
+      return this.mapSupportTicketRow(res.rows[0]);
+    } catch {
+      return (this.data.supportTickets || []).find((t) => t.id === id) || null;
+    }
+  }
+
+  public async findSupportTicketByCodeAndEmail(code: string, email: string): Promise<SupportTicketRecord | null> {
+    await this.ensureReady();
+    const cleanCode = code.trim().toUpperCase();
+    const cleanEmail = email.trim().toLowerCase();
+    try {
+      const res = await this.pool.query(
+        'SELECT * FROM public.support_tickets WHERE UPPER(ticket_code) = $1 AND LOWER(email) = $2 LIMIT 1',
+        [cleanCode, cleanEmail]
+      );
+      if (res.rows.length === 0) return null;
+      return this.mapSupportTicketRow(res.rows[0]);
+    } catch {
+      return (
+        (this.data.supportTickets || []).find(
+          (t) => t.ticketCode.toUpperCase() === cleanCode && t.email.toLowerCase() === cleanEmail
+        ) || null
+      );
+    }
+  }
+
+  public async listUserSupportTickets(userId: string, userEmail?: string): Promise<SupportTicketRecord[]> {
+    await this.ensureReady();
+    try {
+      const cleanEmail = userEmail ? userEmail.trim().toLowerCase() : '';
+      const res = await this.pool.query(
+        'SELECT * FROM public.support_tickets WHERE user_id = $1 OR ($2 <> \'\' AND LOWER(email) = $2) ORDER BY updated_at DESC LIMIT 100',
+        [userId, cleanEmail]
+      );
+      return res.rows.map((r: any) => this.mapSupportTicketRow(r));
+    } catch {
+      return (this.data.supportTickets || []).filter(
+        (t) => t.userId === userId || (userEmail && t.email.toLowerCase() === userEmail.toLowerCase())
+      );
     }
   }
 }

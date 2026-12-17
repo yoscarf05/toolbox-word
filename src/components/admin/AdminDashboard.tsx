@@ -12,8 +12,11 @@ import {
   ArrowDownRight,
   Zap,
   BarChart3,
-  Server
+  Server,
+  DollarSign,
+  ArrowRight
 } from 'lucide-react';
+import { fetchPublicAdConfig, type PublicAdConfig } from '../AdComponents';
 
 interface TelemetryData {
   usersNow: number;
@@ -62,6 +65,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const dailyTrends = overview?.dailyTrends || [];
   const maxTrendVisits = Math.max(...dailyTrends.map((d) => d.visits), 1);
   const maxTrendConv = Math.max(...dailyTrends.map((d) => d.conversions), 1);
+  const [adConfig, setAdConfig] = React.useState<PublicAdConfig | null>(null);
+
+  React.useEffect(() => {
+    fetchPublicAdConfig().then(setAdConfig).catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -217,6 +225,44 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Monetization & Ad Flow Quick Control Card */}
+      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3.5">
+          <div className={`p-3 rounded-xl shrink-0 ${
+            adConfig?.adsEnabled
+              ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+          }`}>
+            <DollarSign className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Estado de Publicidad y Flujo de Anuncios
+              </h3>
+              <span className={`text-xs font-bold ${
+                adConfig?.adsEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'
+              }`}>
+                · {adConfig?.adsEnabled ? 'Activados' : 'Pausados'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              {adConfig?.adsEnabled
+                ? `Red activa: ${adConfig.adProvider === 'both' ? 'Google AdSense + EthicalAds' : adConfig.adProvider === 'ethicalads' ? 'EthicalAds' : adConfig.adProvider === 'carbon' ? 'Carbon Ads' : 'Google AdSense'}. Si aún no hay anuncios aprobados o cargados, los espacios permanecen ocultos automáticamente.`
+                : 'Los anuncios están desactivados globalmente. Ningún bloque publicitario se muestra en el sitio.'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => onNavigateTab('settings')}
+          className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+        >
+          <span>Activar / Desactivar y Ver Flujo</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
 
       {/* 7-Day Trend Chart & Leaderboard Section */}

@@ -10,6 +10,7 @@ import { AdminSessions } from './admin/AdminSessions';
 import { AdminReports } from './admin/AdminReports';
 import { AdminSettings } from './admin/AdminSettings';
 import { AdminChangeRequests } from './admin/AdminChangeRequests';
+import { AdminSupport } from './admin/AdminSupport';
 import { 
   Shield, 
   LayoutDashboard, 
@@ -24,7 +25,8 @@ import {
   Lock,
   LogOut,
   ShieldCheck,
-  RefreshCw
+  RefreshCw,
+  MessageSquare
 } from 'lucide-react';
 
 interface AdminPageProps {
@@ -48,6 +50,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
   const [overview, setOverview] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [pendingRequestsCount, setPendingRequestsCount] = useState<number>(0);
+  const [openTicketsCount, setOpenTicketsCount] = useState<number>(0);
 
   // Poll real-time telemetry and pending change requests from server
   const fetchTelemetry = useCallback(async () => {
@@ -70,14 +73,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
   const fetchPendingRequestsCount = useCallback(async () => {
     if (!isAdmin) return;
     try {
-      const res = await fetch('/api/admin/change-requests/pending-count', {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('toolbox_token') || ''}`
-        }
-      });
-      if (res.ok) {
-        const data = await res.json();
+      const token = localStorage.getItem('toolbox_token') || '';
+      const [reqRes, supportRes] = await Promise.all([
+        fetch('/api/admin/change-requests/pending-count', {
+          headers: { Authorization: `Bearer ${token}` }
+        }),
+        fetch('/api/admin/support/tickets', {
+          headers: { Authorization: `Bearer ${token}` }
+        })
+      ]);
+      if (reqRes.ok) {
+        const data = await reqRes.json();
         setPendingRequestsCount(data.pendingCount || 0);
+      }
+      if (supportRes.ok) {
+        const sData = await supportRes.json();
+        setOpenTicketsCount(sData.openCount || 0);
       }
     } catch (err) {
       console.error(err);
@@ -204,6 +215,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
 
   const navTabs = [
     { id: 'dashboard', label: 'Panel General', icon: LayoutDashboard },
+    { id: 'support', label: 'Mensajes y Soporte', icon: MessageSquare, badge: openTicketsCount > 0 ? openTicketsCount : undefined },
     { id: 'change-requests', label: 'Autorizaciones Críticas', icon: ShieldCheck, badge: pendingRequestsCount > 0 ? pendingRequestsCount : undefined },
     { id: 'users', label: 'Usuarios y Cuentas', icon: Users },
     { id: 'tools', label: 'Telemetría Herramientas', icon: Wrench },
@@ -211,7 +223,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
     { id: 'audit', label: 'Registro de Auditoría', icon: FileText },
     { id: 'sessions', label: 'Sesiones y 2FA', icon: Laptop },
     { id: 'reports', label: 'Informes Semanales', icon: FileSpreadsheet },
-    { id: 'settings', label: 'Configuración', icon: Sliders }
+    { id: 'settings', label: 'Anuncios y Config.', icon: Sliders }
   ];
 
   return (
@@ -268,7 +280,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
       </div>
 
       {/* Navigation Tabs Bar */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-200 dark:border-slate-800">
         {navTabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -311,6 +323,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ lang, onNavigate }) => {
             onNavigateTab={(tabId) => setActiveTab(tabId)}
           />
         )}
+
+        {activeTab === 'support' && <AdminSupport onCountChange={setOpenTicketsCount} />}
 
         {activeTab === 'change-requests' && <AdminChangeRequests />}
 

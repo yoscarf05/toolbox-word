@@ -2,8 +2,9 @@ import React, { useState, useMemo } from 'react';
 import { Language } from '../types';
 import { GUIDES, GUIDE_CATEGORIES } from '../data/guides';
 import { TOOLS } from '../data/tools';
-import { Search, BookOpen, Clock, ArrowRight, Sparkles, Filter, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Search, BookOpen, Clock, ArrowRight, Filter, ChevronRight } from 'lucide-react';
 import { BannerAd } from './AdComponents';
+import { getGuideArtworkMeta } from './GuideVisualReference';
 
 interface GuidesCatalogPageProps {
   lang: Language;
@@ -57,8 +58,8 @@ export const GuidesCatalogPage: React.FC<GuidesCatalogPageProps> = ({
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
         
         <div className="max-w-3xl space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
-            <BookOpen className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 text-blue-300 text-xs font-bold uppercase tracking-widest">
+            <BookOpen className="w-4 h-4" />
             <span>{lang === 'es' ? 'Guías y tutoriales prácticos paso a paso' : 'Step-by-step practical guides & tutorials'}</span>
           </div>
 
@@ -92,7 +93,7 @@ export const GuidesCatalogPage: React.FC<GuidesCatalogPageProps> = ({
         </div>
       </div>
 
-      {/* Category Pills Filter */}
+      {/* Category Filter */}
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <Filter className="w-4 h-4" />
@@ -123,10 +124,10 @@ export const GuidesCatalogPage: React.FC<GuidesCatalogPageProps> = ({
       {/* Guides Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between text-xs text-slate-500 font-medium pb-2 border-b border-slate-100 dark:border-slate-800">
-          <span>
+          <span className="tabular-nums">
             {lang === 'es'
-              ? 'Guías y tutoriales disponibles'
-              : 'Available guides and tutorials'}
+              ? `${filteredGuides.length} guías y tutoriales disponibles`
+              : `${filteredGuides.length} available guides and tutorials`}
           </span>
           {searchQuery && (
             <button
@@ -154,7 +155,7 @@ export const GuidesCatalogPage: React.FC<GuidesCatalogPageProps> = ({
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold cursor-pointer"
             >
               {lang === 'es' ? 'Ver todas las guías' : 'View all guides'}
             </button>
@@ -165,37 +166,54 @@ export const GuidesCatalogPage: React.FC<GuidesCatalogPageProps> = ({
               const relatedTool = guide.relatedToolId
                 ? TOOLS.find((t) => t.id === guide.relatedToolId || t.slug === guide.relatedToolId)
                 : null;
+              const artwork = getGuideArtworkMeta(guide);
 
               return (
                 <article
                   key={guide.slug}
                   onClick={() => onNavigate(`/guide/${guide.slug}`)}
-                  className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                  className="group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-lg transition-all duration-200 cursor-pointer overflow-hidden"
                 >
-                  <div className="space-y-3">
-                    {/* Meta info */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                        {guide.category}
-                      </span>
-                      <span className="flex items-center gap-1 text-xs text-slate-400">
-                        <Clock className="w-3.5 h-3.5" />
-                        {guide.readTime || '4 min'}
-                      </span>
+                  <div>
+                    {/* Visual Reference Header Artwork */}
+                    <div className="h-32 w-full bg-slate-100 dark:bg-slate-950 relative overflow-hidden">
+                      <img
+                        src={artwork.image}
+                        alt={guide.title[lang] || guide.title.es}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent flex items-end p-3.5">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200">
+                          {artwork.badgeLeft} → {artwork.badgeRight}
+                        </span>
+                      </div>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug line-clamp-2">
-                      {guide.title[lang] || guide.title.es}
-                    </h3>
+                    <div className="p-6 pb-3 space-y-2.5">
+                      {/* Unboxed Meta info */}
+                      <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 tabular-nums">
+                        <span className="text-blue-600 dark:text-blue-400">{guide.category}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1 font-medium normal-case">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          {guide.readTime || '4 min'}
+                        </span>
+                      </div>
 
-                    {/* Summary */}
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">
-                      {guide.summary[lang] || guide.summary.es}
-                    </p>
+                      {/* Title */}
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug line-clamp-2">
+                        {guide.title[lang] || guide.title.es}
+                      </h3>
+
+                      {/* Summary */}
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">
+                        {guide.summary[lang] || guide.summary.es}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
+                  <div className="px-6 py-4 mt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
                     <span className="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                       <span>{lang === 'es' ? 'Leer tutorial completo' : 'Read full tutorial'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

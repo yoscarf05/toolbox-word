@@ -129,8 +129,16 @@ export interface ChangeRequestRecord {
   };
 }
 
+export type AdProvider = 'adsense' | 'ethicalads' | 'carbon' | 'both';
+
 export interface SystemSettingsRecord {
   adsEnabled: boolean;
+  adProvider?: AdProvider;
+  adsenseClientId?: string;
+  adsenseSlotId?: string;
+  ethicalAdsPublisher?: string;
+  carbonServeId?: string;
+  carbonPlacement?: string;
   maintenanceMode: boolean;
   globalBannerText: string;
   bannerEnabled: boolean;
@@ -152,6 +160,40 @@ export interface FeedbackRecord {
   createdAt: number;
 }
 
+export interface SupportReplyRecord {
+  id: string;
+  senderRole: 'user' | 'support';
+  senderName: string;
+  message: string;
+  createdAt: number;
+}
+
+export type SupportTicketStatus = 'open' | 'in_progress' | 'answered' | 'closed';
+
+export interface SupportTicketRecord {
+  id: string;
+  ticketCode: string;
+  userId?: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: SupportTicketStatus;
+  replies: SupportReplyRecord[];
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface AuthChallengeRecord {
+  token: string;
+  userId: string;
+  expiresAt: number;
+  setupMode: boolean;
+  secret?: string;
+  recoveryCodes?: string[];
+  attempts: number;
+}
+
 export interface DatabaseSchema {
   users: UserRecord[];
   sessions: SessionRecord[];
@@ -160,5 +202,6 @@ export interface DatabaseSchema {
   auditLogs: AuditLogRecord[];
   adminAlerts: AdminAlertRecord[];
   changeRequests: ChangeRequestRecord[];
+  supportTickets: SupportTicketRecord[];
   settings: SystemSettingsRecord;
 }

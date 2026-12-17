@@ -204,7 +204,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         body: JSON.stringify({ email, password })
       });
 
-      if (res.data?.needsBootstrap) {
+      if (res.data?.needsBootstrap === true && res.ok) {
         setNeedsBootstrap(true);
         return {
           success: false,
@@ -216,8 +216,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!res.ok) {
         return {
           success: false,
-          needsBootstrap: res.data?.needsBootstrap || false,
-          error: res.message || 'Error al iniciar sesión'
+          needsBootstrap: res.data?.needsBootstrap === true,
+          error: res.message || (res.status >= 500 ? 'Error temporal conectando con la base de datos. Intenta de nuevo.' : 'Error al iniciar sesión')
         };
       }
 

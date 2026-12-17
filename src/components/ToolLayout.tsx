@@ -3,6 +3,7 @@ import { Language, ToolDefinition } from '../types';
 import { getTranslation } from '../i18n';
 import { getToolBySlug } from '../data/tools';
 import { TopAd, BottomAd } from './AdComponents';
+import { ToolVisualGuide } from './ToolVisualGuide';
 import { 
   ShieldCheck, 
   ChevronDown, 
@@ -50,7 +51,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         {/* Breadcrumb & Navigation Bar */}
         <div className="flex items-center justify-between gap-4 mb-6">
           <button
-            onClick={() => onNavigate('#/')}
+            onClick={() => onNavigate('/')}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -126,6 +127,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                 {getTranslation(lang, 'howToUse')}
               </h2>
             </div>
+
+            <ToolVisualGuide tool={tool} lang={lang} />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {tool.steps.map((s) => (
@@ -221,7 +224,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               {relatedTools.map((rel) => (
                 <button
                   key={rel.id}
-                  onClick={() => onNavigate(`#/tools/${rel.slug}`)}
+                  onClick={() => onNavigate(`/tool/${rel.slug}`)}
                   className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 hover:shadow-md transition-all text-left group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-2">

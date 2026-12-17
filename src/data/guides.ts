@@ -541,21 +541,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Configura márgenes y papel estándar",
+        "desc": "Aplica tamaño Carta o A4 con márgenes de 2.54 cm en todos los lados desde Disposición > Márgenes."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Define estilos de título jerárquicos",
+        "desc": "Usa Título 1 para capítulos, Título 2 para subtemas y Normal con interlineado 1.5 o doble."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Separa preliminares con saltos de sección",
+        "desc": "Inserta Salto de sección (Página siguiente) entre portada, índice y capítulo 1 para numerar por separado."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo dar formato profesional a una tesis en Microsoft Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to format a university thesis professionally in Microsoft Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Reglas base de maquetación académica en Word\nAntes de escribir el primer capítulo, configura la plantilla global para evitar desajustes al superar las 80 páginas.\n\n### Configuración recomendada de página y tipografía\n- **Tipografía legible**: Times New Roman 12 pt, Arial 11 pt o Calibri 11 pt según el reglamento de tu universidad.\n- **Párrafos y sangría**: Interlineado de 1.5 o 2.0 líneas con sangría de primera línea de 1.27 cm (especialmente en normas APA 7).\n- **Uso estricto de Estilos**: Nunca cambies manualmente el tamaño de cada título; modifica el estilo **Título 1** y **Título 2** para que el índice automático y la navegación funcionen al instante.\n\n### Cómo evitar que las tablas e imágenes salten de página\nActiva la opción **Conservar con el siguiente** en las propiedades de párrafo de cada título para impedir que un encabezado quede huérfano al final de una hoja.",
+      "en": "## Core academic layout rules in Word\nConfigure global styles before drafting chapters so long manuscripts remain consistent.\n\n### Recommended page and typography settings\n- **Readable fonts**: Use Times New Roman 12 pt, Arial 11 pt, or Calibri 11 pt.\n- **Line spacing and indentation**: Apply 1.5 or 2.0 line spacing with a 0.5-inch (1.27 cm) first-line indent.\n- **Use built-in Heading Styles**: Always use Heading 1 and Heading 2 so automatic tables of contents update in one click."
     }
   },
   {
@@ -582,21 +582,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Inserta un salto de sección",
+        "desc": "Coloca el cursor al final de la hoja anterior al Capítulo 1 y ve a Disposición > Saltos > Página siguiente."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Desvincula el pie de página",
+        "desc": "Haz doble clic en el pie de la nueva sección y desactiva 'Vincular a la anterior' en la cinta superior."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Reinicia la numeración en 1",
+        "desc": "Ve a Número de página > Formato del número de página y elige 'Iniciar en: 1'."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo numerar páginas a partir de una sección específica en Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to start page numbering from a specific page in Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué fallan los números de página en portadas\nPor defecto, Word trata todo el documento como una sola sección continua: si borras el número en la portada sin crear secciones, desaparece en todo el archivo.\n\n### Paso a paso exacto sin errores\n1. Activa el botón **Mostrar todo (¶)** en la pestaña Inicio para ver dónde están tus saltos ocultos.\n2. Al final de la página previa al contenido numerado, inserta **Disposición > Saltos > Saltos de sección > Página siguiente**.\n3. Haz doble clic en el pie de página del inicio de la nueva sección y desmarca **Vincular a la anterior**.\n4. Inserta el **Número de página** y en **Formato del número de página** selecciona **Iniciar en 1**.\n5. Finalmente, regresa a la sección de portada y borra cualquier número anterior sin afectar al cuerpo del trabajo.",
+      "en": "## Why page numbers appear on title pages\nBy default, Word links all headers and footers across a document.\n\n### Exact workflow\n1. Turn on formatting marks (`¶`) and place the cursor at the end of the page before Chapter 1.\n2. Go to **Layout > Breaks > Next Page** under Section Breaks.\n3. Double-click the footer in the new section and disable **Link to Previous**.\n4. Insert your page number and set **Format Page Numbers > Start at 1**."
     }
   },
   {
@@ -623,21 +623,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Etiqueta tus encabezados con Estilos",
+        "desc": "Aplica Título 1 a capítulos principales y Título 2/3 a subtítulos desde la pestaña Inicio."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Inserta la Tabla de contenido",
+        "desc": "Coloca el cursor en la hoja del índice y ve a Referencias > Tabla de contenido > Tabla automática."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Actualiza antes de exportar",
+        "desc": "Haz clic derecho sobre el índice y elige 'Actualizar campos > Actualizar toda la tabla'."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear una tabla de contenido o índice automático en Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create an automatic table of contents in Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Índices automáticos sin escribir números a mano\nEscribir puntos suspensivos y números de página manualmente garantiza errores en cuanto agregas un párrafo nuevo.\n\n### Reglas para un índice impecable\n- **Jerarquía de hasta 3 niveles**: Usa `Título 1` para capítulos, `Título 2` para secciones y `Título 3` para subapartados.\n- **Actualización en 2 segundos**: Si editaste el documento, selecciona el índice y pulsa **Actualizar toda la tabla** (no solo los números de página) para incorporar títulos nuevos o renombrados.\n- **Conversión a PDF**: Antes de convertir tu Word a PDF, actualiza una última vez todos los campos (`Ctrl + E` y luego `F9` en Windows) para asegurar enlaces clicables.",
+      "en": "## Automated tables of contents without manual dots\nTyping page numbers by hand breaks as soon as text shifts.\n\n### Best practices\n- Assign `Heading 1`, `Heading 2`, and `Heading 3` consistently.\n- Insert via **References > Table of Contents**.\n- Always run **Update Entire Table** right before exporting to PDF."
     }
   },
   {
@@ -664,21 +664,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Optimiza las fotos antes de insertarlas",
+        "desc": "Reduce imágenes pesadas de cámara a 1200 px o comprímelas localmente antes de pegarlas en Word."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa la compresión integrada de Word",
+        "desc": "Haz clic en cualquier imagen > Formato de imagen > Comprimir imágenes y desmarca 'Aplicar solo a esta imagen'."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Elige resolución Web (150 ppp)",
+        "desc": "Selecciona 150 ppp para envío digital o 220 ppp para impresión y elimina áreas recortadas."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo reducir el peso de un documento Word con muchas imágenes es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to reduce the file size of a Word document with images is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué un archivo Word de 10 páginas llega a pesar 40 MB\nInsertar fotografías tomadas desde un teléfono o cámara de 12 megapíxeles incrusta varios megabytes sin comprimir por cada imagen, además de guardar las zonas que recortaste.\n\n### Tres medidas inmediatas de ahorro\n1. **Pre-comprime tus imágenes**: Pasa las capturas o fotografías por el compresor de imágenes local de Toolbox Word antes de arrastrarlas al documento.\n2. **Comprime dentro de Word**: Selecciona una foto, abre **Formato de imagen > Comprimir imágenes**, desmarca **Aplicar solo a esta imagen**, activa **Eliminar las áreas recortadas** y elige **Web (150 ppp)**.\n3. **Evita copiar y pegar desde portapapeles BMP**: Guarda la imagen como JPG o PNG y usa **Insertar > Imágenes**.",
+      "en": "## Why a short Word document balloons to 40 MB\nPasting raw smartphone photos embeds huge uncompressed bitmaps and cropped pixel data.\n\n### Fast size reduction\n1. Pre-optimize images to 1200 px width before inserting.\n2. In Word, use **Picture Format > Compress Pictures**, uncheck **Apply only to this picture**, check **Delete cropped areas**, and pick **150 ppi**."
     }
   },
   {
@@ -705,21 +705,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Revisa Documentos no guardados",
+        "desc": "Abre Word > Archivo > Información > Administrar documento > Recuperar documentos no guardados."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Busca archivos .asd en caché local",
+        "desc": "Explora la carpeta AppData\\Roaming\\Microsoft\\Word en Windows o AutoRecovery en Mac."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Guarda inmediatamente como .docx",
+        "desc": "Si aparece el borrador en la barra superior amarilla, pulsa 'Guardar como' en una carpeta segura."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo recuperar un documento Word no guardado o cerrado por error es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to recover an unsaved or accidentally closed Word document is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Qué hacer en los primeros 60 segundos tras un cierre inesperado\nNo reinicies el sistema ni borres archivos temporales de inmediato. Microsoft Word guarda instantáneas de Autorrecuperación cada 10 minutos por defecto.\n\n### Rutas de rescate efectivas\n- **Desde el menú de Word**: Ve a **Archivo > Abrir > Recuperar documentos no guardados** (botón inferior) para listar archivos `.asd`.\n- **Historial de versiones (OneDrive/SharePoint)**: Si guardaste el archivo alguna vez en la nube, abre **Archivo > Información > Historial de versiones**.\n- **Prevención definitiva**: Reduce el intervalo en **Opciones > Guardar > Guardar información de Autorrecuperación cada 2 minutos**.",
+      "en": "## First steps after an accidental close\nDo not clear temporary folders. Word stores AutoRecovery `.asd` snapshots periodically.\n\n### Recovery paths\n- Open **File > Info > Manage Document > Recover Unsaved Documents**.\n- Check **Version History** if the file was synced to OneDrive.\n- Lower the AutoRecovery interval to 2 minutes in **Options > Save**."
     }
   },
   {
@@ -746,21 +746,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Prepara la tabla de datos en Excel",
+        "desc": "Crea columnas claras en la primera fila (Nombre, Correo, Código, Monto) sin celdas combinadas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Vincula la lista en Word",
+        "desc": "Ve a Correspondencia > Seleccionar destinatarios > Usar una lista existente y elige tu archivo Excel."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Inserta campos y genera PDF o cartas",
+        "desc": "Usa 'Insertar campo combinado' en la plantilla y finaliza con 'Finalizar y combinar'."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nGuía de combinación de correspondencia en Microsoft Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nGuide to mail merge in Microsoft Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Automatiza diplomas, contratos o recibos personalizados\nLa combinación de correspondencia toma una plantilla única en Word y la rellena automáticamente con cientos de filas desde Excel.\n\n### Claves para evitar errores de formato\n- **Primera fila limpia**: Los nombres de columna de Excel (`Nombre_Completo`, `Fecha`, `Monto`) no deben tener filas vacías arriba.\n- **Previsualiza antes de emitir**: Activa **Vista previa de resultados** en la pestaña Correspondencia para comprobar tildes, fechas y separadores de miles.\n- **Exporta lotes ordenados**: Si necesitas entregar certificados individuales, exporta y luego divide el PDF generado por rangos de páginas.",
+      "en": "## Automate personalized certificates, letters, and invoices\nMail Merge connects a single Word template with structured rows from an Excel sheet.\n\n### Avoiding common pitfalls\n- Keep column headers on Row 1 with no merged cells.\n- Use **Preview Results** to verify dates and accents before running **Finish & Merge**."
     }
   },
   {
@@ -787,21 +787,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Incrusta las fuentes en el .docx",
+        "desc": "En Word ve a Opciones > Guardar y marca 'Incrustar fuentes en el archivo' si usaste tipografías externas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Revisa saltos de página y márgenes",
+        "desc": "Activa el modo Vista > Varias páginas para verificar que ningún cuadro de texto quede cortado."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Exporta usando renderizado vectorial",
+        "desc": "Usa nuestra herramienta local Word a PDF o Archivo > Exportar > Crear documento PDF/XPS."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo convertir Word a PDF sin desconfigurar fuentes ni márgenes es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to export Word to PDF without losing fonts or layouts is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué se descuadra un Word al abrirlo en otra computadora\nSi utilizaste una fuente descargada que no está instalada en el equipo destino o envías el `.docx` directo, el programa sustituye la tipografía y cambia la altura de las líneas, corriendo toda la paginación.\n\n### Solución definitiva antes de enviar\n1. **Convierte siempre a PDF para entregas finales**: El PDF congela posiciones exactas de márgenes, tablas y saltos de página.\n2. **Incrusta fuentes personalizadas**: Activa **Archivo > Opciones > Guardar > Incrustar fuentes en el archivo**.\n3. **Evita usar la barra espaciadora para alinear**: Emplea tabuladores, columnas o tablas sin bordes.",
+      "en": "## Why Word layouts shift on another computer\nMissing fonts cause automatic font substitution, changing line heights and page breaks.\n\n### Permanent fix\n1. Always distribute final versions as PDF.\n2. Enable **Embed fonts in the file** under Word Save Options.\n3. Replace manual spacebar alignment with tabs or borderless tables."
     }
   },
   {
@@ -828,21 +828,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Activa Control de cambios",
+        "desc": "Ve a la pestaña Revisar y pulsa 'Control de cambios' (o Ctrl+Mayús+E) antes de editar."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Agrega comentarios contextuales",
+        "desc": "Selecciona una frase y pulsa 'Nuevo comentario' para explicar el motivo de la corrección."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Acepta o rechaza al finalizar",
+        "desc": "Usa el panel de Revisión para aprobar cambios uno por uno y limpiar el documento final."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo utilizar el Control de Cambios en Word para revisiones colaborativas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to use Track Changes in Word for collaborative document review is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Edita contratos y borradores sin perder el texto original\nEl Control de cambios registra cada palabra añadida, borrada o movida con un color distinto por revisor y fecha.\n\n### Modo práctico de trabajo en equipo\n- **Revisiones simples vs. Todas las revisiones**: Usa *Revisiones simples* para leer con comodidad mostrando solo una barra vertical en el margen, o *Todas las revisiones* para inspeccionar tachados exactos.\n- **Comparación automática de dos versiones**: Si alguien editó sin activar el control, usa **Revisar > Comparar** (o la herramienta Comparar Textos de Toolbox Word) para resaltar diferencias al instante.\n- **Limpieza antes de publicar**: Acepta todos los cambios y elimina comentarios resueltos antes de entregar el documento.",
+      "en": "## Edit drafts cleanly without losing original wording\nTrack Changes logs every insertion, deletion, and comment per reviewer.\n\n### Collaboration tips\n- Switch between **Simple Markup** for clean reading and **All Markup** for detailed audit.\n- Before publishing, run **Accept All Changes** and delete resolved comments."
     }
   },
   {
@@ -869,21 +869,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Domina navegación y selección rápida",
+        "desc": "Usa Ctrl+Flecha para saltar entre palabras y Ctrl+Mayús+Flecha para seleccionar frases exactas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aplica formato sin soltar el teclado",
+        "desc": "Ctrl+N (Negrita), Ctrl+K (Cursiva), Ctrl+T (Centrar) y Ctrl+1/2 para interlineado."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Inserta saltos y busca con precisión",
+        "desc": "Ctrl+Enter inserta un salto de página limpio y Ctrl+L abre Buscar y Reemplazar."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\n25 atajos de teclado esenciales para duplicar tu productividad en Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\n25 essential keyboard shortcuts to double your productivity in Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Los atajos que realmente ahorran horas cada semana\nLevantar la mano hacia el ratón cientos de veces al día fragmenta la concentración. Memoriza estos grupos en español (Windows; en Mac sustituye `Ctrl` por `Cmd`):\n\n### Edición y selección veloz\n- **Ctrl + Retroceso**: Borra la palabra completa a la izquierda del cursor.\n- **Ctrl + Flecha Izquierda / Derecha**: Salta palabra por palabra.\n- **Mayús + F3**: Alterna entre MAYÚSCULAS, minúsculas y Tipo Oración.\n\n### Estructura y formato rápido\n- **Ctrl + Enter**: Inserta un salto de página real (no uses Enter 10 veces).\n- **Ctrl + Mayús + C / V**: Copia y pega únicamente el formato del texto.\n- **Ctrl + Z / Ctrl + Y**: Deshace o rehace el último cambio.\n- **Ctrl + G**: Guarda cambios al instante.",
+      "en": "## Keyboard shortcuts that actually save hours\nMinimize mouse travel during long writing sessions (replace `Ctrl` with `Cmd` on macOS):\n\n- **Ctrl + Backspace**: Delete whole word left.\n- **Shift + F3**: Cycle uppercase, lowercase, and Title Case.\n- **Ctrl + Enter**: Insert a clean page break.\n- **Ctrl + Shift + C / V**: Copy and paste formatting only."
     }
   },
   {
@@ -910,21 +910,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Localiza el identificador DOI completo",
+        "desc": "Copia el código (ej. 10.1037/amp0000722) o la URL completa desde el encabezado del paper."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aplica el formato URL estándar de APA 7",
+        "desc": "Escríbelo siempre como enlace completo https://doi.org/10.xxxx sin punto final después del enlace."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Incluye volumen, número y páginas",
+        "desc": "Pon el nombre de la revista y el volumen en cursiva, seguido del número entre paréntesis sin espacio."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar artículos de revistas científicas con código DOI en APA 7 es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite scientific journal articles with DOI in APA 7 is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Estructura oficial de un artículo con DOI en APA 7\nEn la séptima edición de APA ya no se escribe `doi:` ni `Recuperado de` antes del enlace. El DOI debe presentarse siempre como hipervínculo activo.\n\n### Plantilla exacta y ejemplo real\n- **Fórmula**: Apellido, N., & Apellido, N. (Año). Título del artículo en minúsculas salvo primera letra y nombres propios. *Nombre de la Revista*, *volumen*(número), página inicial–página final. https://doi.org/xxxxx\n- **Ejemplo**: Pérez, L., & Gómez, M. (2024). Impacto del aprendizaje híbrido en educación superior. *Revista Iberoamericana de Educación*, *18*(2), 45–62. https://doi.org/10.1234/rie.2024.182\n\n### Tip rápido\nPega directamente el código DOI o enlace en el **Generador de Citas** de Toolbox Word para construir la referencia exacta en un clic.",
+      "en": "## Official APA 7 format for journal articles with a DOI\nAPA 7 dropped the `doi:` prefix. Present every DOI as a complete clickable URL starting with `https://doi.org/` and omit any trailing period.\n\n### Formula & Example\n- **Pattern**: Author, A. A. (Year). Title of article. *Journal Name*, *volume*(issue), pp–pp. https://doi.org/xxxxx\n- **Example**: Smith, J. (2024). Hybrid learning outcomes. *Journal of Education*, *18*(2), 45–62. https://doi.org/10.1234/je.2024.182"
     }
   },
   {
@@ -951,21 +951,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Distingue si está publicada en repositorio o inédita",
+        "desc": "Las tesis en repositorios universitarios (D-Space, ProQuest) llevan corchetes con tipo de tesis y universidad."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Coloca el título en cursiva",
+        "desc": "A diferencia de los artículos, el título de la tesis va en cursiva y en tipo oración."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Agrega el nombre del repositorio y URL",
+        "desc": "Incluye el nombre de la base de datos o repositorio institucional seguido del enlace directo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar tesis de licenciatura, maestría y doctorado en APA 7 es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite undergraduate and doctoral theses in APA 7 is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo referenciar tesis según estén publicadas o inéditas (APA 7)\nLa diferencia clave en APA 7 es indicar entre corchetes `[ ]` el grado académico y la institución otorgante.\n\n### 1. Tesis publicada en repositorio universitario (caso más común)\n- **Fórmula**: Apellido, N. (Año). *Título de la tesis* [Tesis de maestría / Tesis doctoral, Nombre de la Universidad]. Nombre del Repositorio. https://...\n- **Ejemplo**: Ramírez, C. (2023). *Análisis de eficiencia energética en edificios escolares* [Tesis de maestría, Universidad Nacional]. Repositorio Institucional UN. https://repositorio.edu/handle/1234\n\n### 2. Tesis inédita (no disponible en internet ni bases de datos)\n- **Fórmula**: Apellido, N. (Año). *Título de la tesis* [Tesis de licenciatura no publicada]. Nombre de la Universidad.",
+      "en": "## Citing published vs. unpublished theses in APA 7\nSpecify the degree level and granting institution inside square brackets.\n\n- **Repository Thesis**: Author, A. (Year). *Title of thesis* [Master's thesis, University Name]. Repository Name. https://...\n- **Unpublished Thesis**: Author, A. (Year). *Title of thesis* [Unpublished doctoral dissertation]. University Name."
     }
   },
   {
@@ -992,21 +992,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica al creador o canal responsable",
+        "desc": "Usa el nombre real del autor si figura, o el nombre exacto del canal/creador entre corchetes si usa seudónimo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Incluye fecha completa de publicación",
+        "desc": "En medios audiovisuales se coloca (Año, día de mes) en lugar de solo el año."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Especifica el formato entre corchetes",
+        "desc": "Añade [Video], [Episodio de pódcast] o [Conferencia] después del título en cursiva."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar videos de YouTube, podcasts y conferencias online en APA 7 es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite YouTube videos, podcasts, and online talks in APA 7 is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Formatos oficiales APA 7 para fuentes audiovisuales\nLas referencias de YouTube, podcasts o charlas TED requieren indicar exactamente el formato del recurso entre corchetes después del título.\n\n### 1. Video de YouTube\n- **Fórmula**: Nombre del canal o Autor. (Año, día mes). *Título del video* [Video]. YouTube. https://www.youtube.com/watch?v=...\n- **Ejemplo**: Derivando. (2023, 14 de mayo). *El teorema que cambió las matemáticas* [Video]. YouTube. https://www.youtube.com/watch?v=abc123\n- **Cita en texto con marca de tiempo**: Si citas una frase literal, añade el minuto exacto: (Derivando, 2023, 4:18).\n\n### 2. Episodio de Pódcast\n- **Fórmula**: Apellido, N. (Presentador). (Año, día mes). Título del episodio [Episodio de pódcast]. En *Nombre del Pódcast*. Productora o plataforma. URL\n\n### 3. Conferencia o Webinar grabado\n- **Fórmula**: Apellido, N. (Año, día mes). *Título de la ponencia* [Conferencia]. Institución organizadora. URL",
+      "en": "## Official APA 7 formats for video, podcasts, and webinars\nInclude full publication date and media type in brackets after the title.\n\n- **YouTube**: Channel Name. (Year, Month Day). *Title of video* [Video]. YouTube. https://...\n- **Time-stamped in-text quote**: (Channel Name, Year, 4:18).\n- **Podcast Episode**: Host, A. (Host). (Year, Month Day). Episode title [Audio podcast episode]. In *Podcast Name*. Publisher. URL"
     }
   },
   {
@@ -1033,21 +1033,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Anota autor real y usuario @handle",
+        "desc": "Escribe Apellido, N. [@usuario]. Si es una cuenta oficial sin persona, usa Nombre de la Organización [@usuario]."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Toma las primeras 20 palabras como título",
+        "desc": "Copia textualmente hasta las primeras 20 palabras de la publicación en cursiva sin alterar mayúsculas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Indica adjuntos y plataforma",
+        "desc": "Especifica [Fotografía], [Infografía] o [Publicación] seguido de la red social y la URL directa del post."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar publicaciones de redes sociales (Instagram, X, LinkedIn) en APA 7 es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite social media posts in APA 7 is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo citar posts de X (Twitter), Instagram y LinkedIn en APA 7\nAl citar publicaciones breves en redes sociales, las primeras 20 palabras del texto actúan como título de la referencia.\n\n### Plantilla universal APA 7\n- **Fórmula**: Apellido, N. [@usuario]. (Año, día mes). *Primeras 20 palabras del texto de la publicación* [Descripción del adjunto si aplica] [Publicación]. Nombre de la red social. https://...\n- **Ejemplo (X / Twitter)**: Organización Mundial de la Salud [@WHO]. (2024, 10 de febrero). *Los datos actualizados confirman una reducción sostenida en la incidencia estacional cuando se refuerza la prevención* [Infografía] [Publicación]. X. https://x.com/WHO/status/12345\n\n### Notas clave\n- No cuentes hashtags o URLs dentro de la extensión si recortan el sentido; inclúyelos solo si forman parte de esas 20 palabras.\n- Para historias de Instagram que desaparecen tras 24h, cítalas únicamente en el texto como comunicación personal si no hay enlace permanente.",
+      "en": "## Citing X, Instagram, and LinkedIn posts in APA 7\nUse up to the first 20 words of the post as the italicized title and include the `@handle`.\n\n- **Pattern**: Author, A. [@username]. (Year, Month Day). *First 20 words of the post* [Image attached] [Status update]. Platform Name. https://..."
     }
   },
   {
@@ -1074,21 +1074,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica tu área disciplinaria",
+        "desc": "APA 7 domina en Psicología, Educación, Negocios e Ingeniería; MLA 9 en Literatura, Arte y Humanidades."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Compara el formato de cita en el texto",
+        "desc": "APA exige Autor y Año separados por coma: (López, 2024). MLA usa Autor y Página sin coma: (López 45)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Revisa título de lista bibliográfica",
+        "desc": "En APA se titula 'Referencias' y en MLA se titula 'Obras citadas', con el nombre de pila completo del autor."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nDiferencias clave entre APA 7 y MLA 9: ¿cuál debes usar? es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nKey differences between APA 7 and MLA 9: which one should you choose? is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Comparativa directa: APA 7 vs. MLA 9\nElegir el estilo incorrecto puede costar puntos en un ensayo universitario. Usa esta tabla rápida de decisión:\n\n### 1. Enfoque disciplinario\n- **APA 7.ª edición**: Ciencias sociales, psicología, administración, enfermería e ingeniería (prioriza el **año** porque la vigencia científica importa).\n- **MLA 9.ª edición**: Literatura, idiomas, historia del arte y filosofía (prioriza la **página exacta** del pasaje analizado).\n\n### 2. Diferencias visuales clave\n- **Cita en texto**: APA escribe `(García, 2023, p. 12)`; MLA escribe `(García 12)`.\n- **Nombres de autores en bibliografía**: APA abrevia iniciales (`García, M.`); MLA escribe el nombre completo (`García, María`).\n- **Título de página final**: APA usa **Referencias**; MLA usa **Obras citadas**.",
+      "en": "## APA 7 vs. MLA 9 quick comparison\n- **APA 7**: Psychology, Education, Business, STEM — emphasizes **year** (`(Smith, 2023)`), uses author initials (`Smith, J.`), titled **References**.\n- **MLA 9**: Literature, Arts, Humanities — emphasizes **page** (`(Smith 45)`), spells out first names (`Smith, Jane`), titled **Works Cited**."
     }
   },
   {
@@ -1115,21 +1115,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Cita corta (< 40 palabras): comillas",
+        "desc": "Integra el texto exacto entre comillas dobles dentro del párrafo indicando autor, año y página."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Cita en bloque (>= 40 palabras): sin comillas",
+        "desc": "Colócala en párrafo aparte con sangría izquierda completa de 1.27 cm y sin comillas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Paráfrasis: explica con tus palabras",
+        "desc": "Redacta la idea ajena con tu propia estructura manteniendo siempre la cita (Autor, Año) al final."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCita textual corta, cita en bloque y paráfrasis: cómo citar sin plagio es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nShort direct quotes, block quotes, and paraphrasing without plagiarism is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo usar ideas ajenas con rigor académico\nEl error más común es creer que cambiar tres palabras por sinónimos convierte una copia en paráfrasis válida.\n\n### 1. Cita textual corta (menos de 40 palabras en APA)\nVa integrada en el texto entre comillas dobles: Según Torres (2023), \"la lectura crítica exige contrastar al menos dos fuentes\" (p. 78).\n\n### 2. Cita textual larga o en bloque (40 palabras o más)\n- Inicia en una línea nueva con todo el bloque sangrado 1.27 cm desde el margen izquierdo.\n- **Sin comillas** de apertura ni cierre.\n- El punto final se coloca **antes** del paréntesis de página: `...del conocimiento científico. (p. 114)`.\n\n### 3. Paráfrasis legítima\nReconstruye el argumento con tu propio vocabulario y sintaxis, e incluye `(Torres, 2023)` para atribuir la autoría intelectual.",
+      "en": "## Short quotes, block quotes, and ethical paraphrasing\n- **Short quote (< 40 words)**: Keep inline inside quotation marks with page number `(Smith, 2023, p. 14)`.\n- **Block quote (40+ words)**: Start on a new line indented 0.5 inches (1.27 cm), omit quotation marks, and place the period before the parenthetical citation.\n- **Paraphrase**: Reconstruct the idea entirely in your own voice while citing `(Smith, 2023)`."
     }
   },
   {
@@ -1156,21 +1156,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Selecciona toda tu lista de referencias",
+        "desc": "Arrastra el cursor desde la primera referencia hasta la última sin incluir el título 'Referencias'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Configura en Microsoft Word",
+        "desc": "Inicio > flecha de Párrafo > Sangría especial: 'Francesa' en '1.27 cm' (0.5 pulgadas)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Configura en Google Docs",
+        "desc": "Formato > Alinear y aplicar sangría > Opciones de sangría > Sangría especial: 'Francesa' (1.27)."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo aplicar la sangría francesa en la bibliografía en Word y Docs es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to apply hanging indent for bibliography in Word and Docs is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Sangría francesa automática en 10 segundos\nNunca intentes alinear la segunda línea de una referencia usando `Enter` + `Tab` o barra espaciadora: al cambiar el tamaño de letra o exportar, el texto queda roto.\n\n### En Microsoft Word (Windows y Mac)\n1. Selecciona todas las referencias bibliográficas.\n2. Haz clic derecho y abre **Párrafo**.\n3. En la sección **Sangría > Especial**, elige **Francesa** y verifica **En: 1,27 cm**.\n\n### En Google Docs\n1. Selecciona la lista de referencias.\n2. En el menú superior ve a **Formato > Alinear y aplicar sangría > Opciones de sangría**.\n3. En **Sangría especial**, selecciona **Francesa** con valor **1.27** y pulsa **Aplicar**.",
+      "en": "## Hanging indent in 10 seconds\nNever fake a hanging indent with manual Enter + Tab keys.\n\n- **Word**: Select entries > Right-click > **Paragraph > Special: Hanging > 0.5\" (1.27 cm)**.\n- **Google Docs**: Select entries > **Format > Align & indent > Indentation options > Special: Hanging (0.5\")**."
     }
   },
   {
@@ -1197,21 +1197,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Verifica si existe un autor corporativo",
+        "desc": "Busca al pie de la página web o informe si pertenece a una institución (ej. UNESCO, OMS, Banco Mundial)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Mueve el título al lugar del autor",
+        "desc": "Si realmente no hay persona ni organización responsable, inicia la referencia directamente con el título."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Refleja las primeras palabras en el texto",
+        "desc": "En la cita dentro del párrafo usa las primeras palabras del título entre comillas o cursiva y el año."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nQué hacer cuando una fuente bibliográfica no tiene autor identificado es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWhat to do when a reference has no identifiable author is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo citar fuentes sin autor personal en APA 7\nEn documentos web o informes institucionales casi siempre hay una entidad responsable antes de asumir que la obra es anónima.\n\n### Regla de prioridad paso a paso\n1. **Caso 1 — Autor corporativo (más frecuente)**: Escribe el nombre completo de la entidad: `Organización Panamericana de la Salud. (2024). *Guía de prevención*. https://...`\n2. **Caso 2 — Sin persona ni entidad**: Desplaza el título de la obra a la primera posición: `*Informe anual sobre energías limpias*. (2024). https://...`.\n   - Cita en el texto: `(*Informe anual sobre energías*, 2024)`.\n3. **Caso 3 — Firmado explícitamente como \"Anónimo\"**: Solo si la fuente dice textualmente la palabra Anónimo, úsala como apellido: `Anónimo. (2022)...`.",
+      "en": "## How to cite sources with no named personal author\n1. **Corporate author**: Use the organization name (e.g., `World Health Organization`).\n2. **Truly no author**: Move the title to the author position and cite the shortened title in the text (`(\"Clean Energy Report,\" 2024)`).\n3. **Only write `Anonymous`** if the work itself explicitly credits `Anonymous`."
     }
   },
   {
@@ -1238,21 +1238,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Inspecciona código o pie de página primero",
+        "desc": "Revisa el copyright inferior o metadatos del PDF por si figura un año de última actualización."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa la abreviatura oficial (s.f.)",
+        "desc": "En trabajos en español escribe (s.f.) sin espacio tras el primer punto; en inglés escribe (n.d.)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Agrega fecha de consulta si cambia con el tiempo",
+        "desc": "Solo añade 'Recuperado el día de mes de año de URL' en páginas dinámicas como wikis o cotizaciones."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar fuentes sin fecha de publicación oficial (s.f. o n.d.) es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite sources with no publication date (n.d.) is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Uso correcto de (s.f.) y (n.d.) en referencias\nCuando un artículo web o documento antiguo carece por completo de fecha de publicación verificable:\n\n### Formato exacto en español e inglés\n- **En español**: `Ministerio de Cultura. (s.f.). *Patrimonio documental nacional*. https://ejemplo.gob/patrimonio`\n- **Cita en el texto**: `(Ministerio de Cultura, s.f.)`\n- **En inglés**: `Ministry of Culture. (n.d.). *National documentary heritage*. https://...`\n\n### ¿Cuándo incluir fecha de recuperación?\nEn APA 7 ya **no** se agrega \"Recuperado el...\" a páginas estables. Úsalo únicamente cuando la página cambia constantemente (como definiciones en diccionarios online vivos o perfiles sociales).",
+      "en": "## Correct use of (n.d.) for undated sources\n- **Format**: `Author, A. (n.d.). *Page Title*. Site Name. https://...`\n- **In-text citation**: `(Author, n.d.)`\n- Add a retrieval date (`Retrieved March 5, 2026, from ...`) only for pages designed to change continuously."
     }
   },
   {
@@ -1279,21 +1279,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Ordena por el apellido del primer autor",
+        "desc": "Sigue el orden alfabético letra por letra (A-Z) tomando el primer apellido de cada entrada."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Resuelve empates del mismo autor por año",
+        "desc": "Si un autor tiene varias obras, coloca primero la más antigua (2019 antes que 2023)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Desempata mismo autor y mismo año con letras",
+        "desc": "Añade a, b, c al año según el orden alfabético del título: (2024a) y (2024b)."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nReglas para ordenar alfabéticamente tu lista final de referencias en APA 7 es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nRules for alphabetically sorting your final reference list in APA 7 is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Reglas de ordenación alfabética en APA 7\nUna bibliografía desordenada resta credibilidad inmediata a cualquier trabajo académico.\n\n### Criterios oficiales de desempate\n1. **Nada precede a algo**: Un autor individual (`López, J. (2024)`) va **antes** que ese mismo autor acompañado de coautores (`López, J., & Ruiz, M. (2020)`), sin importar el año.\n2. **Mismo autor con varias obras**: Se ordenan cronológicamente del año más antiguo al más reciente (`2018`, luego `2021`, luego `2024`).\n3. **Mismo autor y mismo año**: Ordena las obras alfabéticamente por su título (ignorando artículos iniciales como *El*, *La*, *A*, *The*) y añade letras al año: `(2024a)`, `(2024b)`.\n4. **Obras que empiezan con número**: Ordénalas como si el número estuviera escrito con letras (ej. `21` como *veintiuno*).",
+      "en": "## APA 7 alphabetization rules\n1. Alphabetize strictly by the **first author's last name**.\n2. **Single-author entries precede multi-author entries** with the same lead author.\n3. Same author across different years: order **oldest to newest**.\n4. Same author and year: alphabetize by title and label `(2024a)`, `(2024b)`."
     }
   },
   {
@@ -1320,21 +1320,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica el nombre oficial y número de norma",
+        "desc": "Incluye la denominación exacta (Ley Orgánica, Real Decreto, Resolución) y su número identificador."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Indica el diario oficial de publicación",
+        "desc": "Menciona el boletín donde se promulgó (ej. Boletín Oficial del Estado, Diario Oficial, Registro Oficial)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Añade el enlace oficial si está en línea",
+        "desc": "Coloca la URL del portal legislativo oficial para verificación directa."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar leyes, decretos, resoluciones y normativas jurídicas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite laws, government decrees, and legal rulings is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo referenciar legislación y decretos en APA 7\nA diferencia de libros y artículos, las leyes no tienen un autor personal; comienzan directamente con el título oficial de la norma.\n\n### Plantilla práctica\n- **Fórmula**: Nombre oficial de la Ley o Decreto y número. Fecha de promulgación. Diario Oficial donde se publicó, número de edición. URL oficial\n- **Ejemplo**: Ley 19.628 sobre Protección de la Vida Privada. 28 de agosto de 1999. Diario Oficial de la República. https://www.bcn.cl/leychile/...\n- **Cita en el texto**: `(Ley 19.628, 1999)` o narrativamente: `Conforme al artículo 4 de la Ley 19.628 (1999)...`.",
+      "en": "## Citing laws, decrees, and statutes in APA 7\nLegal documents begin directly with the official title of the statute rather than a personal author.\n\n- **Pattern**: Official Name of Act/Law, Statute Number, Publication Source (Year). URL\n- **In-text**: `(Civil Rights Act, 1964)`"
     }
   },
   {
@@ -1361,21 +1361,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Asigna el organismo emisor como autor",
+        "desc": "Si no firman investigadores individuales, usa el ministerio, agencia o instituto (ej. CEPAL, Banco Mundial)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Incluye número de informe entre paréntesis",
+        "desc": "Si el PDF tiene código técnico (ej. Informe Técnico N.º 42), colócalo justo después del título en cursiva."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Omite repetir el editorial si coincide con autor",
+        "desc": "En APA 7, si el autor corporativo es el mismo que publica el informe, no lo dupliques al final antes de la URL."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar informes técnicos y documentos PDF gubernamentales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite technical reports and government PDF documents is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Regla clave de APA 7 para informes institucionales en PDF\nCuando descargas un reporte de la ONU, un ministerio o una consultora, el error más común es repetir el nombre de la institución dos veces.\n\n### Formato limpio sin redundancias\n- **Fórmula**: Nombre del Organismo. (Año). *Título del informe en cursiva* (Publicación N.º XXX). https://...\n- **Ejemplo**: Comisión Económica para América Latina y el Caribe. (2024). *Panorama social de América Latina 2024* (Informe LC/PUB.2024/1). https://www.cepal.org/...\n- **Tip adicional**: Si necesitas extraer tablas o párrafos de ese informe PDF para analizarlos, usa **PDF a Word** localmente en Toolbox Word.",
+      "en": "## Citing technical and government PDF reports in APA 7\n- **Pattern**: Agency or Organization Name. (Year). *Report Title* (Report No. XXX). https://...\n- **Important rule**: When the issuing agency is also the publisher, do not repeat its name before the URL."
     }
   },
   {
@@ -1402,21 +1402,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Presenta el contexto general en 1 párrafo",
+        "desc": "Sitúa al lector en la relevancia actual del tema con un dato o realidad verificada."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Delimita el vacío o problema específico",
+        "desc": "Explica qué pregunta aún no está resuelta o qué falla requiere investigación."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Declara objetivo y estructura del texto",
+        "desc": "Cierra enunciando el propósito central y cómo se organizan las secciones siguientes."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo redactar una introducción académica clara y persuasiva es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to write a clear and persuasive academic introduction is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## El método del embudo para introducciones académicas\nUna buena introducción guía al lector desde el contexto amplio hasta tu pregunta exacta sin rodeos retóricos ni frases vacías como *\"Desde tiempos inmemoriales...\"*.\n\n### Tres bloques indispensables\n1. **Contextualización concreta**: ¿Por qué importa este fenómeno hoy? Cita 1 o 2 estudios recientes.\n2. **Vacío de conocimiento**: ¿Qué aspecto específico sigue sin resolverse o genera controversia?\n3. **Propósito y mapa de lectura**: \"El presente trabajo analiza... En primer lugar se aborda..., posteriormente se examina...\"\n\n### Extensión sugerida\nEn un ensayo de 2000 palabras, la introducción debe ocupar entre 200 y 280 palabras (10%-15%). Verifica el conteo exacto con el **Contador de Palabras**.",
+      "en": "## The funnel model for academic introductions\nMove smoothly from broad context to your specific research gap without clichés.\n\n1. **Context**: Establish current relevance with a recent finding.\n2. **Gap / Problem**: State clearly what remains unresolved.\n3. **Objective & Roadmap**: State your thesis and outline the upcoming sections (roughly 10–15% of total word count)."
     }
   },
   {
@@ -1443,21 +1443,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Describe síntomas y causas observables",
+        "desc": "Documenta con cifras o hechos reales qué está fallando en la población u objeto de estudio."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Delimita espacio, tiempo y población",
+        "desc": "Especifica dónde ocurre, en qué período y quiénes están involucrados exactamente."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Formula la pregunta general de investigación",
+        "desc": "Resume el problema en una pregunta clara que conecte tus variables principales."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nPasos para formular el planteamiento del problema en una tesis es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nSteps to formulate the problem statement in a thesis is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo estructurar un planteamiento de tesis sin rechazos del jurado\nEl planteamiento del problema no es una lista de opiniones personales; es la demostración objetiva de que existe una brecha entre la situación actual y la deseable.\n\n### Estructura de 4 componentes\n- **1. Situación actual**: Evidencia cuantitativa o cualitativa de la problemática.\n- **2. Causas y consecuencias**: Qué ocurre si no se interviene o estudia el fenómeno.\n- **3. Delimitación precisa**: Unidad de análisis, ubicación geográfica y rango temporal (ej. *estudiantes de primer semestre en 2025*).\n- **4. Pregunta de investigación**: Una interrogante abierta y medible (ej. *¿En qué medida influye X sobre Y en...?*).",
+      "en": "## Writing an airtight thesis problem statement\nAvoid vague opinions; demonstrate an observable gap using evidence.\n\n1. **Current state** backed by data.\n2. **Causes and impact**.\n3. **Strict scope** (who, where, and timeframe).\n4. **Central research question** linking your variables."
     }
   },
   {
@@ -1484,21 +1484,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Mapea tus variables y conceptos clave",
+        "desc": "Extrae los 3 o 4 términos centrales de tu título y pregunta de investigación."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Combina clásicos con literatura reciente",
+        "desc": "Cita los autores fundacionales de cada teoría junto con artículos científicos de los últimos 5 años."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Redacta en diálogo crítico, no copia",
+        "desc": "Contrasta definiciones entre autores (ej. 'Mientras Autor A sostiene..., Autor B matiza...')."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo construir un marco teórico sólido y rigurosamente fundamentado es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to construct a solid and well-grounded theoretical framework is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## De collage de definiciones a verdadero Marco Teórico\nEl error más penalizado por asesores de tesis es pegar definiciones desconectadas de diccionario.\n\n### Cómo darle cohesión académica\n- **Orden temático lógico**: Ve de lo general (teorías marco) a las dimensiones específicas de tus variables.\n- **Síntesis comparativa**: Agrupa autores que coinciden y explica en qué discrepan respecto a tu objeto de estudio.\n- **Actualidad bibliográfica**: Procura que al menos el 60%-70% de tus fuentes sean artículos indexados de los últimos 5 años, formateados consistentemente con el **Generador de Citas**.",
+      "en": "## Building a cohesive theoretical framework\nNever stitch together isolated dictionary definitions.\n\n- Organize strictly from broad foundational theories down to your specific variables.\n- Contrast authors directly instead of listing one summary per paragraph.\n- Aim for 60–70% peer-reviewed papers from the last 5 years."
     }
   },
   {
@@ -1525,21 +1525,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Define variable independiente y dependiente",
+        "desc": "Identifica qué factor manipulas o analizas como causa (VI) y qué efecto mides (VD)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Redacta hipótesis nula (H0) y alternativa (H1)",
+        "desc": "Formula H1 afirmando la relación esperada y H0 negándola para poder probarla estadísticamente."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Operacionaliza con indicadores medibles",
+        "desc": "Asigna una escala (nominal, ordinal o numérica) e instrumento concreto a cada variable."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo plantear hipótesis y variables en investigaciones cuantitativas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to formulate hypotheses and variables in quantitative research is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Operacionalización clara de variables e hipótesis\nUna hipótesis científica debe ser falsable y directamente medible mediante tus instrumentos de recolección.\n\n### Ejemplo práctico de formulación\n- **Variable Independiente (VI)**: Uso de retroalimentación visual inmediata.\n- **Variable Dependiente (VD)**: Tasa de aprobación en evaluación práctica.\n- **Hipótesis de trabajo (H1)**: *La aplicación de retroalimentación visual inmediata incrementa significativamente la tasa de aprobación respecto al método tradicional.*\n- **Hipótesis nula (H0)**: *No existe diferencia estadísticamente significativa en la tasa de aprobación entre ambos métodos.*",
+      "en": "## Formulating testable quantitative hypotheses and variables\n- Clearly separate your **Independent Variable (cause)** and **Dependent Variable (measured outcome)**.\n- Pair every **Alternative Hypothesis (H1)** with a falsifiable **Null Hypothesis (H0)**.\n- Map each variable to a specific measurement scale and instrument."
     }
   },
   {
@@ -1566,21 +1566,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Evalúa la naturaleza de tu pregunta",
+        "desc": "Si preguntas 'cuánto' o 'qué correlación existe', usa enfoque cuantitativo; si preguntas 'cómo perciben' o 'por qué', cualitativo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Revisa acceso a muestra y datos",
+        "desc": "El diseño cuantitativo exige tamaño muestral representativo; el cualitativo profundiza en casos o entrevistas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Considera un diseño mixto si hace falta",
+        "desc": "Combina encuestas numéricas con entrevistas breves para explicar resultados estadísticos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nMetodología cualitativa vs. cuantitativa: criterios de selección es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nQualitative vs. quantitative methodology: selection criteria is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo elegir el enfoque metodológico correcto para tu estudio\nNo existe una metodología \"mejor\" en abstracto; la elección depende íntegramente de tu pregunta de investigación.\n\n### Cuándo elegir cada una\n- **Enfoque Cuantitativo**: Mide variables numéricas, prueba hipótesis, trabaja con muestras amplias y utiliza estadística descriptiva o inferencial (SPSS, R, Python).\n- **Enfoque Cualitativo**: Explora significados, experiencias, discursos o contextos complejos mediante entrevistas en profundidad, grupos focales u observación participante.\n- **Enfoque Mixto**: Útil cuando los números muestran *qué* sucede (ej. 40% de deserción) y las entrevistas revelan *por qué* sucede.",
+      "en": "## Choosing between qualitative, quantitative, and mixed methods\n- **Quantitative**: Answers *how much* or *what correlation* via large samples and statistical tests.\n- **Qualitative**: Explores *how* and *why* via interviews, focus groups, and thematic coding.\n- **Mixed Methods**: Combines survey numbers with explanatory qualitative interviews."
     }
   },
   {
@@ -1607,21 +1607,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Define ecuación de búsqueda con booleanos",
+        "desc": "Usa operadores AND, OR y comillas en Scopus, Web of Science, PubMed o Google Scholar."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Establece criterios de inclusión y exclusión",
+        "desc": "Filtra por rango de años (ej. 2020-2026), idioma, tipo de documento y población."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Documenta el cribado estilo PRISMA",
+        "desc": "Registra cuántos registros hallaste, duplicados eliminados y artículos analizados en una matriz."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo realizar una revisión sistemática de literatura o estado del arte es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to conduct a systematic literature review or state of the art is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Estado del arte riguroso y reproducible\nA diferencia de una búsqueda informal, una revisión sistemática documenta exactamente cómo filtraste la literatura para evitar sesgos.\n\n### Flujo recomendado (criterios PRISMA simplificados)\n1. **Ecuación clara**: Combina palabras clave y sinónimos: `(\"PDF accessibility\" OR \"digital documents\") AND (\"higher education\")`.\n2. **Bases de datos múltiples**: Consulta al menos dos fuentes confiables (Scopus, SciELO, Redalyc, PubMed o ERIC).\n3. **Matriz de síntesis**: Registra en una hoja de cálculo Autor, Año, Muestra, Metodología y Hallazgo principal para redactar comparaciones precisas.",
+      "en": "## Reproducible systematic literature reviews (PRISMA workflow)\n1. Build explicit Boolean queries using `AND`, `OR`, and exact quotes.\n2. Document inclusion/exclusion criteria (years, language, study design).\n3. Track identified, screened, and included papers in a structured synthesis matrix."
     }
   },
   {
@@ -1648,21 +1648,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Evita preguntas sesgadas o dobles",
+        "desc": "Formula un solo concepto por ítem; nunca preguntes '¿El servicio fue rápido y amable?' en una sola casilla."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa escalas Likert equilibradas",
+        "desc": "Aplica 5 niveles simétricos (ej. 1 = Totalmente en desacuerdo hasta 5 = Totalmente de acuerdo)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Realiza una prueba piloto con 10 personas",
+        "desc": "Mide cuánto tardan en responder y corrige términos ambiguos antes de lanzar el cuestionario masivo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nBuenas prácticas para diseñar encuestas y cuestionarios de investigación es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nBest practices for designing research surveys and questionnaires is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo diseñar cuestionarios que generen datos confiables\nUn cuestionario mal redactado invalida meses de trabajo estadístico porque las respuestas reflejan confusión y no la realidad.\n\n### Reglas de oro de redacción\n- **Brevedad respetuosa**: Mantén el formulario por debajo de 5-7 minutos; la tasa de abandono se dispara tras la pregunta 20.\n- **Opciones mutuamente excluyentes**: En rangos de edad o ingresos nunca superpongas límites (`18-25` y `26-35`, nunca `18-25` y `25-35`).\n- **Orden lógico**: Comienza con preguntas sencillas y deja los datos demográficos sensibles al final.",
+      "en": "## Designing reliable research surveys\n- Ask one concept per item (no double-barreled questions).\n- Use balanced 5-point Likert scales and non-overlapping demographic ranges.\n- Run a 10-person pilot test to verify completion time and clarity before full launch."
     }
   },
   {
@@ -1689,21 +1689,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Aplica formato limpio sin líneas verticales",
+        "desc": "En APA 7 las tablas llevan únicamente líneas horizontales en encabezado y cierre inferior."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Numera y titula sobre el elemento",
+        "desc": "Coloca 'Tabla 1' en negrita arriba y el título descriptivo en cursiva justo debajo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Interpreta, no repitas cada celda",
+        "desc": "En el párrafo explica el hallazgo principal (tendencia, máximo, p-valor) en lugar de leer toda la tabla."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo presentar e interpretar tablas y gráficos estadísticos en tu tesis es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to present and interpret statistical tables and charts in thesis is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Reglas visuales y analíticas para tablas y figuras\nEl lector observa la tabla para ver los datos exactos y lee tu párrafo para entender **qué significan**.\n\n### Estándar APA 7 para Tablas y Figuras\n- **Sin rejillas saturadas**: Elimina todas las líneas verticales y los bordes internos horizontales entre filas comunes.\n- **Nota al pie aclaratoria**: Usa `Nota.` debajo de la tabla para explicar abreviaturas (*n*, *DE*, *p*) o fuente de datos.\n- **Narrativa con valor**: En lugar de escribir *\"En la tabla 2 el 60% dijo sí y el 40% no\"*, escribe *\"Se observa una mayoría favorable (60%), con diferencia significativa en el grupo A (p < .05)\"*.",
+      "en": "## Formatting and interpreting statistical tables & figures (APA 7)\n- Omit all vertical gridlines; use horizontal borders only around headers and table bottom.\n- Place **Table 1** (bold) and italicized title above the table, and a concise `Note.` underneath.\n- Interpret key patterns and significance levels in prose instead of reciting every cell."
     }
   },
   {
@@ -1730,21 +1730,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Responde directamente a cada objetivo",
+        "desc": "Asegura una conclusión clara por cada objetivo específico y pregunta planteada en el Capítulo 1."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Sustenta cada afirmación en resultados",
+        "desc": "No introduzcas citas nuevas ni datos inéditos; apóyate solo en tus hallazgos comprobados."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Propón recomendaciones accionables",
+        "desc": "Dirige cada sugerencia a un actor concreto (institución, futuros investigadores) indicando qué y cómo mejorar."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo redactar conclusiones contundentes y recomendaciones útiles es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to write compelling conclusions and practical recommendations is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cierre académico con impacto y rigor\nLas conclusiones no son un resumen repetitivo de los capítulos anteriores: son las respuestas finales que tu estudio logró demostrar.\n\n### Checklist de verificación\n- **Coherencia 1 a 1**: Si formulaste 3 objetivos específicos, asegúrate de que existan al menos 3 conclusiones correspondientes.\n- **Honestidad científica**: Reconoce brevemente las limitaciones metodológicas (ej. tamaño muestral o alcance geográfico) antes de proponer futuras líneas de investigación.\n- **Recomendaciones viables**: Evita consejos genéricos como *\"Se recomienda concientizar\"*; especifica acciones concretas, plazos o herramientas.",
+      "en": "## Writing decisive conclusions and actionable recommendations\n- Map each conclusion directly back to your original research questions and objectives.\n- Never introduce new citations or unanalyzed claims in the conclusion.\n- State study limitations transparently and address each recommendation to a specific stakeholder."
     }
   },
   {
@@ -1771,21 +1771,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Sintetiza diapositivas visuales (máx. 12-15)",
+        "desc": "Usa 1 idea por lámina, gráficos grandes y máximo 4 líneas de texto; tú eres el protagonista."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Ensaya cronometrando el tiempo real",
+        "desc": "Ajusta tu exposición al límite del jurado dejando 2 minutos de margen por imprevistos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Prepara respuestas a preguntas críticas",
+        "desc": "Anticipa dudas sobre tu muestra, limitaciones metodológicas y validez de resultados."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nConsejos para preparar y triunfar en la defensa oral de tu tesis es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nTips to prepare and excel in your oral thesis defense is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo dominar tu sustentación oral ante el jurado\nEl jurado ya leyó tu documento; en la defensa evalúan tu dominio real del trabajo, capacidad de síntesis y serenidad técnica.\n\n### Distribución ideal para una defensa de 15 minutos\n- **Minutos 1–3**: Problema y relevancia (por qué valió la pena investigar esto).\n- **Minutos 4–6**: Diseño metodológico y muestra.\n- **Minutos 7–12**: Resultados clave y discusión (el corazón de tu defensa).\n- **Minutos 13–15**: Conclusiones y aporte práctico.\n\n### Tip técnico clave\nExporta siempre tu presentación a **PDF** como respaldo en USB además del archivo PowerPoint por si el proyector de la sala altera tipografías.",
+      "en": "## Acing your oral thesis defense\n- Keep slides minimal (12–15 slides max, large charts, 3–4 short bullet lines).\n- Allocate 50% of your speaking time to **results, discussion, and contributions**.\n- Bring a PDF backup copy alongside your slide deck in case of font issues on the room's projector."
     }
   },
   {
@@ -1812,21 +1812,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Formula una tesis argumentativa clara",
+        "desc": "Resume en una oración tu postura central debatible (no un mero hecho descriptivo)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Construye párrafos con estructura PEEL",
+        "desc": "Punto principal, Evidencia citada, Explicación analítica y Enlace al siguiente párrafo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Incluye un contraargumento y refutación",
+        "desc": "Abordar brevemente la postura opuesta fortalece enormemente la solidez crítica del ensayo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo estructurar y redactar un ensayo universitario con nota máxima es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to structure and write a top-scoring university essay is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Anatomía de un ensayo universitario sobresaliente\nUn ensayo no es un resumen informativo: exige **postura argumentada** respaldada con evidencias verificables.\n\n### Estructura de desarrollo por párrafos (PEEL)\n1. **Point (Afirmación)**: Oración inicial que indica qué demuestra este párrafo.\n2. **Evidence (Evidencia)**: Dato, cita o ejemplo concreto de una fuente confiable.\n3. **Explanation (Análisis)**: Cómo esa evidencia prueba tu postura.\n4. **Link (Transición)**: Conexión lógica con tu tesis general.\n\n### Revisión final obligatoria\nControla la extensión exigida por la rúbrica usando el **Contador de Palabras** y verifica todas las citas en APA o MLA.",
+      "en": "## Structuring a top-scoring college essay\nEvery body paragraph should defend your central thesis statement using the **PEEL** pattern: Point, Evidence, Explanation, and Link. Include at least one counterargument with a rebuttal to demonstrate critical thinking."
     }
   },
   {
@@ -1853,21 +1853,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Haz prelectura estructural en 3 minutos",
+        "desc": "Lee título, resumen (abstract), subtítulos y conclusiones antes de empezar el cuerpo completo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Extrae la idea rectora por sección",
+        "desc": "Subraya únicamente verbos clave, conceptos centrales y datos numéricos; evita resaltar párrafos enteros."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Redacta síntesis propia sin mirar el original",
+        "desc": "Cierra el PDF y escribe 3 líneas explicando cada apartado para comprobar comprensión real."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nTécnicas efectivas para resumir lecturas y textos académicos densos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nEffective techniques to summarize dense academic readings is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo resumir papers largos en la mitad de tiempo\nLeer de principio a fin palabra por palabra un artículo científico denso suele provocar fatiga en la página 4.\n\n### Lectura en tres pasadas\n1. **Pasada 1 (Mapa global)**: Lee solo el abstract, encabezados y conclusiones para saber si el texto responde a lo que buscas.\n2. **Pasada 2 (Captura selectiva)**: Identifica hipótesis, metodología y gráficos principales.\n3. **Pasada 3 (Síntesis activa)**: Anota con tus propias palabras 1 frase por subtema. Si necesitas extraer texto de un PDF escaneado o largo para analizar palabras clave, apóyate en **PDF a Word**.",
+      "en": "## Three-pass method for summarizing dense academic papers\n1. **Pass 1**: Read title, abstract, headings, and conclusions first.\n2. **Pass 2**: Inspect figures, tables, and key claims without getting stuck in math proofs.\n3. **Pass 3**: Summarize each section in your own words without looking back at the page."
     }
   },
   {
@@ -1894,21 +1894,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Divide la hoja en 3 zonas",
+        "desc": "Columna izquierda estrecha (palabras clave/preguntas), columna derecha amplia (notas) y franja inferior (resumen)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Toma notas breves durante la clase",
+        "desc": "Escribe en la zona derecha con abreviaturas y esquemas, sin copiar literalmente cada palabra."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Completa preguntas y resumen al terminar",
+        "desc": "Ese mismo día escribe preguntas de repaso en la izquierda y un resumen de 3 líneas abajo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEl Método Cornell: cómo tomar apuntes de clase organizados y útiles es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe Cornell Note-Taking System: organize useful lecture notes is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué el Método Cornell supera a los apuntes lineales\nCopiar apuntes de corrido crea cuadernos difíciles de repasar antes de un examen. El sistema Cornell convierte tu hoja en una herramienta de autoevaluación.\n\n### Cómo usar las 3 zonas\n- **Columna derecha (70% del ancho)**: Registra definiciones, ejemplos y fórmulas durante la sesión.\n- **Columna izquierda (30% del ancho)**: Al terminar la clase, anota preguntas clave (*¿Qué diferencia X de Y?*). Al estudiar, tapa la columna derecha e intenta responderlas en voz alta.\n- **Pie de página (5 líneas)**: Condensa toda la hoja en 2 o 3 oraciones claras.",
+      "en": "## Active recall built directly into your notes\nSplit your page into a **Notes column (70%)**, a **Cue/Questions column (30%)**, and a **Bottom Summary (5 lines)**. After class, cover the right column and quiz yourself using the cues on the left."
     }
   },
   {
@@ -1935,21 +1935,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Calcula días exactos disponibles por examen",
+        "desc": "Usa la herramienta Diferencia entre Fechas para contar jornadas reales de estudio hasta cada prueba."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Divide el temario en bloques pequeños",
+        "desc": "Asigna temas concretos a bloques de 90 minutos priorizando asignaturas difíciles o de mayor peso."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Reserva los últimos 2 días para simulacros",
+        "desc": "Deja de releer apuntes y resuelve exámenes anteriores o cuestionarios con cronómetro."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEstrategia de estudio para planificar semanas de exámenes finales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nStudy strategy for planning final exam weeks effectively is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Planificación realista para semanas de exámenes finales\nEl error más común es estudiar por inspiración y quedarse sin tiempo para las dos últimas materias.\n\n### Plan de acción en 3 pasos\n1. **Inventario de fechas**: Lista todas tus evaluaciones y calcula los días hábiles reales disponibles con **Diferencia entre Fechas**.\n2. **Repaso espaciado (Spaced Repetition)**: Alterna dos materias por día en lugar de dedicar 10 horas seguidas a una sola; la retención aumenta drásticamente.\n3. **Práctica activa**: Dedica el 60% del tiempo a resolver ejercicios, mapas mentales desde cero o autoevaluaciones.",
+      "en": "## Realistic planning for finals week\n1. Count exact days remaining per exam with the Date Difference tool.\n2. Interleave two subjects per day instead of cramming one for 10 hours.\n3. Dedicate the final 48 hours strictly to timed practice exams and active recall."
     }
   },
   {
@@ -1976,21 +1976,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Elige una sola tarea definida",
+        "desc": "Anota exactamente qué terminarás (ej. 'Redactar 500 palabras de discusión') antes de iniciar el reloj."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Trabaja 25 minutos sin interrupciones",
+        "desc": "Silencia notificaciones del móvil y cierra pestañas ajenas hasta que suene el temporizador."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Descansa 5 minutos y repite",
+        "desc": "Al completar 4 ciclos Pomodoro (2 horas), toma una pausa larga de 20 a 30 minutos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo aplicar la Técnica Pomodoro para estudiar con máxima concentración es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to apply the Pomodoro Technique to study with peak focus is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Vence la fatiga mental con bloques de 25 minutos\nEl cerebro mantiene atención sostenida óptima en intervalos acotados cuando sabe que hay una recompensa próxima.\n\n### Reglas para que Pomodoro funcione de verdad\n- **Protege el bloque**: Si surge una idea o mensaje pendiente durante los 25 minutos, anótalo en un papel y vuelve inmediatamente a tu tarea.\n- **Descanso real de 5 minutos**: Levántate de la silla, bebe agua o mira por la ventana; evita entrar a redes sociales porque fragmentan la memoria de trabajo.\n- **Adapta la duración**: Para programación o redacción profunda puedes usar bloques de **50/10** una vez dominado el ritmo base.",
+      "en": "## Beat mental fatigue with 25-minute focus sprints\n1. Pick one specific deliverable.\n2. Focus for **25 minutes** with notifications off.\n3. Take a **5-minute screen-free break**; after 4 rounds, rest 20–30 minutes. Deep work tasks can scale to 50/10."
     }
   },
   {
@@ -2017,21 +2017,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Conoce los tipos de plagio accidental",
+        "desc": "Copiar sin comillas, parafrasear cambiando solo sinónimos o olvidar citar gráficos ajenos cuenta como plagio."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Registra fuentes mientras investigas",
+        "desc": "Anota autor, año, página y URL en el mismo instante en que extraes una idea."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Genera citas consistentes antes de entregar",
+        "desc": "Valida cada referencia y cita en texto con nuestro Generador de Citas en APA, MLA o Chicago."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nQué es el plagio académico y cómo utilizar herramientas de citación para evitarlo es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWhat is academic plagiarism and how citation tools prevent it is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo proteger tu integridad académica y evitar plagio involuntario\nLa mayoría de los reportes en software antiplagio (Turnitin, Compilatio) no ocurren por mala fe, sino por desorden al tomar apuntes.\n\n### Hábitos infalibles anti-plagio\n- **Separa notas literales de ideas propias**: Usa un color o comillas claras en tus borradores cuando copies un fragmento textual para revisarlo.\n- **Cita también imágenes, datos y tablas**: Cualquier cifra o diagrama tomado de otra publicación necesita fuente al pie.\n- **Parafrasea leyendo y cerrando la fuente**: Lee el párrafo, minimiza la ventana y explícalo con tu propia estructura gramatical antes de agregar la cita.",
+      "en": "## Preventing accidental academic plagiarism\nMost similarity flags happen because researchers mix raw pasted snippets into drafts.\n\n- Clearly mark verbatim quotes in drafts while researching.\n- Cite borrowed charts, figures, and statistics—not just prose.\n- Paraphrase with the original window closed, then add an accurate citation."
     }
   },
   {
@@ -2058,21 +2058,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Prepara documentos y entregas en PDF",
+        "desc": "Usa PDF a Word, Word a PDF, Unir PDF y Comprimir PDF directamente en tu navegador sin registro."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Automatiza bibliografías en segundos",
+        "desc": "Construye referencias APA 7, MLA 9, Chicago, Harvard y IEEE sin errores de puntuación."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Controla extensión y versiones de textos",
+        "desc": "Verifica conteos exactos de palabras y compara revisiones con el comparador de textos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nLas mejores herramientas digitales gratuitas para estudiantes universitarios es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe best free digital tools for university students is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Kit esencial de productividad universitaria sin suscripciones\nNo necesitas pagar licencias costosas para manejar documentos, citas e imágenes en la universidad.\n\n### Herramientas gratuitas y privadas clave\n- **Gestión de documentos**: **PDF a Word**, **Word a PDF**, **Unir PDF** y **Comprimir PDF** (muy útil cuando el campus virtual limita cargas a 5 MB).\n- **Citación sin fallos**: **Generador de Citas** para formatear libros, artículos con DOI, videos y páginas web.\n- **Control editorial**: **Contador de Palabras** (palabras, caracteres sin espacios y tiempo de lectura oral para exposiciones) y **Comparar Textos** para detectar qué cambió un compañero en un borrador grupal.",
+      "en": "## Essential free digital toolkit for university students\n- **Documents**: PDF to Word, Word to PDF, Merge PDF, and Compress PDF locally for strict LMS upload caps.\n- **Citations**: Automated APA 7, MLA 9, Chicago, Harvard, and IEEE builder.\n- **Writing checks**: Word Counter for essay length/speaking pace and Text Diff for collaborative revisions."
     }
   },
   {
@@ -2099,21 +2099,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Coloca el tema central en el medio",
+        "desc": "Escribe la idea núcleo o capítulo principal en el centro de una hoja horizontal."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Ramifica subtemas con palabras clave",
+        "desc": "Saca 4 a 6 ramas principales usando únicamente 1 o 2 palabras por nodo, nunca párrafos largos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Usa colores e iconos por categoría",
+        "desc": "Asigna un color distinto a cada rama para activar la memoria visual en el examen."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear mapas mentales y esquemas conceptuales para repasar materias es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create mind maps and concept diagrams for subject revision is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Mapas mentales que aceleran el repaso antes de un examen\nUn esquema lineal es difícil de recordar de golpe; un mapa visual agrupa conceptos por jerarquía y relaciones.\n\n### Reglas para que funcione al estudiar\n1. **Palabras detonantes**: Escribe *\"Causas económicas\"* en vez de una oración de tres líneas.\n2. **Jerarquía de grosor**: Ramas gruesas para bloques grandes, líneas finas para ejemplos y excepciones.\n3. **Reconstrucción de memoria**: El ejercicio más efectivo es tomar una hoja en blanco al día siguiente e intentar redibujar el mapa completo sin mirar tus apuntes.",
+      "en": "## Mind maps built for fast exam recall\n- Put the core topic in the center on landscape paper.\n- Branch out with 1–2 keyword triggers per node (never full sentences).\n- Color-code branches and test yourself by redrawing the map from memory."
     }
   },
   {
@@ -2140,21 +2140,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Escribe un asunto concreto con tu curso",
+        "desc": "Ejemplo: '[Cálculo II - Grupo B] Consulta sobre fecha de entrega del Proyecto 2'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Saluda formalmente y preséntate breve",
+        "desc": "Indica tu nombre completo y grupo/matrícula en la primera línea sin rodeos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Expón tu solicitud en 1 párrafo y despídete",
+        "desc": "Agradece su tiempo y firma con tu nombre completo y código de estudiante."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nPlantillas y pautas para redactar un correo formal a un profesor es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nTemplates and etiquette to write a formal email to a professor is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo escribir correos académicos que obtienen respuesta rápida\nLos docentes reciben decenas de mensajes diarios; un asunto ambiguo como *\"Duda\"* o un texto sin firma suele quedar relegado.\n\n### Plantilla lista para adaptar\n- **Asunto**: `[Nombre de la Materia - Sección] Motivo breve`\n- **Cuerpo**:\n  Estimado/a Prof. [Apellido]:\n  Soy [Tu Nombre], estudiante de su curso [Materia, horario o grupo]. Le escribo brevemente para consultarle respecto a [tema concreto o duda puntual].\n  Quedo atento a sus indicaciones. Muchas gracias por su tiempo.\n  Atentamente, [Tu Nombre completo] | Matrícula: [XXXX].",
+      "en": "## Writing professional emails to professors\n- **Subject**: `[Course Name - Section] Specific Topic`\n- Keep the body under 120 words: polite greeting, who you are, clear question/request, thank you, and full name + student ID."
     }
   },
   {
@@ -2181,21 +2181,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Bloquea horarios fijos en calendario",
+        "desc": "Trata tus horas de estudio como citas inamovibles de trabajo (ej. 19:00 a 20:30 de lunes a jueves)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aprovecha micro-bloques de 20 minutos",
+        "desc": "Usa trayectos o pausas para leer resúmenes, escuchar podcasts académicos o revisar citas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Protege al menos 1 día libre completo",
+        "desc": "Planifica cargas semanales con margen para evitar entregas nocturnas que causan agotamiento."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nGestión del tiempo para estudiantes que trabajan: claves para no agotarse es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nTime management for working students: keys to avoiding burnout is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Equilibrio sostenible entre empleo y estudios\nIntentar estudiar después de una jornada laboral de 8 horas sin planificación previa conduce rápidamente al desgaste físico y mental.\n\n### Tres tácticas realistas de alto impacto\n1. **Prioriza el fin de semana para tareas pesadas**: Deja la redacción profunda o prácticas largas para mañanas descansadas de sábado/domingo y dedica las noches entre semana a repasos cortos.\n2. **Procesa entregas rápido**: Optimiza conversión de PDFs y generación de citas con herramientas instantáneas en lugar de perder una hora formateando a mano.\n3. **Regla del sueño mínimo**: Dormir menos de 6 horas reduce la consolidación de memoria y multiplica los errores al día siguiente.",
+      "en": "## Sustainable time management when working and studying\n- Protect fixed 60–90 minute study blocks on weekday evenings for light review, and reserve fresh weekend mornings for heavy writing.\n- Automate tedious formatting tasks (PDF exports, citation styles) so scarce time goes to actual learning."
     }
   },
   {
@@ -2222,21 +2222,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Reduce la fricción de arranque (Regla de 5 min)",
+        "desc": "Comprométete a trabajar solo 5 minutos abriendo el documento; empezar rompe el bloqueo mental."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Elimina disparadores visuales",
+        "desc": "Deja el teléfono en otra habitación y cierra correo, mensajería y redes durante el bloque."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Define entregables visibles por sesión",
+        "desc": "Cambia metas vagas ('Avanzar tesis') por acciones concretas ('Terminar tabla de 5 autores')."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo vencer la procrastinación digital y concentrarte en el trabajo profundo es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to beat digital procrastination and focus on deep work is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo entrar en estado de Trabajo Profundo (Deep Work)\nLa procrastinación rara vez es pereza; casi siempre es una respuesta de evasión ante una tarea percibida como demasiado grande o ambigua.\n\n### Protocolo de arranque inmediato\n1. **Trocea la tarea**: En lugar de poner *\"Hacer informe\"*, escribe *\"Paso 1: escribir los 3 subtítulos y el primer párrafo\"*.\n2. **Ambiente libre de interrupciones**: Cada notificación rompe el foco y requiere hasta 20 minutos para recuperar la concentración profunda.\n3. **Usa herramientas sin distracciones**: Trabaja con utilidades rápidas que no exigen abrir decenas de pestañas publicitarias.",
+      "en": "## Overcoming digital procrastination and entering Deep Work\n- Break overwhelming tasks into tiny concrete first actions.\n- Place your smartphone in another room during focus blocks—even a silent screen on the desk drains attention.\n- Work toward a clear single output per session."
     }
   },
   {
@@ -2263,21 +2263,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Lista tus pendientes de la semana",
+        "desc": "Vuelca todas tus tareas académicas, laborales y personales en una sola lista."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Clasifica en 4 cuadrantes claros",
+        "desc": "Separa lo Urgente+Importante (Hacer hoy), Importante No Urgente (Planificar), Urgente No Importante (Delegar) y Resto (Eliminar)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Protege el Cuadrante 2 (Importante)",
+        "desc": "Dedica tiempo diario a estudiar, prevenir y planificar para evitar vivir apagando incendios en el Cuadrante 1."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nLa Matriz de Eisenhower: cómo priorizar tareas urgentes vs. importantes es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe Eisenhower Matrix: prioritizing urgent vs. important tasks is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Deja de confundir lo urgente con lo verdaderamente importante\nResponder mensajes al instante da sensación de productividad, pero suele robar horas a los proyectos que definen tus resultados.\n\n### Los 4 cuadrantes prácticos\n- **Cuadrante 1 — Hacer ya (Urgente + Importante)**: Exámenes mañana, entregas con fecha límite hoy.\n- **Cuadrante 2 — Planificar en agenda (Importante, no urgente)**: Investigación, redacción de tesis, ejercicio, copias de seguridad. *Aquí ocurre el crecimiento real.*\n- **Cuadrante 3 — Delegar o acotar (Urgente, poco importante)**: Interrupciones o reuniones sin agenda clara.\n- **Cuadrante 4 — Eliminar**: Navegación sin propósito o tareas irrelevantes.",
+      "en": "## Separating urgent noise from important work\n- **Q1 (Urgent & Important)**: Do today (deadlines, crises).\n- **Q2 (Not Urgent & Important)**: Schedule on calendar (thesis writing, strategy, backups)—this prevents Q1 fires.\n- **Q3 (Urgent, Not Important)**: Delegate or batch.\n- **Q4 (Neither)**: Eliminate."
     }
   },
   {
@@ -2304,21 +2304,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Captura todo fuera de tu cabeza",
+        "desc": "Usa una bandeja única de entrada (archivo de notas o gestor) para anotar ideas, enlaces y pendientes."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Procesa aplicando la regla de 2 minutos",
+        "desc": "Si una acción toma menos de 2 minutos, ejecútala al instante; si no, delégala o agenda el siguiente paso."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Haz una revisión semanal de 15 minutos",
+        "desc": "Cada viernes limpia tu bandeja de descargas, archiva documentos cerrados y planifica la semana siguiente."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nMetodología GTD (Getting Things Done): guía práctica para el ordenador es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nGTD (Getting Things Done) methodology: practical PC guide is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Sistema GTD aplicado al trabajo digital diario\nTu mente sirve para generar ideas, no para funcionar como recordatorio saturado de 30 pendientes abiertos.\n\n### Flujo de 5 pasos adaptado al ordenador\n1. **Capturar**: Reúne correos pendientes y notas dispersas en una sola lista.\n2. **Aclarar**: Pregúntate *\"¿Cuál es exactamente la próxima acción física?\"* (ej. en vez de *\"PDF contrato\"*, pon *\"Firmar PDF y enviarlo a Ana\"*).\n3. **Organizar**: Separa proyectos activos de archivos de referencia.\n4. **Reflexionar**: Revisión breve cada viernes.\n5. **Ejecutar**: Elige qué hacer según tu energía y tiempo disponible.",
+      "en": "## Practical Getting Things Done (GTD) on your computer\n1. **Capture** every loose task into one trusted inbox.\n2. **Clarify** the exact next physical action (apply the 2-minute rule immediately).\n3. **Review weekly** for 15 minutes to keep Downloads and task lists zeroed out."
     }
   },
   {
@@ -2345,21 +2345,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Crea únicamente 3 carpetas raíz",
+        "desc": "Organiza todo bajo '01_Activo', '02_Archivo_Referencia' y '03_Bandeja_Temporal'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Mueve archivos del escritorio hoy",
+        "desc": "Vacía el escritorio colocando proyectos actuales en Activo y material antiguo en Archivo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Vacía la Bandeja Temporal cada viernes",
+        "desc": "Borra instaladores o borradores viejos y comprime o archiva lo que deba conservarse."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEl sistema de 3 carpetas para tener un escritorio de ordenador limpio y ordenado es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe 3-folder system to keep a clean and productive PC desktop is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## El método minimalista de 3 carpetas contra el caos visual\nUn escritorio lleno de 80 iconos y capturas de pantalla consume tiempo visual y ralentiza tu búsqueda diaria.\n\n### Estructura de las 3 carpetas\n- **`01_Activo`**: Únicamente los proyectos, materias o clientes en los que trabajas esta semana.\n- **`02_Archivo`**: Proyectos terminados ordenados por año (`2025`, `2026`), certificados y facturas guardadas.\n- **`03_Temporal`**: Capturas rápidas, archivos recién descargados o convertidos que deben eliminarse o moverse al final de la semana.\n\n### Regla de oro\nMantén el fondo de pantalla completamente despejado dejando solo accesos a esas 3 carpetas.",
+      "en": "## The 3-folder system for a zero-clutter desktop\n- **`01_Active`**: Current week's projects and courses only.\n- **`02_Archive`**: Completed work organized by year and category.\n- **`03_Inbox_Temp`**: Fresh downloads and screenshots cleared out every Friday."
     }
   },
   {
@@ -2386,21 +2386,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Mantén 3 copias de tus archivos críticos",
+        "desc": "Conserva el archivo original de trabajo más al menos 2 copias de respaldo independientes."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa 2 soportes distintos",
+        "desc": "Combina almacenamiento en tu disco interno con un disco externo o memoria USB cifrada."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Guarda 1 copia fuera de casa (Nube cifrada)",
+        "desc": "Sincroniza tus carpetas vitales en la nube por si ocurre robo, incendio o falla eléctrica."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEstrategia 3-2-1 para hacer copias de seguridad de tus documentos esenciales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe 3-2-1 backup strategy for protecting your essential files is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## La regla de oro 3-2-1 contra pérdida total de datos\nUn disco SSD puede fallar sin previo aviso en cualquier segundo; confiar en una sola memoria USB no es un respaldo.\n\n### Cómo aplicar la Estrategia 3-2-1 hoy\n- **3 copias**: Tu archivo original en la PC + 2 copias de seguridad.\n- **2 medios diferentes**: Por ejemplo, el SSD de tu portátil + un disco duro externo guardado en un cajón.\n- **1 copia externa (off-site)**: Respaldo automático en la nube (OneDrive, Google Drive, iCloud o Backblaze) protegido con **contraseña fuerte y 2FA**.\n\n### Tip práctico\nComprime tus lotes históricos en PDF antes de respaldarlos para ahorrar espacio en la nube.",
+      "en": "## The 3-2-1 backup strategy explained\n- Keep **3 copies** of critical files (1 primary + 2 backups).\n- Store on **2 different media types** (e.g., internal SSD + external drive).\n- Keep **1 copy off-site** (encrypted cloud storage protected by 2FA)."
     }
   },
   {
@@ -2427,21 +2427,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Alinea el borde superior a la altura de tus ojos",
+        "desc": "Eleva tu portátil o monitor con un soporte para evitar doblar el cuello hacia abajo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aplica la regla visual 20-20-20",
+        "desc": "Cada 20 minutos, mira un punto a 20 pies (6 metros) de distancia durante al menos 20 segundos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Ajusta brillo y contraste al entorno",
+        "desc": "Iguala la luminosidad del monitor a la luz de tu habitación y usa modo oscuro por la noche."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nErgonomía frente a la pantalla: postura, descansos y configuración visual es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nScreen ergonomics: posture, break schedules, and visual setup is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cuida tu cuello, muñecas y vista durante jornadas digitales\nPasar 6 a 10 horas frente a un portátil apoyado directo sobre la mesa provoca fatiga cervical y sequedad ocular crónica.\n\n### Checklist rápido de puesto ergonómico\n- **Distancia visual**: Mantén la pantalla a la longitud de un brazo extendido (50–70 cm).\n- **Ángulo de brazos**: Codos doblados cerca de 90 grados con muñecas rectas y pies apoyados planos en el suelo.\n- **Descanso ocular 20-20-20**: Cada 20 minutos enfoca un objeto lejano por 20 segundos y parpadea conscientemente para lubricar el ojo.",
+      "en": "## Desk ergonomics and eye protection\n- Position the top third of your screen at eye level, 50–70 cm away.\n- Keep elbows at 90 degrees and wrists neutral.\n- Follow the **20-20-20 rule**: every 20 minutes, look 20 feet (6 m) away for 20 seconds."
     }
   },
   {
@@ -2468,21 +2468,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Activa el ahorro de memoria del navegador",
+        "desc": "En Chrome o Edge ve a Configuración > Rendimiento y activa el suspensor automático de pestañas inactivas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Agrupa por proyecto y contrae grupos",
+        "desc": "Haz clic derecho en una pestaña > 'Añadir pestaña a un nuevo grupo' y colapsa los que no usas ahora."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Guarda enlaces largos en marcadores por tema",
+        "desc": "Cierra pestañas de 'para leer luego' guardándolas en una carpeta de marcadores con Ctrl+Mayús+D."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo gestionar cientos de pestañas abiertas en el navegador sin ralentizar la PC es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to manage hundreds of browser tabs without slowing your PC is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Recupera memoria RAM y claridad mental en tu navegador\nCada pestaña activa mantiene procesos de JavaScript y caché en memoria que pueden consumir entre 150 MB y 400 MB de RAM.\n\n### Soluciones integradas sin instalar extensiones pesadas\n- **Grupos de pestañas colapsables**: Agrupa tus pestañas por materia o cliente con clic derecho y haz clic en el título del grupo para contraerlas visualmente.\n- **Guardar todas las pestañas de golpe**: Pulsa `Ctrl + Mayús + D` (Windows) o `Cmd + Shift + D` (Mac) para guardar toda la ventana en una carpeta de marcadores fechada y cerrar todo sin miedo a perder referencias.\n- **Suspensión automática**: Activa el modo de ahorro de memoria en los ajustes de rendimiento de tu navegador.",
+      "en": "## Taming browser tab overload without slowing your PC\n- Enable built-in **Memory Saver** in Chrome/Edge performance settings.\n- Right-click tabs to organize collapsible **Tab Groups** by project.\n- Press `Ctrl + Shift + D` (`Cmd + Shift + D` on Mac) to save all open tabs into a dated bookmark folder and close the window safely."
     }
   },
   {
@@ -2509,21 +2509,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Detecta acciones que repites más de 3 veces",
+        "desc": "Registra conversiones de formato, renombrado de lotes, firmas o respuestas idénticas que haces a diario."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Estandariza plantillas y fragmentos",
+        "desc": "Guarda respuestas frecuentes, estructuras de citas o formatos JSON en una hoja rápida reutilizable."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Usa utilidades de lote en un clic",
+        "desc": "Procesa múltiples imágenes a WebP o une paquetes de PDFs de golpe en el navegador."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nIdentificación y automatización de tareas digitales repetitivas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nIdentifying and automating repetitive digital tasks is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Recupera horas semanales automatizando micro-tareas\nSi ejecutas exactamente la misma secuencia de clics tres veces a la semana, es candidata inmediata para estandarización.\n\n### Dónde empezar hoy mismo\n- **Textos repetitivos**: Crea atajos de teclado o plantillas de correo en lugar de redactar desde cero cada mensaje.\n- **Lotes de documentos**: Usa **Unir PDF** y **JPG a WebP** para procesar varios archivos juntos en segundos.\n- **Datos técnicos**: Valida estructuras API con el **Formateador JSON** antes de probar integraciones manualmente.",
+      "en": "## Automating repetitive digital tasks\n- Spot tasks repeated more than 3 times a week.\n- Build reusable email snippets and citation templates.\n- Batch-convert images to WebP or merge PDFs locally in one pass."
     }
   },
   {
@@ -2550,21 +2550,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Aplica skimming a títulos y primeras frases",
+        "desc": "Lee el primer enunciado de cada párrafo para captar el hilo argumental sin detenerte en adornos."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa scanning para datos y cifras puntuales",
+        "desc": "Desliza la vista buscando fechas, porcentajes, nombres propios o términos técnicos con Ctrl+F."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Silencia la subvocalización en texto informativo",
+        "desc": "Agrupa bloques de 3 a 4 palabras por fijación visual en lugar de pronunciar mentalmente cada sílaba."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nTécnicas de lectura rápida y escaneo visual de documentos largos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nSpeed reading and visual scanning techniques for long documents is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo leer informes extensos sin perder comprensión\nNo todos los documentos merecen el mismo ritmo de lectura: una novela se disfruta palabra por palabra, mientras un expediente de 60 páginas se inspecciona estratégicamente.\n\n### Skimming vs. Scanning\n- **Skimming (Lectura panorámica)**: Lee portada, índice, introducción, primeras oraciones de cada párrafo y conclusiones para extraer la estructura global en 5 minutos.\n- **Scanning (Búsqueda focalizada)**: Busca respuestas específicas usando palabras ancla o atajos `Ctrl + F` en archivos PDF.\n- **Evaluación de extensión**: Usa el **Contador de Palabras** para conocer de antemano cuántos minutos reales tomará leer un manuscrito.",
+      "en": "## Fast reading and visual scanning for long documents\n- Use **skimming** (headings, topic sentences, conclusions) for structural overview.\n- Use **scanning** (`Ctrl + F`, anchor numbers) for pinpoint retrieval."
     }
   },
   {
@@ -2591,21 +2591,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Fija una hora de cierre el viernes",
+        "desc": "Deja anotadas las 3 prioridades del lunes siguiente para liberar la mente durante el fin de semana."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Desactiva notificaciones laborales el sábado",
+        "desc": "Pausa avisos de correo y chats de trabajo fuera de horario mediante perfiles 'No Molestar'."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Agenda actividades físicas sin pantalla",
+        "desc": "Sustituye el desplazamiento pasivo en móvil por lectura en papel, caminata o descanso real."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nDesconexión digital el fin de semana: recupera tu energía mental es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWeekend digital detox: recharge your mental energy is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué desconectar el fin de semana mejora tu rendimiento el lunes\nRevisar mensajes de trabajo cada 20 minutos durante el domingo impide que el sistema nervioso salga del modo alerta.\n\n### Protocolo práctico de cierre semanal\n1. **Cierre limpio el viernes**: Vacía tu escritorio digital y define el primer paso del lunes antes de apagar el equipo.\n2. **Separa dispositivos o perfiles**: Usa un perfil de navegador laboral y otro personal, o silencia apps corporativas hasta el lunes.\n3. **Calcula tus ciclos de descanso**: Planifica vacaciones o días libres con **Diferencia entre Fechas** con meses de antelación.",
+      "en": "## Weekend digital detox for sustainable focus\n- Write Monday's top 3 priorities before closing Friday to stop open-loop anxiety.\n- Mute work chats/emails under scheduled Do Not Disturb.\n- Replace passive scrolling with screen-free outdoor or creative time."
     }
   },
   {
@@ -2632,21 +2632,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Comprueba si tu PDF es texto real o foto",
+        "desc": "Intenta seleccionar una palabra con el ratón; si se marca toda la hoja como bloque azul, es una imagen escaneada."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Prepara la imagen con alto contraste",
+        "desc": "Asegura buena iluminación, fondo blanco limpio y texto recto horizontal antes de reconocer caracteres."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Revisa signos y acentos tras la extracción",
+        "desc": "Corrige manualmente confusiones típicas del OCR como '1' vs 'l', '0' vs 'O' o tildes rotas."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nQué es la tecnología OCR y cómo extraer texto de imágenes escaneadas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWhat is OCR technology and how to extract text from scans is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo funciona el Reconocimiento Óptico de Caracteres (OCR)\nUn escáner tradicional guarda la página como una fotografía (mapa de píxeles) donde las palabras no pueden buscarse ni copiarse.\n\n### Cómo lograr texto extraído casi perfecto\n- **Iluminación uniforme**: Evita sombras de tu mano o pliegues del libro sobre el texto.\n- **Contraste blanco y negro**: Convertir una captura grisácea a escala de grises de alto contraste eleva la precisión del OCR por encima del 98%.\n- **Edición posterior**: Una vez extraído el texto en PDF o DOCX, usa **Comparar Textos** o un corrector ortográfico para pulir caracteres ambiguos (`rn` por `m`, `0` por `O`).",
+      "en": "## How Optical Character Recognition (OCR) works\nScanners save pages as flat bitmaps. OCR analyzes glyph shapes to turn pixels back into selectable text.\n\n- Ensure straight alignment, even lighting, and crisp contrast.\n- Proofread common OCR swaps (`0`/`O`, `1`/`l`, `rn`/`m`) after conversion."
     }
   },
   {
@@ -2673,21 +2673,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Captura el ticket el mismo día antes que se borre",
+        "desc": "El papel térmico de los recibos pierde tinta en semanas; fotografíalo sobre fondo oscuro con buena luz."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Nombra con fecha ISO y proveedor",
+        "desc": "Usa el formato AAAA-MM-DD_Proveedor_Monto.pdf para ordenar cronológicamente sin esfuerzo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Consolida por mes en un PDF único",
+        "desc": "Convierte fotos JPG a PDF y únelas en un archivo mensual listo para tu contador."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nFlujo de trabajo para digitalizar facturas y tickets deducibles de impuestos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWorkflow to digitize tax receipts and deductible invoices is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Adiós a las cajas de tickets borrosos en cierre fiscal\nLa tinta térmica de recibos de combustible o restaurantes se desvanece con el calor y el roce.\n\n### Sistema de 3 minutos por semana\n1. **Fotografía inmediata**: Saca foto nítida al ticket recién emitido sobre una mesa plana.\n2. **Conversión a PDF**: Convierte el lote semanal con **JPG a PDF**.\n3. **Archivo mensual consolidado**: Usa **Unir PDF** para entregar a tu asesor contable un único archivo limpio por mes (ej. `2026-03_Gastos_Deducibles.pdf`).",
+      "en": "## Tax-ready workflow for paper receipts and invoices\nThermal receipt ink fades quickly—capture receipts the same day on a flat contrasting surface, convert via **JPG to PDF**, and merge monthly packets (`2026-03_Expenses.pdf`) for your accountant."
     }
   },
   {
@@ -2714,21 +2714,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Endereza la rotación de la hoja",
+        "desc": "Un texto inclinado incluso 5 grados reduce drásticamente el reconocimiento automático."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aumenta el contraste y aclara el fondo",
+        "desc": "Elimina tonos amarillentos o grises para que el papel luzca blanco y la tinta negra."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Redimensiona evitando re-compresión agresiva",
+        "desc": "No bajes la calidad por debajo del 85% si vas a leer letra pequeña de contratos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo mejorar la legibilidad de un documento escaneado borroso antes de extraer texto es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to enhance the readability of blurry scanned documents is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Rescata escaneos oscuros o tomados con cámara de móvil\nAntes de descartar una fotografía borrosa o enviarla ilegible a un cliente o juzgado:\n\n### Mejoras prácticas paso a paso\n1. **Recorta bordes innecesarios**: Elimina el fondo de la mesa o dedos alrededor de la hoja.\n2. **Ajusta nitidez y exposición**: Sube ligeramente exposición y contraste para blanquear sombras de papel arrugado.\n3. **Exporta sin artefactos**: Si guardas la foto final para enviarla como documento oficial, usa **JPG a PDF** preservando resolución legible.",
+      "en": "## Improving blurry scans before OCR or submission\n1. Crop out desk background clutter.\n2. Straighten page skew and boost black/white contrast.\n3. Export cleanly to PDF without aggressive compression artifacts."
     }
   },
   {
@@ -2755,21 +2755,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa 300 DPI para documentos estándar",
+        "desc": "Es el punto óptimo para contratos, cédulas, actas y lectura OCR precisa sin pesos exagerados."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa 150 DPI para archivos de archivo ligero",
+        "desc": "Suficiente para lectura en pantalla cuando el portal exige archivos menores a 2 MB."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Sube a 600 DPI solo en planos o sellos finos",
+        "desc": "Reservado para fotografías históricas, firmas diminutas o planos arquitectónicos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nResolución recomendada (DPI) y contraste para escanear documentos oficiales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nRecommended resolution (DPI) and contrast for scanning paperwork is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Tabla definitiva de DPI según el tipo de documento\nEscanear todo a 1200 DPI genera archivos gigantescos de 80 MB difíciles de abrir; escanear a 72 DPI deja los números ilegibles.\n\n### Valores recomendados\n- **150 DPI**: Lectura en pantalla y envío rápido por formularios web estrictos.\n- **300 DPI (Estándar universal)**: Trámites oficiales, pasaportes, escrituras y reconocimiento OCR profesional.\n- **600 DPI**: Sellos notariales pequeños, planos técnicos o restauración fotográfica.\n\n### Modo de color\nUsa **Escala de grises** para texto puro (reduce el peso a la mitad respecto a color RGB) o **Color** únicamente cuando haya sellos azules o fotografías de identidad.",
+      "en": "## Recommended DPI settings for scanning official documents\n- **150 DPI**: Screen reading and tight upload limits.\n- **300 DPI (Standard)**: Official IDs, contracts, and OCR.\n- **600 DPI**: Fine stamps, architectural drawings, or archival photos.\nUse Grayscale for text-only pages to halve file size."
     }
   },
   {
@@ -2796,21 +2796,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Evita aplastar el lomo en escáner plano",
+        "desc": "No presiones la tapa para aplanar el centro; usa una cámara cenital con luz difusa lateral."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa una lámina de vidrio limpia o soportes en V",
+        "desc": "Mantén el libro abierto a 90–120 grados sobre un cojín de soporte para no quebrar el cosido."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Empaqueta las capturas en un único PDF",
+        "desc": "Ordena las imágenes capturadas y compílalas en un tomo portable con Imagen a PDF."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo digitalizar páginas de libros antiguos sin dañar su encuadernación es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to digitize antique book pages without damaging bindings is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Digitalización conservadora para libros frágiles\nForzar un libro antiguo o encuadernado sobre el cristal de una fotocopiadora despega las hojas y quiebra el lomo en minutos.\n\n### Técnica segura sin escáner de cuna costoso\n- **Iluminación lateral a 45°**: Coloca dos lámparas suaves a ambos lados para evitar reflejos en papel satinado.\n- **Apertura máxima de 110°**: Fotografía primero todas las páginas pares y luego todas las impares usando un soporte en ángulo.\n- **Compilación ordenada**: Convierte y combina todas las láminas con **JPG a PDF** y **Unir PDF**.",
+      "en": "## Digitizing fragile or antique books safely\nAvoid pressing spines flat onto flatbed glass. Shoot pages with overhead/angled lighting at a 90–110 degree cradle angle, then assemble pages with **JPG to PDF**."
     }
   },
   {
@@ -2837,21 +2837,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Configura codificación UTF-8 en todo el flujo",
+        "desc": "Evita abrir CSV o textos planos en formato ANSI/Latin-1 para no ver símbolos rotos como 'Ã¡'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Verifica diccionarios de ambos idiomas",
+        "desc": "Marca fragmentos en inglés o francés con su idioma en Word para que el corrector no los subraye por error."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Compara traducciones lado a lado",
+        "desc": "Usa Comparar Textos o Base64 UTF-8 para validar integridad de tildes, eñes y diéresis."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo procesar documentos bilingües con caracteres especiales y acentos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to process bilingual documents with special characters is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo evitar el clásico error de tildes rotas (`Ã³`, `ï¿½`)\nCuando intercambias textos entre Windows, Mac, sistemas web y archivos CSV, una mala codificación corrompe `á`, `ñ`, `ü` o `ç`.\n\n### Reglas de oro UTF-8\n- **Siempre exporta como UTF-8**: Tanto en editores de texto como en Excel (`CSV UTF-8 delimitado por comas`).\n- **Fuentes compatibles**: Para convertir a PDF sin cuadros vacíos (`□`), usa fuentes completas como Calibri, Arial, Noto Sans o Times New Roman.\n- **Verificación de cambios**: Si tradujiste un documento en equipo, revisa diferencias entre versiones con **Comparar Textos**.",
+      "en": "## Handling bilingual documents and accented characters safely\nAlways save plain-text and CSV files as **UTF-8** to avoid mojibake (`Ã¡`, ``). In Word, tag foreign paragraphs with their proofing language and verify revisions with **Text Diff**."
     }
   },
   {
@@ -2878,21 +2878,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Comprueba el origen del documento",
+        "desc": "Si nace desde Word o Google Docs, exporta directamente a PDF para conservar texto vectorial nativo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aplica OCR si proviene de escáner",
+        "desc": "Para hojas fotografiadas, ejecuta reconocimiento OCR para incrustar texto invisible seleccionable bajo la imagen."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Prueba la búsqueda con Ctrl+F",
+        "desc": "Abre el archivo final y verifica que puedas buscar palabras clave y copiar párrafos sin errores."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear un archivo PDF con capa de texto buscable (Searchable PDF) es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create a searchable PDF with selectable text layers is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Diferencia entre PDF de imagen y PDF buscable\nUn PDF generado exportando desde **Word a PDF** ya es 100% buscable, seleccionable y nítido a cualquier zoom.\n\n### Cuándo necesitas crear la capa de texto\nCuando digitalizas contratos en papel, tu escáner genera un PDF que en realidad contiene solo imágenes PNG/JPG incrustadas. Si intentas buscar una cláusula con `Ctrl + F`, arrojará 0 resultados.\n- **Solución para archivos editables**: Si redactaste en Word, usa **Word a PDF** en Toolbox Word (conserva capa de texto vectorial).\n- **Solución para escaneos**: Usa software OCR que conserve el aspecto visual original mientras añade la capa de texto oculta debajo.",
+      "en": "## Creating a Searchable PDF\nDocuments exported directly via **Word to PDF** retain a crisp vector text layer. Scanned PDFs contain flat images and require an OCR pass so `Ctrl + F` search and text selection work reliably."
     }
   },
   {
@@ -2919,21 +2919,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Depura antes de escanear",
+        "desc": "Descarta duplicados, folletos vencidos y copias sin valor legal antes de perder tiempo digitalizando."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Establece una taxonomía fija por año y área",
+        "desc": "Define carpetas claras (Contratos, Contabilidad, Legal, RRHH) y nombres con fecha AAAA-MM-DD."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Consolida expedientes y respalda en 3-2-1",
+        "desc": "Une anexos sueltos en PDF únicos, comprímelos y configura copia automática cifrada."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nOficina sin papel: plan paso a paso para digitalizar archivos físicos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nPaperless office: step-by-step roadmap to digitize paper archives is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Transición ordenada hacia una oficina sin papel\nEscanear una montaña entera de archivadores sin clasificar solo traslada el desorden físico al disco duro.\n\n### Plan práctico en 4 semanas\n1. **Semana 1 — Purga física**: Destruye papelería obsoleta que ya superó su plazo fiscal.\n2. **Semana 2 — Flujo de entrada**: Digitaliza todo papel nuevo el mismo día usando **Imagen a PDF** o escáner dúplex.\n3. **Semana 3 — Archivo histórico**: Escanea únicamente expedientes vigentes agrupados por carpeta y consolidados con **Unir PDF**.\n4. **Semana 4 — Respaldo seguro**: Verifica copias en nube cifrada y disco externo.",
+      "en": "## Step-by-step paperless office transition\n1. Shred outdated duplicates before scanning.\n2. Scan incoming mail daily.\n3. Bundle multi-page dossiers with **Merge PDF** using `YYYY-MM-DD` naming and enforce a 3-2-1 encrypted backup."
     }
   },
   {
@@ -2960,21 +2960,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Elige JPG para fotografías clásicas",
+        "desc": "Ideal para compatibilidad universal en correos, impresoras y documentos antiguos sin transparencia."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Elige PNG para logos con fondo transparente",
+        "desc": "Usa compresión sin pérdida cuando necesites bordes exactos en texto, capturas o transparencia."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Elige WebP o AVIF para sitios web rápidos",
+        "desc": "Reducen entre un 30% y 70% el peso respecto a JPG/PNG soportando transparencia y alta nitidez."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nDiferencias entre formatos de imagen JPG, PNG, WebP y AVIF es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nDifferences between image formats JPG, PNG, WebP, and AVIF is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Guía definitiva de formatos de imagen modernos\nElegir el formato incorrecto puede hacer que un logotipo pese 4 MB o que una fotografía luzca pixelada.\n\n### Cuándo usar cada formato\n- **JPG / JPEG**: Mejor para fotos ricas en colores donde la transparencia no es necesaria. Pesa poco, aunque pierde algo de detalle en cada re-guardado.\n- **PNG**: Compresión sin pérdida (*lossless*) con soporte de canal alfa (transparencia). Excelente para logotipos, capturas de interfaz y diagramas.\n- **WebP**: Estándar moderno creado para la web; combina el bajo peso del JPG con la transparencia del PNG. Convierte fácil con **JPG a WebP** y **PNG a WebP**.\n- **AVIF**: Compresión aún más agresiva para webs modernas, aunque con menor compatibilidad en editores de escritorio antiguos.",
+      "en": "## JPG vs. PNG vs. WebP vs. AVIF\n- **JPG**: Universal compatibility for standard photos (no transparency).\n- **PNG**: Lossless crisp edges + alpha transparency for UI screenshots and logos.\n- **WebP**: Modern web default combining transparency and 30–70% smaller files.\n- **AVIF**: Next-gen compression with slightly narrower legacy tool support."
     }
   },
   {
@@ -3001,21 +3001,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Audita tus imágenes más pesadas",
+        "desc": "Identifica banners PNG o fotos JPG que superen los 300 KB en tu sitio web o tienda online."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Convierte localmente a WebP (calidad 80-85%)",
+        "desc": "Arrastra tus archivos a JPG a WebP o PNG a WebP en Toolbox Word manteniendo transparencia."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Redimensiona al ancho real de diseño",
+        "desc": "Evita subir fotos de 4000 px para espacios de 800 px; combínalo con Redimensionar Imagen."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nPor qué convertir imágenes a WebP reduce el tiempo de carga de tu web un 70% es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWhy converting images to WebP speeds up web page load by 70% is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Impacto directo de WebP en velocidad, SEO y Core Web Vitals\nLas imágenes suelen representar más del 60% del peso total de una página web. Google PageSpeed penaliza imágenes pesadas en JPG o PNG sin optimizar.\n\n### Beneficios comprobados de migrar a WebP\n- **Ahorro del 25% al 70% en peso**: Una portada de 1.2 MB en PNG baja a ~220 KB en WebP manteniendo la misma nitidez visual.\n- **Transparencia ligera**: A diferencia del JPG, WebP soporta fondos transparentes ocupando una fracción del tamaño de un PNG-24.\n- **Compatibilidad > 97%**: Todos los navegadores modernos (Chrome, Safari, Firefox, Edge, iOS y Android) soportan WebP de forma nativa.",
+      "en": "## Why converting to WebP speeds up websites by up to 70%\nWebP delivers 25–70% smaller payloads than JPG/PNG while keeping crisp visuals and optional alpha transparency, directly improving Largest Contentful Paint (LCP) and mobile Core Web Vitals across >97% of browsers."
     }
   },
   {
@@ -3042,21 +3042,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Parte de un icono cuadrado simple",
+        "desc": "Usa un isotipo legible incluso en 16×16 píxeles; evita incluir frases o fotos detalladas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Genera los tamaños estándar multi-dispositivo",
+        "desc": "Exporta 16×16 y 32×32 (.ico/.png) para pestañas, más 180×180 para Apple Touch Icon y 192×192."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Declara las etiquetas en tu <head>",
+        "desc": "Coloca los archivos en la raíz o /public y enlaza rel='icon' y rel='apple-touch-icon' en HTML."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo generar un favicon profesional en formato ICO y PNG para tu web es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to generate a professional favicon in ICO and PNG format is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Diseño y tamaños esenciales de un Favicon moderno\nEl favicon es el icono que aparece en la pestaña del navegador, marcadores y resultados de búsqueda de Google.\n\n### Medidas imprescindibles\n- **`favicon.ico` o `32×32 px`**: Pestañas de escritorio.\n- **`180×180 px` (`apple-touch-icon.png`)**: Acceso directo en pantalla de inicio en iPhone/iPad.\n- **`192×192` y `512×512 px`**: Aplicaciones Web Progresivas (PWA) y Android.\n\n### Consejo de diseño\nAsegura buen contraste tanto sobre pestañas claras como oscuras; usa nuestro **Generador de Favicon** para obtener todos los formatos en segundos.",
+      "en": "## Building a crisp multi-device favicon\nStart with a simple square mark that stays legible at 16×16 px. Generate `16×16`/`32×32` icons for desktop tabs, `180×180` for Apple Touch, and `192×192`/`512×512` for Android/PWA manifests."
     }
   },
   {
@@ -3083,21 +3083,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Elimina la espera de subida y descarga",
+        "desc": "Como el archivo ya está en tu disco, el navegador lo lee directo de la RAM sin gastar ancho de banda."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Garantiza privacidad por arquitectura",
+        "desc": "Ningún tercero puede interceptar, registrar o filtrar nóminas, contratos o fotos familiares."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Funciona incluso sin conexión estable",
+        "desc": "Una vez cargada la herramienta, motores WebAssembly y Canvas procesan en tu propio procesador."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nVentajas del procesamiento de archivos 100% en el navegador frente a la nube es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nAdvantages of 100% browser-based file processing vs. cloud servers is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué el procesamiento 100% local cambia las reglas de seguridad\nEn los sitios web tradicionales, al pulsar \"Subir PDF\", tu documento viaja por internet hasta un servidor desconocido donde queda almacenado temporalmente.\n\n### Ventajas técnicas del procesamiento client-side\n1. **Cero transferencia de archivos**: Tus documentos médicos, fiscales o corporativos nunca abandonan la memoria de tu dispositivo.\n2. **Velocidad instantánea**: Un PDF de 20 MB tarda segundos o minutos en subirse en conexiones móviles lentas; localmente se abre al instante.\n3. **Cumplimiento sencillo de privacidad**: Al no haber transmisión a servidores externos, eliminas riesgos de brechas en la nube.",
+      "en": "## Browser-native processing vs. cloud uploads\nProcessing via Canvas, WebAssembly, and WebCrypto keeps sensitive contracts, tax filings, and private images inside your device memory—delivering zero upload wait time and architectural privacy."
     }
   },
   {
@@ -3124,21 +3124,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa píxeles (px) para pantallas y web",
+        "desc": "Las pantallas ignoran los DPI; solo importa si la foto mide 1920×1080 px o 800×600 px."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Calcula píxeles necesarios para impresión",
+        "desc": "Multiplica centímetros deseados (en pulgadas) por 300 DPI: una foto de 10×15 cm (4×6 in) requiere 1200×1800 px."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Ajusta medidas sin deformar proporciones",
+        "desc": "Usa Redimensionar Imagen con relación de aspecto bloqueada antes de subir o imprimir."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nResolución en DPI vs. tamaño en píxeles: guía definitiva para no equivocarte es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nDPI resolution vs. pixel dimensions: complete practical guide is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## La confusión más frecuente en diseño y fotografía\nCambiar el valor DPI de una imagen de `72` a `300` sin cambiar sus píxeles **no** añade nitidez mágicamente en pantalla.\n\n### Regla simple para no equivocarte nunca\n- **En web, redes sociales y presentaciones**: Solo cuentan los **píxeles totales** (ej. `1200 × 630 px`).\n- **En papel e imprenta**: Los **DPI (puntos por pulgada)** determinan qué tan grande puedes imprimir esos píxeles con nitidez. A 300 DPI, una imagen de `3000 × 2400 px` se imprime nítida a `10 × 8 pulgadas` (`25 × 20 cm`).",
+      "en": "## DPI vs. pixel dimensions explained\nScreens ignore DPI—only pixel width × height matters online. For printing at crisp **300 DPI**, multiply desired print inches by 300 (e.g., an 8×10\" print needs `2400 × 3000 px`)."
     }
   },
   {
@@ -3165,21 +3165,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa Lossless cuando cada píxel o dato es vital",
+        "desc": "Imprescindible en archivos ZIP, texto, código, planos CAD o logotipos PNG editables."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa Lossy controlado para fotos y web",
+        "desc": "JPG y WebP a calidad 80-85% reducen 75% del peso descartando matices imperceptibles al ojo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Conserva siempre un máster original",
+        "desc": "No recomprimas una foto JPG 10 veces seguidas; edita siempre desde la copia original."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCompresión con pérdida (lossy) vs. sin pérdida (lossless) explicada es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nLossy vs. lossless compression explained clearly is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Lossy vs. Lossless: cómo lograr peso mínimo sin arruinar calidad\nComprender la diferencia evita que tus imágenes aparezcan llenas de artefactos borrosos.\n\n### Comparación práctica\n- **Sin pérdida (Lossless — PNG, ZIP, FLAC)**: Reconstruye bit a bit el archivo original al descomprimirlo. Ideal para diagramas con texto fino, capturas de software y archivos maestros.\n- **Con pérdida (Lossy — JPG, WebP, MP3)**: Elimina frecuencias visuales u oídas que el ojo/oído humano apenas distingue, logrando reducciones enormes de tamaño.\n\n### Punto dulce recomendado\nEn fotografía web, **calidad 80%–85%** suele ser indistinguible del 100% original ocupando menos de un cuarto del espacio.",
+      "en": "## Lossy vs. Lossless compression\n- **Lossless (PNG, ZIP)**: Bit-exact restoration, ideal for text screenshots and master copies.\n- **Lossy (JPG, WebP)**: Drops imperceptible visual detail for massive size savings—80–85% quality is virtually indistinguishable from raw originals."
     }
   },
   {
@@ -3206,21 +3206,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Exporta en formato compatible si usas iPhone",
+        "desc": "En iOS puedes activar Ajustes > Cámara > Formatos > 'El más compatible' (JPG) o compartir como JPG."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Arrastra todas las fotos en orden",
+        "desc": "Carga las capturas en JPG a PDF o Imagen a PDF ajustando márgenes y orientación."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Comprime si excedes límites de portales",
+        "desc": "Pasa el PDF final por Comprimir PDF si supera el máximo permitido por correo o trámites."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo convertir imágenes de smartphones HEIC o JPG a PDF en un solo clic es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to convert smartphone HEIC or JPG photos to PDF in one click is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Convierte fotos de recibos, apuntes o formularios en un PDF listo\nEnviar 8 fotos sueltas desde el teléfono por correo dificulta la lectura e impresión.\n\n### Consejos para fotos tomadas desde móvil\n- **Cuidado con HEIC**: Los iPhone modernos guardan fotos en `.heic`. Al compartirlas desde la app Fotos hacia el navegador o configurar **El más compatible**, se entregan en `.jpg` universal.\n- **Orientación vertical uniforme**: Gira las imágenes antes de empaquetarlas en **JPG a PDF** para que todas las hojas se lean en el mismo sentido.",
+      "en": "## Turning smartphone photos into clean multi-page PDFs\nEnsure uniform orientation, export HEIC photos as compatible JPG when needed, and bundle pages into a single sheet via **JPG to PDF**."
     }
   },
   {
@@ -3247,21 +3247,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa SVG para logotipos, iconos y gráficos",
+        "desc": "Al basarse en fórmulas matemáticas, un SVG escala infinito desde 16 px hasta una valla sin pixelarse."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa Raster (JPG/PNG/WebP) para fotografías",
+        "desc": "Las fotos reales tienen millones de degradados que un vector no puede representar de forma eficiente."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Convierte SVG a PNG/ICO cuando un sistema lo exija",
+        "desc": "Plataformas antiguas o redes sociales requieren rasterización previa a PNG o Favicon."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nFormatos vectoriales SVG vs. raster: cuándo conviene usar cada uno es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nVector SVG vs. raster formats: when to use each in design is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Vectorial (SVG) frente a Mapa de Bits (JPG/PNG/WebP)\nSi alguna vez viste un logotipo borroso al hacer zoom, fue porque se exportó como mapa de bits pequeño en lugar de vector.\n\n### Regla rápida de decisión\n- **Vectorial (SVG, EPS, AI)**: Líneas, iconos, tipografías y logotipos corporativos. Pesan pocos kilobytes y son nítidos en pantallas Retina 4K.\n- **Raster / Mapa de bits (JPG, PNG, WebP)**: Fotografías, capturas complejas e ilustraciones con texturas orgánicas.",
+      "en": "## Vector (SVG) vs. Raster (JPG/PNG/WebP)\n- **Vector (SVG)**: Math-based curves—infinitely crisp at any zoom for logos and UI icons.\n- **Raster**: Pixel grids ideal for rich photography and detailed artwork."
     }
   },
   {
@@ -3288,21 +3288,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Evita subir documentos con datos sensibles a nubes ajenas",
+        "desc": "DNI, contratos, historiales clínicos o nóminas nunca deben cargarse en servidores sin contrato de privacidad."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Verifica si la herramienta trabaja offline/local",
+        "desc": "Comprueba en el Inspector de Red del navegador o en políticas que el archivo no se envía por POST."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Censura datos antes de compartir borradores",
+        "desc": "Elimina cuentas bancarias o teléfonos si solo necesitas revisar redacción."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nLos peligros de subir documentos confidenciales a sitios web gratuitos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nThe hidden risks of uploading confidential files to free websites is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Riesgos ocultos en convertidores online tradicionales\nMuchos sitios gratuitos almacenan copias de cada archivo subido en servidores de terceros durante horas o días, o incluso los indexan por error en cachés públicas.\n\n### Qué nunca deberías subir a un servidor desconocido\n- Pasaportes, documentos nacionales de identidad y licencias.\n- Declaraciones fiscales, estados de cuenta bancarios o contratos laborales.\n- Historiales médicos y exámenes de laboratorio.\n\n### La alternativa segura\nEn **Toolbox Word**, las utilidades de PDF, imágenes, citas y textos ejecutan la lógica directamente en el motor local de tu navegador.",
+      "en": "## Risks of uploading confidential files to unknown cloud converters\nNever upload passports, tax records, medical files, or contracts to remote conversion servers. Prefer client-side browser utilities where zero bytes leave your machine."
     }
   },
   {
@@ -3329,21 +3329,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Prioriza longitud sobre símbolos raros cortos",
+        "desc": "Una contraseña de 16 caracteres aleatorios es exponencialmente más fuerte que 'P@ssw0rd!' de 9."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa una passphrase memorable para la clave maestra",
+        "desc": "Combina 4 o 5 palabras aleatorias no relacionadas con números y símbolos (ej. 'trigo-nube-49-farol!')."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Usa claves únicas generadas para cada sitio",
+        "desc": "Apóyate en el Generador de Contraseñas WebCrypto y guárdalas en un gestor cifrado."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear contraseñas maestras fuertes, seguras e imposibles de adivinar es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create strong, secure, and unguessable master passwords is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué fallan las contraseñas cortas con sustituciones obvias\nCambiar la `a` por `@` o agregar el año `2026` al final ya forma parte de todos los diccionarios de ataque modernos.\n\n### Reglas criptográficas actuales\n- **Mínimo 14–16 caracteres** generados con aleatoriedad verdadera (**Generador de Contraseñas** usando `crypto.getRandomValues`).\n- **Nunca reutilices**: Si una tienda online sufre una filtración, probarán exactamente ese correo y contraseña en tu banco y correo principal (*credential stuffing*).\n- **Passphrase para tu gestor**: Una frase de 5 palabras al azar es fácil de recordar para tu cuenta maestra y resiste ataques de fuerza bruta.",
+      "en": "## Creating uncrackable master and account passwords\n- **Length wins**: Use 14–16+ random characters generated via CSPRNG.\n- **Never reuse**: One leaked forum password compromises every reused account via credential stuffing.\n- Use a random 4–5 word passphrase for your password manager."
     }
   },
   {
@@ -3370,21 +3370,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Nunca tapes texto solo con un rectángulo negro",
+        "desc": "Dibujar una caja negra encima en Word o PDF deja el texto oculto debajo y cualquiera puede copiarlo."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa Redacción real o rasteriza páginas sensibles",
+        "desc": "Aplica herramientas de censura destructiva o convierte la hoja censurada a imagen + PDF plano."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Verifica intentando seleccionar con Ctrl+F",
+        "desc": "Busca el dato censurado en el PDF final para confirmar que desapareció por completo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo ocultar y tachar información confidencial en un documento PDF es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to redact and hide sensitive personal data in a PDF is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## El error clásico al censurar un PDF (que expone tus datos)\nPoner un subrayado negro o un rectángulo de color sobre un número de cuenta en Word o un editor básico **no borra** las letras: quien abra el archivo solo tiene que arrastrar el ratón y copiar el texto que sigue debajo.\n\n### Cómo censurar de verdad\n1. **Elimina o reemplaza el texto original** antes de exportar cuando tengas el archivo editable.\n2. **Censura destructiva (Redaction)**: En un PDF ya generado, aplica redacción permanente o exporta la página censurada a JPG (**PDF a JPG**), tacha píxeles y vuelve a empaquetar con **JPG a PDF**.\n3. **Comprueba con `Ctrl + F`**: Si el buscador encuentra el dato, aún sigue ahí.",
+      "en": "## Properly redacting sensitive data from PDFs\nDrawing a black box over text leaves underlying characters selectable and searchable. Use true destructive redaction or flatten redacted pages to image (`PDF to JPG` -> mask pixels -> `JPG to PDF`) and verify with `Ctrl + F`."
     }
   },
   {
@@ -3411,21 +3411,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica qué datos ocultos viajan en fotos y PDFs",
+        "desc": "Las fotos guardan coordenadas GPS EXIF y modelo de móvil; los PDF/Word guardan autor, empresa y ruta local."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Limpia propiedades en documentos Office antes de enviar",
+        "desc": "En Word ve a Archivo > Información > Comprobar si hay problemas > Inspeccionar documento."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Elimina datos EXIF en imágenes públicas",
+        "desc": "Re-procesa fotos con el Compresor de Imágenes en navegador para entregar píxeles limpios sin GPS."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nQué son los metadatos de un archivo y qué información privada revelan es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nWhat file metadata reveals about you and how to remove it is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Información invisible dentro de tus archivos\nCada fotografía tomada con smartphone incrusta metadatos **EXIF** que suelen incluir la ubicación GPS exacta de tu casa, fecha, hora y modelo de teléfono.\n\n### Metadatos en documentos PDF y Word\n- Nombre completo del autor registrado en Office.\n- Organización o empresa de licencia.\n- Comentarios ocultos y fecha de creación real.\n\n### Cómo proteger tu privacidad\nAntes de publicar imágenes en internet o entregar documentos sensibles, inspecciona propiedades o re-procesa imágenes localmente con **Comprimir Imagen** o **JPG a WebP**, lo que descarta cabeceras EXIF de ubicación.",
+      "en": "## Hidden metadata in photos and documents\nSmartphone photos store GPS EXIF coordinates, timestamps, and camera serials; Office/PDF files embed author names and edit logs. Strip EXIF headers by re-encoding public images locally before sharing."
     }
   },
   {
@@ -3452,21 +3452,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Inspecciona el dominio real del remitente",
+        "desc": "No mires solo el nombre visible ('Soporte Banco'); verifica la dirección exacta después del '@'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Desconfía de archivos .html, .zip, .iso o macros",
+        "desc": "Los atacantes disfrazan facturas con doble extensión como 'Factura.pdf.exe' o HTML con formularios falsos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Pasa enlaces sospechosos por verificación",
+        "desc": "Pasa el ratón sin hacer clic sobre el botón para ver la URL real de destino y decodifica parámetros raros."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo detectar correos de phishing con archivos adjuntos fraudulentos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to identify phishing emails with malicious file attachments is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Señales inequívocas de correo fraudulento (Phishing)\nLos ataques actuales imitan logotipos reales de bancos, mensajerías y plataformas educativas creando falsa urgencia.\n\n### Cinco controles en 10 segundos\n1. **Dominio alterado**: Revisa letras cambiadas (`paypa1.com`, `soporte-banco.xyz`).\n2. **Urgencia artificial**: Mensajes tipo *\"Tu cuenta se cerrará en 2 horas si no abres el adjunto\"*.\n3. **Extensiones peligrosas**: Ninguna factura legítima llega como `.zip`, `.html`, `.js`, `.vbs` o `.docm` pidiendo *\"Habilitar contenido / macros\"*.\n4. **Inspección de URL**: Usa nuestro **Codificador / Decodificador URL** si ves enlaces llenos de caracteres `%` ofuscados.",
+      "en": "## Spotting phishing emails and malicious attachments\n- Check the full sender domain after `@`, not the display name.\n- Beware fake urgency and risky attachments (`.zip`, `.html`, `.iso`, `.docm` requesting macros).\n- Hover links before clicking and inspect obfuscated query parameters."
     }
   },
   {
@@ -3493,21 +3493,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Elige una app autenticadora TOTP antes que SMS",
+        "desc": "Instala Google Authenticator, Microsoft Authenticator, Authy o 2FAS; es mucho más segura que mensajes SMS."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Activa 2FA primero en correo, banco y nube",
+        "desc": "Protege tu correo principal primero porque sirve para restablecer contraseñas de todas tus demás cuentas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Guarda tus códigos de respaldo fuera del teléfono",
+        "desc": "Anota o imprime los códigos de recuperación de un solo uso por si pierdes o cambias tu móvil."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nGuía de autenticación de dos factores (2FA) para proteger tus cuentas es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nTwo-factor authentication (2FA) guide to secure your accounts is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Autenticación en Dos Pasos (2FA): tu mejor escudo contra robos\nIncluso si un atacante descubre tu contraseña mediante una filtración, no podrá entrar sin el código temporal de 6 dígitos de tu dispositivo.\n\n### Orden de prioridad para proteger cuentas\n1. **App TOTP vs. SMS**: Prefiere siempre apps generadoras de códigos (`TOTP` cada 30 segundos) o llaves de seguridad FIDO2 frente a SMS (vulnerables a duplicado de SIM).\n2. **Empieza por tu correo principal**: Quien controla tu bandeja controla tus enlaces de recuperación.\n3. **Códigos de respaldo**: Guarda en un lugar físico seguro la lista de códigos de emergencia.",
+      "en": "## Two-Factor Authentication (2FA) guide\n1. Prefer TOTP authenticator apps or FIDO2 passkeys over SMS.\n2. Secure your primary email first (password-reset hub).\n3. Store printed one-time recovery codes safely off-device."
     }
   },
   {
@@ -3534,21 +3534,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Bloquea cookies de seguimiento de terceros",
+        "desc": "Activa la protección antirrastreo estricta en Configuración > Privacidad de Chrome, Firefox, Brave o Edge."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Habilita HTTPS-Only y DNS seguro (DoH)",
+        "desc": "Fuerza conexiones cifradas y evita que tu operador registre cada dominio que visitas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Reduce extensiones al mínimo indispensable",
+        "desc": "Cada extensión pide permisos de lectura sobre páginas; instala solo bloqueadores auditados y gestores confiables."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nAjustes de privacidad y extensiones esenciales para tu navegador web es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nEssential privacy settings and extensions for your web browser is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Endurece la privacidad de tu navegador en 5 minutos\nLa configuración predeterminada de muchos navegadores prioriza la recopilación publicitaria sobre tu privacidad.\n\n### Ajustes recomendados hoy mismo\n- **Modo HTTPS siempre**: Evita viajar en texto claro en redes Wi-Fi públicas.\n- **Borrado automático al cerrar**: Configura limpieza de caché y cookies no esenciales al cerrar ventana.\n- **Auditoría de extensiones**: Revisa tus complementos instalados y elimina cualquier extensión desconocida o sin actualizaciones recientes.",
+      "en": "## Essential browser privacy hardening\n- Block third-party tracking cookies and enable **HTTPS-Only Mode** + Encrypted DNS.\n- Audit installed extensions periodically and remove unnecessary add-ons with broad page-read permissions."
     }
   },
   {
@@ -3575,21 +3575,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Vacía la papelera (no basta para discos mecánicos)",
+        "desc": "Enviar a la papelera o pulsar Supr solo borra el puntero del índice; el archivo sigue recuperable."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa cifrado de disco completo (BitLocker / FileVault)",
+        "desc": "En unidades SSD modernas, el cifrado de disco hace imposible leer sectores borrados o desgastados."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Sobrescribe antes de vender o regalar un equipo",
+        "desc": "Ejecuta borrado seguro o restablecimiento completo con limpieza de unidad antes de entregar un dispositivo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo destruir y eliminar archivos digitales de forma permanente y segura es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to securely and permanently shred digital documents is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Por qué 'Vaciar Papelera' no borra tus datos definitivamente\nCuando borras un documento de forma normal, el sistema operativo simplemente marca ese espacio como \"disponible para sobrescribir\", dejando los datos intactos hasta que algo nuevo ocupe ese sector.\n\n### Buenas prácticas en SSD y discos antiguos\n- **Cifrado de disco activado siempre**: Con BitLocker (Windows) o FileVault (macOS), cualquier bloque desechado resulta ilegible sin tu clave.\n- **Antes de vender un portátil o USB**: Formatea con sobrescritura o realiza un borrado criptográfico completo de la unidad.",
+      "en": "## Permanently wiping sensitive digital files\nEmptying the Trash only removes file pointers. Enable full-disk encryption (BitLocker/FileVault) so deleted sectors stay unreadable, and perform a full drive wipe before selling or recycling hardware."
     }
   },
   {
@@ -3616,21 +3616,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Coloca la fecha en formato ISO al inicio",
+        "desc": "Empieza por AAAA-MM-DD (ej. 2026-04-15) para que el sistema ordene cronológicamente de forma automática."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Sustituye espacios y acentos por guiones bajos",
+        "desc": "Usa '2026-04-15_Contrato_Acme_v02.pdf' para evitar URLs rotas con '%20' al compartir."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Evita nombres ambiguos como 'Final_Definitivo2'",
+        "desc": "Usa control numérico secuencial v01, v02, v03 y sufijo '_FIRMADO' únicamente en la copia cerrada."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nConvención de nomenclatura profesional para encontrar archivos en segundos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nProfessional file naming convention to find documents in seconds is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Nombra archivos como un profesional de sistemas\nBuscar un archivo llamado `Documento nuevo (3) final FINAL.docx` hace perder tiempo a todo el equipo.\n\n### Fórmula universal recomendada\n`AAAA-MM-DD_Proyecto-o-Cliente_Descripcion-Corta_vXX.ext`\n- **Ejemplo real**: `2026-05-12_Tesis-Maestria_Capitulo-03_v04.docx`\n- **Ventajas**: Se ordena solo por fecha en cualquier carpeta, funciona perfecto en Windows, Mac, Linux y enlaces web sin caracteres rotos.",
+      "en": "## Professional file naming conventions\nUse `YYYY-MM-DD_Project_Description_v01.ext` without accents or spaces so files sort chronologically across Windows, macOS, and web links without `%20` clutter."
     }
   },
   {
@@ -3657,21 +3657,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Organiza por Semestre o Año en el nivel 1",
+        "desc": "Crea carpetas '01_Semestre_2026-1' para aislar materias actuales de cursos ya aprobados."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Replica las mismas subcarpetas en cada materia",
+        "desc": "Dentro de cada asignatura usa: '01_Programa_y_Rubricas', '02_Apuntes', '03_Lecturas_PDF' y '04_Entregas'."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Consolida entregas en PDF limpio",
+        "desc": "Guarda tus trabajos entregados en PDF junto a su editable DOCX para respaldar calificaciones."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEstructura de carpetas recomendada para estudiantes universitarios es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nRecommended folder hierarchy for university students is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Estructura académica limpia del primer semestre hasta la graduación\nTener todos los PDFs de cuatro materias mezclados en *Descargas* provoca olvidos de entregas y pérdida de bibliografía.\n\n### Árbol recomendado\n- `Universidad/`\n  - `2026-1_Semestre/`\n    - `MAT-201_Estadistica/`\n      - `01_Silabo/`\n      - `02_Apuntes/`\n      - `03_Lecturas_PDF/`\n      - `04_Tareas_Entregadas/`\n\nMantener exactamente los mismos prefijos numéricos te permite encontrar cualquier apunte en menos de 3 segundos.",
+      "en": "## Clean university folder hierarchy\nOrganize top level by semester (`2026-1_Semester`), then each course with consistent numbered subfolders: `01_Syllabus`, `02_Notes`, `03_Readings_PDF`, and `04_Submissions`."
     }
   },
   {
@@ -3698,21 +3698,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Separa Ingresos (Emitidas) de Gastos (Recibidas)",
+        "desc": "Crea dos carpetas espejo por año fiscal y subcarpetas numeradas del 01_Enero al 12_Diciembre."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Empareja comprobante XML/PDF con pago",
+        "desc": "Asegura que cada factura deducible tenga el recibo o transferencia bancaria junto a ella."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Unifica el paquete mensual en un solo PDF",
+        "desc": "Usa Unir PDF para entregar el dossier completo a contabilidad sin archivos sueltos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo organizar facturas y documentos tributarios para el cierre contable es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to organize tax receipts and invoices for fiscal audits is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cierre contable sin estrés ni facturas perdidas\nLlegar a fin de trimestre buscando comprobantes dispersos en correos y chats de mensajería multiplica errores fiscales.\n\n### Estructura por año fiscal\n- `Contabilidad_2026/`\n  - `01_Facturas_Emitidas/` (`01_Enero` ... `12_Diciembre`)\n  - `02_Facturas_Recibidas_Gastos/`\n  - `03_Extractos_Bancarios/`\n  - `04_Declaraciones_Presentadas/`\n\nUsa **Unir PDF** y **Comprimir PDF** al cerrar cada mes para generar un respaldo fiscal ligero.",
+      "en": "## Stress-free tax and accounting folder setup\nMirror monthly folders (`01_Jan`..`12_Dec`) under `Issued_Invoices`, `Expense_Receipts`, `Bank_Statements`, and `Tax_Filings`, bundling monthly dossiers via **Merge PDF**."
     }
   },
   {
@@ -3739,21 +3739,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Consolida copias sueltas en una carpeta maestra",
+        "desc": "Reúne backups antiguos de memorias USB y descargas repetidas antes de comparar."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Detecta duplicados por contenido (hash), no solo nombre",
+        "desc": "Dos fotos pueden llamarse 'IMG_01.jpg' y 'Copia de IMG_01.jpg' siendo idénticas en bytes."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Conserva la versión de mayor resolución",
+        "desc": "Borra copias comprimidas de mensajería y quédate únicamente con la fotografía o PDF original."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nEstrategia para encontrar y eliminar fotos y documentos duplicados en tu PC es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nStrategy to find and delete duplicate photos and documents on PC is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Recupera gigabytes eliminando copias repetidas de forma segura\nEs muy habitual tener el mismo contrato guardado como `Contrato.pdf`, `Contrato (1).pdf` y `Contrato (2).pdf` en distintas carpetas.\n\n### Método seguro sin borrar originales por error\n1. **Prioriza el original**: En fotos, conserva siempre el archivo de mayor tamaño en píxeles/megabytes frente a reenvíos comprimidos.\n2. **Compara versiones similares**: Si dos borradores de texto tienen distinto tamaño pero nombre parecido, revísalos rápido con **Comparar Textos** antes de eliminar el más antiguo.\n3. **Vacía Descargas mensualmente**: La carpeta *Descargas* concentra hasta el 40% de los archivos duplicados.",
+      "en": "## Safely finding and removing duplicate photos and files\nKeep the highest-resolution original over compressed chat forwards, inspect similar text drafts with **Text Diff** before deleting, and clear redundant downloads (`file (1).pdf`) monthly."
     }
   },
   {
@@ -3780,21 +3780,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa versionado numérico de 2 dígitos",
+        "desc": "Empieza en v01, v02, v03... y reserva v1.0 únicamente para el documento aprobado publicado."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Mueve borradores viejos a carpeta _Historial",
+        "desc": "Deja únicamente la versión vigente en la carpeta principal para que nadie edite una copia antigua."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Audita diferencias entre revisiones",
+        "desc": "Usa Comparar Textos para verificar exactamente qué párrafos cambiaron entre v02 y v03."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo gestionar versiones de documentos (V1, V2, Final) sin equivocarte es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to manage document versions without chaos is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo evitar el caos de `Final_v2_REVISADO_bueno.docx`\nCuando varias personas editan un documento enviado por correo, es facilísimo perder correcciones.\n\n### Reglas prácticas de control de versiones\n- **Numeración limpia**: Usa `v01`, `v02`, `v03` en borradores (con cero inicial para mantener orden alfabético hasta 99). Usa `v1.0_APROBADO` al cerrar entrega.\n- **Carpeta `_Archivo_Versiones`**: Al crear `v04`, mueve `v03` dentro de `_Archivo_Versiones` en el acto.\n- **Comparación instantánea**: Pega dos borradores en **Comparar Textos** para confirmar cada cambio antes de enviar.",
+      "en": "## Managing document versions cleanly\nUse zero-padded drafts (`v01`, `v02`, `v03`), archive older drafts into `_History` immediately so only the active version sits at top level, and verify edits with **Text Diff**."
     }
   },
   {
@@ -3821,21 +3821,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Centraliza tus PDFs con nombre Autor_Año_Tema",
+        "desc": "Renombra cada paper al descargarlo (ej. 'Garcia_2024_AprendizajeHibrido.pdf') en lugar de '1-s2.0-S0360.pdf'."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa un gestor bibliográfico o carpeta temática",
+        "desc": "Agrupa por variable de tesis y vincula notas de lectura rápida de 3 líneas por artículo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Pre-genera tus citas mientras archivas",
+        "desc": "Extrae la cita APA/MLA con el Generador de Citas en cuanto guardas el paper."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo organizar una biblioteca digital de papers y artículos científicos es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to organize a digital library of academic research papers is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Construye una biblioteca científica manejable para tesis o investigación\nDescargar 70 PDFs con códigos aleatorios como `document(14).pdf` hace imposible volver a encontrar una cita dos semanas después.\n\n### Flujo eficiente de lectura y archivo\n1. **Renombrado inmediato**: `PrimerApellido_Año_PalabraClave.pdf`.\n2. **Subcarpetas por capítulo o variable**: Separa marco teórico, metodología y estudios empíricos.\n3. **Registro de cita en el acto**: Genera la referencia exacta en **Generador de Citas** y pégala en tu archivo maestro de bibliografía.",
+      "en": "## Organizing a digital library of academic papers\nRename downloaded PDFs immediately as `LastName_Year_Keyword.pdf`, group by thesis chapter, and record the formatted citation right away."
     }
   },
   {
@@ -3862,21 +3862,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Revisa Descargas, Papelera y carpetas temporales",
+        "desc": "Elimina instaladores .exe/.dmg viejos y archivos comprimidos que ya extrajiste hace meses."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Comprime archivos históricos en lugar de borrar",
+        "desc": "Pasa carpetas de PDFs antiguos e imágenes pesadas por compresores locales antes de archivarlos."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Desinstala programas sin uso y revisa copias",
+        "desc": "Verifica respaldo 3-2-1 actualizado antes de limpiar archivos antiguos del SSD principal."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nLimpieza digital de fin de año: cómo liberar espacio y ordenar tu disco es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nYear-end digital declutter: free disk space and clean your storage is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Checklist anual de mantenimiento digital en 30 minutos\nUn disco casi lleno ralentiza el sistema operativo y complica las copias de seguridad.\n\n### Qué limpiar primero para ganar espacio real\n- **Instaladores olvidados**: Archivos `.exe`, `.dmg`, `.iso` y `.zip` ya instalados en *Descargas*.\n- **Videos e imágenes duplicadas**: Optimiza colecciones web a WebP y guarda fotos máster en disco externo.\n- **PDFs pesados de trámites**: Reduce documentos de trámites pasados con **Comprimir PDF** para conservar el registro ocupando un 70% menos.",
+      "en": "## Annual digital cleanup checklist\nClear stale installers (`.exe`, `.dmg`, `.zip`) in Downloads, compress archived PDFs locally, and move large cold backups to an external drive."
     }
   },
   {
@@ -3903,21 +3903,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Aplica principio de mínimo privilegio",
+        "desc": "Comparte enlaces como 'Solo lectura' o 'Comentar' por defecto; da 'Edición' solo a quienes redactan."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Evita enlaces públicos abiertos para datos internos",
+        "desc": "Restringe el acceso a correos invitados específicos en vez de 'Cualquiera con el enlace'."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Exporta versiones finales en PDF inmutable",
+        "desc": "Entrega a clientes externos un PDF cerrado en lugar de enlaces editables de trabajo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nBuenas prácticas para compartir carpetas y documentos en equipo de forma segura es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nBest practices for securely sharing team folders and files is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Comparte documentos colaborativos sin exponer información interna\nEl error más frecuente en Google Drive, OneDrive o Dropbox es activar *\"Cualquier persona con el enlace puede editar\"* por prisa.\n\n### Normas básicas de equipo\n- **Permisos específicos**: Invita por correo electrónico verificado y revisa permisos cada trimestre.\n- **Separa borradores de entregables**: Nunca envíes a un cliente el documento vivo con comentarios internos; exporta a **Word a PDF** o genera una copia limpia.",
+      "en": "## Safe team file sharing practices\nAvoid public anyone-with-link edit permissions; invite specific emails with least privilege (Viewer/Commenter first) and export clean immutable PDFs for external clients."
     }
   },
   {
@@ -3944,21 +3944,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Distingue contraseña de apertura vs. permisos",
+        "desc": "La contraseña de apertura cifra el archivo completo (AES-256); la de permisos solo restringe impresión o copia."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Genera una clave fuerte independiente",
+        "desc": "Crea una contraseña única de 12+ caracteres usando nuestro Generador de Contraseñas."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Envía la contraseña por un canal separado",
+        "desc": "Si envías el PDF cifrado por correo electrónico, comparte la clave por mensajería o llamada."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo proteger un documento PDF confidencial con contraseña criptográfica es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to encrypt and protect a sensitive PDF with password is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo cifrar correctamente documentos PDF sensibles\nPara enviar nóminas, contratos privados o reportes médicos por internet, proteger el PDF con cifrado **AES-256** garantiza que nadie pueda abrirlo si el correo es interceptado.\n\n### Regla de oro de envío seguro\nNunca escribas la contraseña dentro del mismo correo electrónico donde adjuntas el archivo protegido. Envía el PDF por correo y comparte la clave por SMS, Signal, WhatsApp o llamada telefónica.",
+      "en": "## Encrypting confidential PDFs properly\nUse AES-256 open passwords generated with a strong random password tool, and always deliver the password over a separate communication channel from the PDF attachment."
     }
   },
   {
@@ -3985,21 +3985,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Ten a la mano tu contraseña autorizada actual",
+        "desc": "Solo debes desbloquear archivos de tu propiedad o para los que cuentes con autorización legítima."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Usa el método oficial de impresión/guardado PDF",
+        "desc": "Abre el archivo ingresando tu clave y desactiva la seguridad en propiedades o re-imprime como PDF limpio."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Archiva la versión libre únicamente en carpeta segura",
+        "desc": "Si quitas la clave por comodidad de archivo local, asegúrate de mantener cifrado tu disco."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo desbloquear y remover contraseñas de un PDF de tu propiedad es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to unlock and remove passwords from your own PDF is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo quitar la contraseña repetitiva a un PDF tuyo (cuando conoces la clave)\nMuchos bancos o portales envían cada mes estados de cuenta protegidos con tu número de documento, volviendo tedioso abrirlos en archivo contable.\n\n### Solución rápida y legítima\n1. Abre el documento en tu navegador (Chrome/Edge/Safari) e introduce **tu contraseña actual**.\n2. Pulsa **Imprimir > Guardar como PDF** (`Ctrl + P`): el nuevo PDF guardado localmente quedará sin solicitud repetitiva de clave, conservando tus datos legítimos en tu equipo.",
+      "en": "## Removing repetitive open prompts from your own PDFs\nWhen you legitimately own the password (e.g., monthly bank statements), open the PDF in your browser with your password and use **Print > Save as PDF** (`Ctrl + P`) to store an unlocked personal archive copy on an encrypted drive."
     }
   },
   {
@@ -4026,21 +4026,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica qué páginas quedaron giradas",
+        "desc": "Revisa si todo el documento está en horizontal o solo páginas intermedias como la 3 y la 7."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Aplica rotación en incrementos de 90° o 180°",
+        "desc": "Gira únicamente las hojas afectadas y guarda el cambio permanentemente en el archivo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Comprueba en vista miniatura antes de enviar",
+        "desc": "Verifica que tablas horizontales y firmas verticales queden orientadas para lectura cómoda."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo rotar y enderezar páginas de un PDF escaneado al revés es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to rotate and straighten upside-down scanned PDF pages is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Corrige páginas al revés o de lado en segundos\nEs muy común que al escanear un paquete de hojas a doble cara, las páginas pares queden giradas 180 grados.\n\n### Cómo entregarlo impecable\n- Si recibiste hojas sueltas escaneadas o fotos giradas, ordénalas y gíralas antes de unirlas en **Unir PDF** o **JPG a PDF**.\n- Siempre guarda un nuevo archivo tras rotar; girar la vista en el lector (`Ctrl + Shift + +`) no modifica el PDF para el destinatario.",
+      "en": "## Fixing upside-down or sideways scanned PDF pages\nRotating the viewer display only affects your screen; save the rotated orientation permanently (in 90°/180° increments) or orient images cleanly before bundling with **JPG to PDF**."
     }
   },
   {
@@ -4067,21 +4067,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Distingue firma visual electrónica vs. criptográfica",
+        "desc": "Para acuerdos cotidianos basta estampar tu rúbrica manuscrita; contratos oficiales requieren certificado digital."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Crea una firma nítida sin fondo gris",
+        "desc": "Firma con tinta negra en papel blanco, recorta y usa fondo transparente limpio."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Exporta el PDF final bloqueado",
+        "desc": "Asegura que la firma quede integrada sobre la línea indicada y revisa el peso final antes de enviar."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo firmar digitalmente un documento PDF sin imprimir en papel es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to digitally sign a PDF document without printing is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Firma contratos sin gastar papel ni tinta de impresora\nImprimir 15 páginas solo para firmar la última y volver a escanear todo destruye la nitidez del texto y genera archivos enormes.\n\n### Dos niveles de firma en PDF\n- **Firma electrónica visual (uso cotidiano)**: Inserta tu firma digitalizada sobre el campo correspondiente en el PDF y guarda.\n- **Firma digital con certificado (validez jurídica estricta)**: Utiliza tu certificado `.p12`/`.pfx` o DNI electrónico mediante un firmador oficial para sellar criptográficamente el documento contra alteraciones.",
+      "en": "## Signing PDFs without printing\nAvoid print-sign-scan loops that ruin text clarity. Use a transparent handwritten signature image for everyday forms, or a cryptographic `.p12`/hardware certificate for legally binding contracts."
     }
   },
   {
@@ -4108,21 +4108,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa el menú Referencias para notas al pie",
+        "desc": "Pulsa Ctrl+Alt+O (o Referencias > Insertar nota al pie) para numeración automática al reordenar párrafos."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Elige el estilo adecuado en tu documento",
+        "desc": "Estilo Chicago usa notas al pie frecuentemente; APA 7 prefiere citas en paréntesis y notas solo para aclaraciones."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Pega referencias con sangría francesa",
+        "desc": "Genera tus entradas exactas en nuestro Generador de Citas y pégalas en la sección final de Bibliografía."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo insertar bibliografía y notas al pie automáticas en Microsoft Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to insert automatic bibliographies and footnotes in Microsoft Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Notas al pie y bibliografía sin desajustes de numeración\nSi insertas un superíndice manual `[1]` y luego agregas una nota antes, tendrás que renumerar todo el documento a mano.\n\n### Uso correcto en Word\n- **Notas al pie automáticas**: Coloca el cursor justo después del punto o palabra y pulsa **Referencias > Insertar nota al pie**. Word renumera automáticamente si mueves párrafos.\n- **Bibliografía impecable**: Como el módulo integrado de Word a veces queda desactualizado frente a APA 7.ª edición, genera tus citas actualizadas con el **Generador de Citas** de Toolbox Word y pégalas con sangría francesa de `1.27 cm`.",
+      "en": "## Automated footnotes and accurate bibliography in Word\nAlways insert footnotes via **References > Insert Footnote** (`Ctrl + Alt + F`) so numbering updates automatically when editing, and generate up-to-date APA 7 / MLA 9 / Chicago entries with our Citation Generator."
     }
   },
   {
@@ -4149,21 +4149,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Inserta el logotipo dentro del Encabezado",
+        "desc": "Haz doble clic en el margen superior y coloca el logo con ajuste 'Detrás del texto' para no mover párrafos."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Define colores corporativos en Estilos",
+        "desc": "Configura Título 1, Título 2 y texto Normal con las fuentes y paleta exacta de tu marca."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Guarda el archivo como plantilla (.dotx)",
+        "desc": "Usa Guardar como > Plantilla de Word (.dotx) para abrir copias nuevas limpias sin sobrescribir el original."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear plantillas corporativas con membrete y estilos en Word es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create corporate letterhead templates in Microsoft Word is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Plantillas corporativas que nadie descuadra al escribir\nCuando cada empleado copia un contrato anterior y borra el texto viejo, terminan enviando membretes movidos o datos de clientes anteriores.\n\n### Cómo blindar tu membrete en Word\n1. **Coloca logo y pie legal dentro de Encabezado/Pie de página**: Así quedan atenuados y protegidos mientras escribes en el cuerpo.\n2. **Guarda como `.dotx` (Plantilla de Word)**: Al hacer doble clic en un `.dotx`, Word abre un documento nuevo `Documento1` sin riesgo de dañar el archivo maestro.\n3. **Exportación final**: Convierte cartas terminadas con **Word a PDF** para preservar el membrete exacto.",
+      "en": "## Building tamper-resistant Word letterhead templates\nPlace logos and legal footers inside Header/Footer, define brand styles, and save as a **Word Template (`.dotx`)** so every double-click opens a fresh copy without overwriting the master."
     }
   },
   {
@@ -4190,21 +4190,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Distingue comunicaciones recuperables vs. privadas",
+        "desc": "Correos, entrevistas propias no publicadas o clases orales no van en la lista de Referencias en APA 7."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Cítalas únicamente dentro del texto",
+        "desc": "Usa el formato (Inicial. Apellido, comunicación personal, día de mes de año)."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Sí incluye conferencias grabadas o actas",
+        "desc": "Si la ponencia tiene video en YouTube o acta publicada en web, agrégala también en las Referencias."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar entrevistas personales, conferencias y comunicaciones orales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite personal interviews, speeches, and verbal communication is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Regla clave de APA 7 para entrevistas y comunicaciones privadas\nLa lista final de **Referencias** existe para que el lector pueda consultar las mismas fuentes que tú. Si entrevistaste por teléfono o correo a un experto sin publicar la transcripción, nadie más puede acceder a ella.\n\n### Cómo citar cada caso correctamente\n- **Entrevista personal o correo privado (solo cita en texto, NO va en Referencias)**:\n  `(M. Morales, comunicación personal, 12 de marzo de 2026)` o narrativamente: `Según M. Morales (comunicación personal, 12 de marzo de 2026)...`\n- **Conferencia pública con grabación en línea (SÍ va en Referencias)**:\n  `Morales, M. (2026, 12 de marzo). *Tendencias en archivística digital* [Ponencia en congreso]. Universidad Central. https://...`",
+      "en": "## Citing personal interviews, speeches, and lectures in APA 7\n- **Unpublished interviews / emails (in-text only, omit from References)**: `(J. Doe, personal communication, March 12, 2026)`.\n- **Recorded or published lectures (include in References)**: `Doe, J. (2026, March 12). *Lecture title* [Conference presentation]. Organization. https://...`"
     }
   },
   {
@@ -4231,21 +4231,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Usa el enlace permanente de versión archivada",
+        "desc": "En Wikipedia pulsa 'Herramientas > Enlace permanente' en la barra lateral para citar exactamente la versión que leíste."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Empieza por el título de la entrada (sin autor)",
+        "desc": "Las entradas enciclopédicas colaborativas usan el nombre del artículo al inicio de la referencia."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Combina con fuentes académicas primarias",
+        "desc": "Usa Wikipedia como punto de partida exploratorio y verifica la bibliografía primaria al pie del artículo."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo citar publicaciones de Wikipedia y enciclopedias digitales es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to cite Wikipedia entries and digital encyclopedias properly is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo citar artículos de Wikipedia con rigor en APA 7\nComo Wikipedia se edita constantemente cada día, APA 7 exige citar la **versión archivada exacta** mediante su enlace permanente.\n\n### Plantilla exacta APA 7\n- **Fórmula**: Título del artículo. (Año, día mes de la versión). En *Wikipedia*. URL permanente\n- **Ejemplo**: Procesamiento de lenguaje natural. (2025, 18 de noviembre). En *Wikipedia*. https://es.wikipedia.org/w/index.php?title=Procesamiento_de_lenguaje_natural&oldid=123456\n- **Cita en el texto**: `(\"Procesamiento de lenguaje natural\", 2025)`.\n\n### Consejo académico\nUtiliza siempre las referencias primarias (papers o libros) citadas al final de la entrada de Wikipedia para respaldar argumentos principales de tesis.",
+      "en": "## Citing Wikipedia and online encyclopedias in APA 7\nBecause entries evolve constantly, click **Permanent link** in Wikipedia's sidebar and cite the archived revision date: `Entry Title. (Year, Month Day). In *Wikipedia*. Permanent URL`."
     }
   },
   {
@@ -4272,21 +4272,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Redáctalo únicamente al terminar todo el trabajo",
+        "desc": "Nunca escribas el abstract antes de tener tus datos y conclusiones cerradas."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Sigue la secuencia IMRyD en 150–250 palabras",
+        "desc": "Cubre Objetivo (1-2 líneas), Metodología, Hallazgos numéricos/clave y Conclusión principal."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Evita citas, abreviaturas raras y traducciones literales",
+        "desc": "Traduce al inglés manteniendo terminología técnica de tu disciplina y verifica extensión con Contador de Palabras."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo redactar un resumen ejecutivo o abstract académico bilingüe es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to write a bilingual academic abstract and executive summary is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Estructura ganadora para un Abstract o Resumen Ejecutivo\nEl resumen es la parte más leída de todo artículo o informe: decide si un evaluador o cliente seguirá leyendo el resto del documento.\n\n### Fórmula de 4 frases (entre 150 y 250 palabras)\n1. **Propósito**: Qué problema investiga o resuelve el documento.\n2. **Método**: Diseño, muestra, periodo e instrumento utilizado.\n3. **Resultados**: Cifras o hallazgos centrales concretos.\n4. **Conclusión**: Implicación práctica o teórica directa.\n\nControla exactamente las 250 palabras límite de tu revista o universidad usando el **Contador de Palabras**.",
+      "en": "## Writing a concise bilingual abstract or executive summary\nWrite it last in 150–250 words covering **Purpose, Method, Key Results, and Conclusion** without citations or undefined acronyms. Verify exact length with our Word Counter."
     }
   },
   {
@@ -4313,21 +4313,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Separa claramente Dedicatoria de Agradecimientos",
+        "desc": "La dedicatoria es breve e íntima (familia/seres queridos); los agradecimientos reconocen apoyo académico e institucional."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Mantén tono sobrio y elegante",
+        "desc": "Limita la dedicatoria a 3–5 líneas alineadas a la derecha o centradas, y los agradecimientos a media cuartilla."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Ordena agradecimientos de lo institucional a lo personal",
+        "desc": "Menciona universidad/becas, director de tesis, jurado o participantes del estudio y finalmente círculo cercano."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nGuía para estructurar la dedicatoria y agradecimientos de una tesis es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nGuide to structuring acknowledgements and dedications in thesis is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Diferencia entre Dedicatoria y Agradecimientos en una tesis\nAunque suelen ir en hojas consecutivas preliminares (numeradas con romanos en minúscula como `ii` y `iii`), cumplen funciones distintas.\n\n### Cómo redactar cada página\n- **Dedicatoria (opcional, muy breve)**: Ejemplo: *\"A mis padres, por su paciencia infinita y confianza en cada paso de este camino.\"*.\n- **Agradecimientos**: Reconoce formalmente a tu **director/a de tesis** por su guía metodológica, a las **instituciones o empresas** que facilitaron datos o financiamiento, y a tus compañeros o familia.\n- **Revisión ortográfica**: Aunque sea una página personal, cuida nombres propios y grados académicos de tus asesores.",
+      "en": "## Structuring thesis dedication and acknowledgments\n- **Dedication**: Short personal tribute (2–4 lines).\n- **Acknowledgments**: Half-page maximum thanking funding bodies/universities, thesis advisor, study participants, and family."
     }
   },
   {
@@ -4354,21 +4354,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Introduce nombre exacto de red (SSID) y tipo de cifrado",
+        "desc": "Respeta mayúsculas y minúsculas de tu red y selecciona WPA/WPA2 (el estándar actual en routers)."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Genera el código QR localmente en tu dispositivo",
+        "desc": "Usa la herramienta QR para Wi-Fi de Toolbox Word; tu contraseña nunca se envía a ningún servidor."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Prueba escaneando antes de imprimir la tarjeta",
+        "desc": "Apunta con la cámara de iPhone o Android para confirmar conexión automática y descarga en PNG o SVG."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo crear códigos QR para conectar invitados a tu red Wi-Fi en 1 segundo es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to create QR codes to connect guests to Wi-Fi instantly is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Conecta clientes o visitas a tu Wi-Fi sin dictar contraseñas\nDictar claves de 16 caracteres con mayúsculas y símbolos provoca errores constantes en oficinas, cafeterías o casas.\n\n### Cómo funciona el estándar QR Wi-Fi\nLa herramienta **QR para Wi-Fi** empaqueta localmente tus credenciales bajo el estándar reconocido por iOS y Android (`WIFI:T:WPA;S:TuRed;P:TuClave;;`) directamente en tu navegador.\n\n### Consejos de impresión\n- Exporta en formato **SVG** si lo vas a imprimir en cartelería grande o menús de restaurante para mantener bordes perfectamente nítidos.\n- Mantén alto contraste (código oscuro sobre fondo blanco sin decoraciones encima).",
+      "en": "## Instant guest Wi-Fi connection via QR code\nEnter your exact SSID, password, and WPA/WPA2 encryption locally in **QR Wi-Fi**. Test with a phone camera before printing in crisp vector SVG or high-res PNG."
     }
   },
   {
@@ -4395,21 +4395,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Identifica si es Base64 estándar o URL-Safe",
+        "desc": "El Base64 clásico usa '+' y '/'; la variante URL-safe emplea '-' y '_' en tokens JWT."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Verifica soporte UTF-8 para tildes y emojis",
+        "desc": "El conversor antiguo btoa() falla con acentos; usa nuestra herramienta con soporte UTF-8 nativo."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Elimina prefijos Data URI si solo necesitas el payload",
+        "desc": "Para decodificar solo el contenido, quita cabeceras como 'data:text/plain;base64,' si aplica."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo convertir archivos Base64 a texto y viceversa sin errores es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to encode and decode Base64 data safely in browser is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Qué es Base64 y cómo evitar errores al codificar o decodificar\nBase64 transforma datos binarios o texto con caracteres especiales en una cadena segura de 64 caracteres ASCII imprimibles (`A–Z`, `a–z`, `0–9`, `+`, `/`).\n\n### Errores comunes y cómo resolverlos\n- **`InvalidCharacterError` en JavaScript**: Ocurre al codificar letras con tilde (`á`, `ñ`) con funciones viejas sin pasar antes por UTF-8. En **Conversor Base64** de Toolbox Word ya manejamos UTF-8 completo automáticamente.\n- **Padding (`=`) al final**: Una cadena Base64 válida suele tener longitud múltiplo de 4 rellenada con `=` o `==`.",
+      "en": "## Encoding and decoding Base64 cleanly with UTF-8\nLegacy browser `btoa()` fails on accented characters and emojis. Our **Base64 Converter** handles full UTF-8 encoding/decoding and padding (`=`) safely."
     }
   },
   {
@@ -4436,21 +4436,21 @@ export const GUIDES: GuideArticle[] = [
     },
     "steps": [
       {
-        "title": "Paso 1: Preparación inicial",
-        "desc": "Revisa los requisitos y reúne los archivos o datos necesarios antes de comenzar."
+        "title": "Consulta tu correo en servicios verificados (HIBP)",
+        "desc": "Usa sitios legítimos con modelo k-anonymity como Have I Been Pwned para saber en qué brechas históricas apareció tu email."
       },
       {
-        "title": "Paso 2: Aplicación del método",
-        "desc": "Ejecuta el procedimiento paso a paso asegurando orden y consistencia en los datos."
+        "title": "Cambia de inmediato cualquier contraseña repetida",
+        "desc": "Si una web antigua sufrió fuga, asume que esa clave ya está en listas públicas y cámbiala en todas partes."
       },
       {
-        "title": "Paso 3: Verificación y guardado",
-        "desc": "Comprueba el resultado final y almacena copias de respaldo en tu equipo."
+        "title": "Genera claves únicas y activa 2FA",
+        "desc": "Reemplaza claves comprometidas con nuestro Generador de Contraseñas y activa verificación en dos pasos."
       }
     ],
     "content": {
-      "es": "## Introducción a esta guía\nCómo verificar si tus correos o contraseñas han sido filtrados en internet es una de las tareas más frecuentes e importantes para estudiantes, profesionales e investigadores que buscan optimizar su tiempo y garantizar resultados impecables.\n\n### Pasos esenciales recomendados\n1. **Planificación y orden**: Comienza organizando tus materiales de origen.\n2. **Uso de herramientas adecuadas**: Apóyate en utilidades digitales seguras como las de Toolbox Word para procesar archivos localmente.\n3. **Revisión minuciosa**: Siempre efectúa una lectura de control antes de compartir o presentar el resultado final.\n\n### Beneficios clave\n- **Mayor rapidez**: Ahorra horas de trabajo repetitivo aplicando técnicas estandarizadas.\n- **Privacidad asegurada**: Al utilizar las herramientas de Toolbox Word, ningún archivo sale de tu dispositivo.\n- **Calidad profesional**: Cumple con las exigencias académicas y corporativas más estrictas.",
-      "en": "## Introduction\nHow to check if your email or passwords were leaked online is an essential task for students, researchers, and professionals striving for efficiency and high standards.\n\n### Recommended action steps\n1. **Preparation**: Organize input sources and documents systematically.\n2. **Leverage secure digital tools**: Use browser-native utilities from Toolbox Word to keep data private.\n3. **Final verification**: Review your final output before submitting or sharing."
+      "es": "## Cómo comprobar brechas de seguridad sin poner en riesgo tus claves\nCada año se publican bases de datos robadas de foros, tiendas y aplicaciones antiguas. El mayor peligro es haber reutilizado esa misma contraseña en tu correo o banco.\n\n### Qué hacer si tu correo aparece en una filtración\n1. **No entres en pánico**: Que tu correo figure en una brecha antigua no significa que hoy tengan acceso a tu buzón.\n2. **Cambia la contraseña afectada al instante**: Genera una clave única de 16+ caracteres con **Generador de Contraseñas**.\n3. **Activa 2FA TOTP**: Incluso si alguien intenta probar credenciales viejas filtradas, el segundo factor bloqueará el acceso.",
+      "en": "## Checking if your email or passwords appeared in a data breach\nCheck your email on trusted breach monitors (such as Have I Been Pwned), immediately replace any reused passwords using our WebCrypto **Password Generator**, and enable TOTP 2FA on critical accounts."
     }
   }
 ];

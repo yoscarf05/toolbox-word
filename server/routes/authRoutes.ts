@@ -22,6 +22,39 @@ import {
 
 export const authRouter = express.Router();
 
+function setSessionCookie(req: Request, res: Response, sessionId: string, maxAgeMs: number) {
+  const isHttps =
+    req.secure ||
+    req.headers['x-forwarded-proto'] === 'https' ||
+    process.env.NODE_ENV === 'production' ||
+    !!process.env.VERCEL;
+
+  res.cookie('toolbox_session', sessionId, {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    ...(isHttps ? { partitioned: true } : {}),
+    maxAge: maxAgeMs,
+    path: '/'
+  });
+}
+
+function clearSessionCookie(req: Request, res: Response) {
+  const isHttps =
+    req.secure ||
+    req.headers['x-forwarded-proto'] === 'https' ||
+    process.env.NODE_ENV === 'production' ||
+    !!process.env.VERCEL;
+
+  res.clearCookie('toolbox_session', {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    ...(isHttps ? { partitioned: true } : {}),
+    path: '/'
+  });
+}
+
 function sanitizeUser(user: UserRecord) {
   return {
     id: user.id,
@@ -55,13 +88,17 @@ authRouter.post(
 
       if (!user) {
         // Detect if the system is uninitialized (0 super admins in database)
-        let superAdminCount = 0;
+        let superAdminCount = -1;
         try {
           const pool = db.getPool();
           const countRes = await pool.query("SELECT COUNT(*) AS count FROM users WHERE role = 'super_admin'");
           superAdminCount = parseInt(countRes.rows[0]?.count || '0', 10);
-        } catch {
-          superAdminCount = 0;
+        } catch (dbErr) {
+          console.error('[AUTH] Database query error during login check:', dbErr);
+          return res.status(503).json({
+            error: 'DatabaseUnavailable',
+            message: 'No pudimos conectar temporalmente con la base de datos. Intenta nuevamente en unos segundos.'
+          });
         }
 
         if (superAdminCount === 0) {
@@ -131,10 +168,20 @@ authRouter.post(
           const qrCodeDataUrl = await generateQrCodeDataUrl(totp.otpauthUrl);
           const recovery = generateRecoveryCodes(8);
 
-          pendingChallenges.set(tempToken, {
+          const challengeData = {
             tempToken,
             userId: user.id,
             expiresAt: now + 10 * 60 * 1000, // 10 minutes for setup
+            setupMode: true,
+            secret: totp.secret,
+            recoveryCodes: recovery.hashedCodes,
+            attempts: 0
+          };
+          pendingChallenges.set(tempToken, challengeData);
+          await db.saveAuthChallenge({
+            token: tempToken,
+            userId: user.id,
+            expiresAt: challengeData.expiresAt,
             setupMode: true,
             secret: totp.secret,
             recoveryCodes: recovery.hashedCodes,
@@ -153,10 +200,18 @@ authRouter.post(
         }
 
         // Standard 2FA requirement for Super Admin (NEVER SKIP!)
-        pendingChallenges.set(tempToken, {
+        const challengeData = {
           tempToken,
           userId: user.id,
           expiresAt: now + 5 * 60 * 1000, // 5 minutes
+          setupMode: false,
+          attempts: 0
+        };
+        pendingChallenges.set(tempToken, challengeData);
+        await db.saveAuthChallenge({
+          token: tempToken,
+          userId: user.id,
+          expiresAt: challengeData.expiresAt,
           setupMode: false,
           attempts: 0
         });
@@ -171,10 +226,18 @@ authRouter.post(
       // Normal User or Regular Admin (optional TOTP if enabled):
       if (user.totpEnabled && user.totpSecret) {
         const tempToken = crypto.randomBytes(32).toString('hex');
-        pendingChallenges.set(tempToken, {
+        const challengeData = {
           tempToken,
           userId: user.id,
           expiresAt: now + 5 * 60 * 1000,
+          setupMode: false,
+          attempts: 0
+        };
+        pendingChallenges.set(tempToken, challengeData);
+        await db.saveAuthChallenge({
+          token: tempToken,
+          userId: user.id,
+          expiresAt: challengeData.expiresAt,
           setupMode: false,
           attempts: 0
         });
@@ -194,12 +257,7 @@ authRouter.post(
       await db.saveUser(user);
 
       const settings = db.getData().settings;
-      res.cookie('toolbox_session', session.id, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: (settings.sessionTimeoutMinutes || 120) * 60 * 1000
-      });
+      setSessionCookie(req, res, session.id, (settings.sessionTimeoutMinutes || 120) * 60 * 1000);
 
       return res.json({
         success: true,
@@ -224,22 +282,53 @@ authRouter.post(
         return res.status(400).json({ error: 'Datos incompletos', message: 'Código y token temporal requeridos.' });
       }
 
-      const challenge = pendingChallenges.get(tempToken);
+      // Look up challenge in memory first, then PostgreSQL (critical for Vercel serverless)
+      let challenge = pendingChallenges.get(tempToken);
+      if (!challenge) {
+        const dbChallenge = await db.findAuthChallenge(tempToken);
+        if (dbChallenge) {
+          challenge = {
+            tempToken: dbChallenge.token,
+            userId: dbChallenge.userId,
+            expiresAt: dbChallenge.expiresAt,
+            setupMode: dbChallenge.setupMode,
+            secret: dbChallenge.secret,
+            recoveryCodes: dbChallenge.recoveryCodes,
+            attempts: dbChallenge.attempts
+          };
+        }
+      }
+
       if (!challenge || challenge.expiresAt < Date.now()) {
-        if (challenge) pendingChallenges.delete(tempToken);
+        if (challenge) {
+          pendingChallenges.delete(tempToken);
+          await db.deleteAuthChallenge(tempToken);
+        }
         return res.status(401).json({ error: 'SessionExpired', message: 'El tiempo para ingresar el segundo factor ha expirado. Inicia sesión nuevamente.' });
       }
 
       const user = await db.findUserById(challenge.userId);
       if (!user) {
         pendingChallenges.delete(tempToken);
+        await db.deleteAuthChallenge(tempToken);
         return res.status(401).json({ error: 'UserNotFound', message: 'Usuario no encontrado.' });
       }
 
       challenge.attempts = (challenge.attempts || 0) + 1;
+      await db.saveAuthChallenge({
+        token: tempToken,
+        userId: challenge.userId,
+        expiresAt: challenge.expiresAt,
+        setupMode: Boolean(challenge.setupMode),
+        secret: challenge.secret,
+        recoveryCodes: challenge.recoveryCodes,
+        attempts: challenge.attempts
+      });
+
       const data = db.getData();
       if (challenge.attempts > 5) {
         pendingChallenges.delete(tempToken);
+        await db.deleteAuthChallenge(tempToken);
         data.adminAlerts.unshift({
           id: `alt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           timestamp: Date.now(),
@@ -298,6 +387,7 @@ authRouter.post(
 
       // Success! Invalidate temp challenge
       pendingChallenges.delete(tempToken);
+      await db.deleteAuthChallenge(tempToken);
 
       // Create session
       const session = createSession(user, req);
@@ -314,12 +404,7 @@ authRouter.post(
         'success'
       );
 
-      res.cookie('toolbox_session', session.id, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: (data.settings.sessionTimeoutMinutes || 120) * 60 * 1000
-      });
+      setSessionCookie(req, res, session.id, (data.settings.sessionTimeoutMinutes || 120) * 60 * 1000);
 
       return res.json({
         success: true,
@@ -419,12 +504,7 @@ authRouter.post(
       await db.saveSession(session);
 
       const settings = db.getData().settings;
-      res.cookie('toolbox_session', session.id, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: (settings.sessionTimeoutMinutes || 120) * 60 * 1000
-      });
+      setSessionCookie(req, res, session.id, (settings.sessionTimeoutMinutes || 120) * 60 * 1000);
 
       return res.json({
         success: true,
@@ -453,21 +533,17 @@ authRouter.get('/me', (req: AuthenticatedRequest, res: Response) => {
 });
 
 // 6. Logout (Server-side session invalidation + cookie cleanup)
-authRouter.post('/logout', (req: AuthenticatedRequest, res: Response) => {
+authRouter.post('/logout', async (req: AuthenticatedRequest, res: Response) => {
   if (req.sessionRecord) {
     req.sessionRecord.isValid = false;
-    db.save();
+    await db.saveSession(req.sessionRecord);
 
     if (req.user?.role === 'super_admin' || req.user?.role === 'admin') {
       logAudit(req, 'admin_logout', 'auth/session', { sessionId: req.sessionRecord.id });
     }
   }
 
-  res.clearCookie('toolbox_session', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax'
-  });
+  clearSessionCookie(req, res);
 
   return res.json({ success: true, message: 'Sesión cerrada exitosamente.' });
 });
@@ -655,9 +731,11 @@ authRouter.get(
         needsBootstrap: superAdminCount === 0
       });
     } catch (err) {
-      console.warn('[BOOTSTRAP] Database check warning (falling back to needsBootstrap=true):', err);
-      return res.json({
-        needsBootstrap: true
+      console.warn('[BOOTSTRAP] Database check error:', err);
+      return res.status(503).json({
+        needsBootstrap: false,
+        error: 'DatabaseUnavailable',
+        message: 'La base de datos está despertando o no responde temporalmente.'
       });
     }
   }

@@ -154,6 +154,7 @@ CREATE TABLE IF NOT EXISTS system_settings (
   session_timeout_minutes INTEGER NOT NULL,
   max_login_attempts INTEGER NOT NULL,
   lockout_minutes INTEGER NOT NULL,
+  ad_config JSONB DEFAULT '{}'::jsonb,
   updated_at BIGINT NOT NULL
 );
 
@@ -167,6 +168,30 @@ CREATE TABLE IF NOT EXISTS feedback_and_reports (
   rating INTEGER,
   status TEXT NOT NULL,
   created_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS auth_challenges (
+  token TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  expires_at BIGINT NOT NULL,
+  setup_mode BOOLEAN NOT NULL DEFAULT FALSE,
+  secret TEXT,
+  recovery_codes JSONB NOT NULL DEFAULT '[]'::jsonb,
+  attempts INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS support_tickets (
+  id TEXT PRIMARY KEY,
+  ticket_code TEXT NOT NULL UNIQUE,
+  user_id TEXT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open',
+  replies JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at BIGINT NOT NULL,
+  updated_at BIGINT NOT NULL
 );
 `;
 
@@ -221,10 +246,16 @@ export function getDb(): DbInstance {
     return dbInstance;
   }
 
-  // Check DATABASE_URL first; if valid, prefer it over POSTGRES_URL
+  // Check DATABASE_URL first; if valid, prefer it over POSTGRES_URL and non-pooling fallbacks
   let databaseUrl = sanitizeDatabaseUrl(process.env.DATABASE_URL);
   if (!databaseUrl) {
     databaseUrl = sanitizeDatabaseUrl(process.env.POSTGRES_URL);
+  }
+  if (!databaseUrl) {
+    databaseUrl = sanitizeDatabaseUrl(process.env.POSTGRES_URL_NON_POOLING);
+  }
+  if (!databaseUrl) {
+    databaseUrl = sanitizeDatabaseUrl(process.env.DATABASE_URL_UNPOOLED);
   }
 
   // Fallback to read from .env if running in Node and process.env is missing it
@@ -255,7 +286,7 @@ export function getDb(): DbInstance {
       ssl: databaseUrl.includes('localhost') || databaseUrl.includes('127.0.0.1') ? false : { rejectUnauthorized: false },
       max: process.env.VERCEL ? 5 : 10,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 10000
+      connectionTimeoutMillis: 15000
     });
 
     pool.on('error', (err) => {
@@ -306,9 +337,12 @@ export async function initializeDatabaseSchema(pool: any): Promise<void> {
   schemaPromise = (async () => {
     try {
       await pool.query('SELECT 1 FROM users LIMIT 1');
+      await pool.query('SELECT 1 FROM auth_challenges LIMIT 1');
+      await pool.query('SELECT 1 FROM support_tickets LIMIT 1');
+      await pool.query('SELECT ad_config FROM system_settings LIMIT 1');
       return;
     } catch {
-      // Table does not exist yet; continue to run DDL
+      // One or more tables or columns are missing; continue to run idempotent DDL
     }
 
     try {
@@ -326,6 +360,11 @@ export async function initializeDatabaseSchema(pool: any): Promise<void> {
           }
           console.warn('[POSTGRES] Notice on DDL statement execution:', stmtErr?.message);
         }
+      }
+      try {
+        await pool.query("ALTER TABLE system_settings ADD COLUMN IF NOT EXISTS ad_config JSONB DEFAULT '{}'::jsonb");
+      } catch {
+        // Ignore if database engine already created column or handles schema separately
       }
       console.log('[POSTGRES] Schema tables verified and initialized successfully.');
     } catch (err: any) {

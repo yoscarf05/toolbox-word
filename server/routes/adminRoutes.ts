@@ -474,35 +474,71 @@ adminRouter.get('/tools', (req: AuthenticatedRequest, res: Response) => {
     const events = data.analyticsEvents.filter(
       (e) => e.toolSlug === t.slug && e.timestamp >= sevenDaysAgo
     );
-    const uses = events.length;
-    const successes = events.filter((e) => e.status === 'success').length;
-    const failures = events.filter((e) => e.status === 'failed').length;
+    const executionEvents = events.filter(
+      (e) =>
+        e.type === 'conversion_success' ||
+        e.type === 'conversion_failed' ||
+        e.type === 'citation_generated' ||
+        e.type === 'error' ||
+        e.status === 'failed'
+    );
+    const uses = executionEvents.length > 0 ? executionEvents.length : events.length;
+    const failedEvents = events.filter((e) => e.status === 'failed' || e.type === 'conversion_failed' || e.type === 'error');
+    const failures = failedEvents.length;
+    const successes = Math.max(0, uses - failures);
+
+    const recentErrors = data.systemErrors
+      .filter((e) => e.tool === t.slug && e.status !== 'resolved' && e.status !== 'ignored')
+      .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
+      .slice(0, 5)
+      .map((e) => ({
+        id: e.id,
+        errorType: e.errorType,
+        technicalMessage: e.technicalMessage,
+        browser: e.browser || 'Desconocido',
+        frequency: e.frequency,
+        lastSeenAt: e.lastSeenAt,
+        status: e.status
+      }));
 
     const durations = events.filter((e) => typeof e.durationMs === 'number').map((e) => e.durationMs!);
-    const avgDurationMs = durations.length > 0 ? Math.round(durations.reduce((a, b) => a + b, 0) / durations.length) : null;
+    const avgDurationMs =
+      durations.length > 0
+        ? Math.round(durations.reduce((a, b) => a + b, 0) / durations.length)
+        : 0;
 
     const lastEvent = events[events.length - 1];
-    const lastErrorEvent = [...events].reverse().find((e) => e.status === 'failed');
+    const lastErrorEvent = failedEvents[failedEvents.length - 1];
 
-    const failureRate = uses > 0 ? (failures / uses) * 100 : 0;
-    let healthStatus: 'operational' | 'warning' | 'degraded' = 'operational';
-    if (failureRate > 10) healthStatus = 'degraded';
-    else if (failureRate > 2) healthStatus = 'warning';
+    const successRate = uses > 0 ? Math.round((successes / uses) * 100) : 100;
+    let status: 'operational' | 'degraded' | 'failing' = 'operational';
+    if (failures > 0 && successRate < 70) {
+      status = 'failing';
+    } else if (failures > 0 || recentErrors.length > 0) {
+      status = successRate < 90 ? 'degraded' : recentErrors.length >= 3 ? 'degraded' : 'operational';
+    }
 
     return {
       id: t.id,
       slug: t.slug,
       name: t.name.es,
+      category: t.categoryId,
       categoryId: t.categoryId,
-      healthStatus,
+      status,
+      healthStatus: status,
+      enabled: true,
+      active: true,
       totalUses: uses,
+      successfulUses: successes,
+      failedUses: failures,
       successCount: successes,
       failureCount: failures,
-      successRatePct: uses > 0 ? Math.round((successes / uses) * 100) : 100,
+      successRate,
+      successRatePct: successRate,
       avgDurationMs,
       lastUsedAt: lastEvent ? lastEvent.timestamp : null,
-      lastErrorAt: lastErrorEvent ? lastErrorEvent.timestamp : null,
-      active: true
+      lastErrorAt: lastErrorEvent ? lastErrorEvent.timestamp : recentErrors[0]?.lastSeenAt || null,
+      recentErrors
     };
   });
 
@@ -719,6 +755,12 @@ const handleSettingsUpdate = (req: AuthenticatedRequest, res: Response) => {
 
   const {
     adsEnabled,
+    adProvider,
+    adsenseClientId,
+    adsenseSlotId,
+    ethicalAdsPublisher,
+    carbonServeId,
+    carbonPlacement,
     maintenanceMode,
     globalBannerText,
     bannerEnabled,
@@ -728,6 +770,27 @@ const handleSettingsUpdate = (req: AuthenticatedRequest, res: Response) => {
   } = req.body;
 
   if (typeof adsEnabled === 'boolean') data.settings.adsEnabled = adsEnabled;
+  if (typeof adProvider === 'string' && ['adsense', 'ethicalads', 'carbon', 'both'].includes(adProvider)) {
+    data.settings.adProvider = adProvider as 'adsense' | 'ethicalads' | 'carbon' | 'both';
+  }
+  if (typeof adsenseClientId === 'string') {
+    const cleanClient = adsenseClientId.trim().slice(0, 64);
+    if (!cleanClient || /^ca-pub-\d{10,20}$/.test(cleanClient)) {
+      data.settings.adsenseClientId = cleanClient || 'ca-pub-1281772257761582';
+    }
+  }
+  if (typeof adsenseSlotId === 'string') {
+    data.settings.adsenseSlotId = adsenseSlotId.trim().replace(/\D/g, '').slice(0, 20);
+  }
+  if (typeof ethicalAdsPublisher === 'string') {
+    data.settings.ethicalAdsPublisher = ethicalAdsPublisher.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  }
+  if (typeof carbonServeId === 'string') {
+    data.settings.carbonServeId = carbonServeId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  }
+  if (typeof carbonPlacement === 'string') {
+    data.settings.carbonPlacement = carbonPlacement.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  }
   if (typeof maintenanceMode === 'boolean') data.settings.maintenanceMode = maintenanceMode;
   if (typeof globalBannerText === 'string') data.settings.globalBannerText = globalBannerText.slice(0, 200);
   if (typeof bannerEnabled === 'boolean') data.settings.bannerEnabled = bannerEnabled;
@@ -995,6 +1058,7 @@ adminRouter.get('/sessions/my', (req: AuthenticatedRequest, res: Response) => {
       device: s.device,
       browser: s.browser,
       os: s.os,
+      userAgent: s.userAgent || '',
       ip: s.ip,
       createdAt: s.createdAt,
       lastActivityAt: s.lastActivityAt,
@@ -1378,9 +1442,10 @@ adminRouter.post('/change-requests/:id/rollback', requireSuperAdmin, (req: Authe
 });
 
 // 23. Toggle Tool Status (Critical action)
-adminRouter.post('/tools/:slug/status', (req: AuthenticatedRequest, res: Response) => {
+const handleToolStatusToggle = (req: AuthenticatedRequest, res: Response) => {
   const { slug } = req.params;
-  const { active, reason } = req.body;
+  const activeValue = typeof req.body?.active === 'boolean' ? req.body.active : Boolean(req.body?.enabled);
+  const { reason } = req.body || {};
   const targetResource = `tool/${slug}`;
   const authToken = req.headers['x-change-authorization-token'] as string;
 
@@ -1390,14 +1455,14 @@ adminRouter.post('/tools/:slug/status', (req: AuthenticatedRequest, res: Respons
         req.user!,
         'tool_toggle_status',
         targetResource,
-        { slug, active },
+        { slug, active: activeValue },
         reason
       );
       logAudit(req, 'change_request_created', targetResource, {
         requestId: cr.id,
         action: cr.action,
         slug,
-        active
+        active: activeValue
       });
       return res.status(202).json({
         authorizationRequired: true,
@@ -1412,10 +1477,10 @@ adminRouter.post('/tools/:slug/status', (req: AuthenticatedRequest, res: Respons
         authToken,
         'tool_toggle_status',
         targetResource,
-        { slug, active },
+        { slug, active: activeValue },
         req.user!
       );
-      request.checkpointData = { slug, oldActive: !active };
+      request.checkpointData = { slug, oldActive: !activeValue };
       db.save();
     } catch (err: any) {
       return res.status(403).json({
@@ -1433,9 +1498,18 @@ adminRouter.post('/tools/:slug/status', (req: AuthenticatedRequest, res: Respons
     }
   }
 
-  logAudit(req, 'tool_status_updated', targetResource, { slug, active });
-  return res.json({ success: true, slug, active, message: `Herramienta ${slug} actualizada a ${active ? 'activa' : 'inactiva'}.` });
-});
+  logAudit(req, 'tool_status_updated', targetResource, { slug, active: activeValue });
+  return res.json({
+    success: true,
+    slug,
+    active: activeValue,
+    enabled: activeValue,
+    message: `Herramienta ${slug} actualizada a ${activeValue ? 'activa' : 'inactiva'}.`
+  });
+};
+
+adminRouter.post('/tools/:slug/status', handleToolStatusToggle);
+adminRouter.patch('/tools/:slug/status', handleToolStatusToggle);
 
 // 24. Purge sensitive records (Audit logs: Super Admin ONLY. System errors: Admin with auth)
 adminRouter.post('/data/purge', (req: AuthenticatedRequest, res: Response) => {
@@ -1517,3 +1591,107 @@ adminRouter.post('/data/purge', (req: AuthenticatedRequest, res: Response) => {
 
   return res.status(400).json({ error: 'InvalidType', message: 'Tipo de purga inválido.' });
 });
+
+// 25. Support Tickets Inbox (Admin & Super Admin)
+adminRouter.get('/support/tickets', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const statusFilter = typeof req.query.status === 'string' ? req.query.status : 'all';
+    const searchQ = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+
+    let tickets = await db.listSupportTickets();
+    const openCount = tickets.filter((t) => t.status === 'open' || t.status === 'in_progress').length;
+
+    if (statusFilter && statusFilter !== 'all') {
+      tickets = tickets.filter((t) => t.status === statusFilter);
+    }
+
+    if (searchQ) {
+      tickets = tickets.filter(
+        (t) =>
+          t.ticketCode.toLowerCase().includes(searchQ) ||
+          t.name.toLowerCase().includes(searchQ) ||
+          t.email.toLowerCase().includes(searchQ) ||
+          t.subject.toLowerCase().includes(searchQ) ||
+          t.message.toLowerCase().includes(searchQ)
+      );
+    }
+
+    return res.json({ success: true, tickets, openCount });
+  } catch (err) {
+    console.error('[ADMIN-SUPPORT] Failed to fetch tickets:', err);
+    return res.status(500).json({ error: 'InternalServerError', message: 'No se pudieron cargar los tickets de soporte.' });
+  }
+});
+
+adminRouter.post('/support/tickets/:id/reply', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const ticket = await db.findSupportTicketById(req.params.id);
+    if (!ticket) {
+      return res.status(404).json({ error: 'NotFound', message: 'Ticket no encontrado.' });
+    }
+
+    const { message, supportName, status } = req.body || {};
+    const cleanMessage = typeof message === 'string' ? message.trim().slice(0, 4000) : '';
+    if (!cleanMessage || cleanMessage.length < 2) {
+      return res.status(400).json({ error: 'ValidationError', message: 'Escribe una respuesta antes de enviar.' });
+    }
+
+    const senderName =
+      typeof supportName === 'string' && supportName.trim().length > 0
+        ? supportName.trim().slice(0, 80)
+        : 'Soporte ToolBox Word';
+
+    const nextStatus = ['open', 'in_progress', 'answered', 'closed'].includes(status)
+      ? status
+      : 'answered';
+
+    const now = Date.now();
+    ticket.replies.push({
+      id: `rep_${now}_${Math.random().toString(36).slice(2, 8)}`,
+      senderRole: 'support',
+      senderName,
+      message: cleanMessage,
+      createdAt: now
+    });
+    ticket.status = nextStatus;
+    ticket.updatedAt = now;
+
+    await db.saveSupportTicket(ticket);
+
+    logAudit(req, 'support_ticket_replied', `support/${ticket.ticketCode}`, {
+      ticketId: ticket.id,
+      senderName,
+      status: nextStatus
+    });
+
+    return res.json({ success: true, ticket, message: 'Respuesta enviada correctamente.' });
+  } catch (err) {
+    console.error('[ADMIN-SUPPORT] Failed to reply ticket:', err);
+    return res.status(500).json({ error: 'InternalServerError', message: 'No se pudo enviar la respuesta.' });
+  }
+});
+
+adminRouter.patch('/support/tickets/:id/status', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const ticket = await db.findSupportTicketById(req.params.id);
+    if (!ticket) {
+      return res.status(404).json({ error: 'NotFound', message: 'Ticket no encontrado.' });
+    }
+
+    const { status } = req.body || {};
+    if (!['open', 'in_progress', 'answered', 'closed'].includes(status)) {
+      return res.status(400).json({ error: 'ValidationError', message: 'Estado de ticket inválido.' });
+    }
+
+    ticket.status = status;
+    ticket.updatedAt = Date.now();
+    await db.saveSupportTicket(ticket);
+
+    logAudit(req, 'support_ticket_status_updated', `support/${ticket.ticketCode}`, { status });
+    return res.json({ success: true, ticket });
+  } catch (err) {
+    console.error('[ADMIN-SUPPORT] Failed updating ticket status:', err);
+    return res.status(500).json({ error: 'InternalServerError', message: 'No se pudo actualizar el estado del ticket.' });
+  }
+});
+

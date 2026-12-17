@@ -22,6 +22,7 @@ import {
 } from './components/LegalPages';
 import { TOOLS } from './data/tools';
 import { TOOL_COMPONENTS } from './tools';
+import { fetchPublicAdConfig } from './components/AdComponents';
 import { ArrowLeft, Home, Wrench } from 'lucide-react';
 
 export default function App() {
@@ -71,6 +72,11 @@ export default function App() {
     mediaQuery.addEventListener('change', listener);
     return () => mediaQuery.removeEventListener('change', listener);
   }, [theme]);
+
+  // Synchronize global ad state (including Google Auto Ads visibility) on mount
+  useEffect(() => {
+    fetchPublicAdConfig();
+  }, []);
 
   // Persist language
   const handleLanguageChange = (newLang: Language) => {
@@ -291,6 +297,7 @@ export default function App() {
           isOpen={isSearchOpen}
           onClose={() => setIsSearchOpen(false)}
           lang={lang}
+          onSelectTool={(slug) => navigate(`/tool/${slug}`)}
           onNavigate={navigate}
         />
 

@@ -18,9 +18,11 @@ import {
 interface SessionItem {
   id: string;
   ip: string;
-  userAgent: string;
+  userAgent?: string;
+  device?: string;
   createdAt: number;
-  lastActiveAt: number;
+  lastActivityAt?: number;
+  lastActiveAt?: number;
   isCurrent: boolean;
   browser?: string;
   os?: string;
@@ -224,7 +226,8 @@ export const AdminSessions: React.FC = () => {
             >
               <div className="flex items-start gap-3">
                 <div className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-2xs">
-                  {s.userAgent.toLowerCase().includes('mobile') ? (
+                  {((s.userAgent || s.device || '').toLowerCase().includes('mobile') ||
+                    (s.device || '').toLowerCase().includes('móvil')) ? (
                     <Smartphone className="w-5 h-5" />
                   ) : (
                     <Laptop className="w-5 h-5" />
@@ -233,7 +236,7 @@ export const AdminSessions: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-xs font-bold text-slate-900 dark:text-white">
-                      {s.browser || 'Navegador'} en {s.os || 'Dispositivo'}
+                      {s.browser || 'Navegador'} en {s.os || s.device || 'Dispositivo'}
                     </p>
                     {s.isCurrent && (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
@@ -245,7 +248,7 @@ export const AdminSessions: React.FC = () => {
                     IP: {s.ip} • Iniciada: {new Date(s.createdAt).toLocaleString()}
                   </p>
                   <p className="text-[10px] text-slate-500 mt-0.5">
-                    Última actividad: {new Date(s.lastActiveAt).toLocaleTimeString()}
+                    Última actividad: {new Date(s.lastActivityAt ?? s.lastActiveAt ?? s.createdAt).toLocaleTimeString()}
                   </p>
                 </div>
               </div>

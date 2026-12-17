@@ -6,9 +6,13 @@ import { initializeSuperAdmin } from './auth';
 import { authRouter } from './routes/authRoutes';
 import { analyticsRouter } from './routes/analyticsRoutes';
 import { adminRouter } from './routes/adminRoutes';
+import { supportRouter } from './routes/supportRoutes';
 
 export function createApp() {
   const app = express();
+
+  // Trust Vercel / reverse-proxy headers (X-Forwarded-Proto, X-Forwarded-For)
+  app.set('trust proxy', 1);
 
   // Standard middleware
   app.use(express.json({ limit: '10mb' }));
@@ -50,6 +54,29 @@ export function createApp() {
 
   app.use('/api/admin', adminRouter);
   app.use('/admin', adminRouter);
+
+  app.use('/api/support', supportRouter);
+  app.use('/support', supportRouter);
+
+  // Public site display & advertising configuration (non-sensitive fields only)
+  const publicConfigHandler = (_req: express.Request, res: express.Response) => {
+    const s = db.getData().settings;
+    return res.json({
+      adsEnabled: Boolean(s.adsEnabled),
+      adProvider: s.adProvider || 'adsense',
+      adsenseClientId: s.adsenseClientId || 'ca-pub-1281772257761582',
+      adsenseSlotId: s.adsenseSlotId || '',
+      ethicalAdsPublisher: s.ethicalAdsPublisher || '',
+      carbonServeId: s.carbonServeId || '',
+      carbonPlacement: s.carbonPlacement || '',
+      bannerEnabled: Boolean(s.bannerEnabled),
+      globalBannerText: s.globalBannerText || '',
+      maintenanceMode: Boolean(s.maintenanceMode),
+      updatedAt: s.updatedAt
+    });
+  };
+  app.get('/api/config/public', publicConfigHandler);
+  app.get('/config/public', publicConfigHandler);
 
   // Metadata Extractor API (Available in both local & production serverless)
   app.get('/api/extract-metadata', async (req, res) => {
