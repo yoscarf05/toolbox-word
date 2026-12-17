@@ -19,19 +19,22 @@ export function createApp() {
   app.use(cookieParser());
 
   // Ensure DB ready on cold starts
+  let superAdminChecked = false;
   app.use(async (req, res, next) => {
     try {
       await db.ensureReady();
+      if (!superAdminChecked) {
+        superAdminChecked = true;
+        initializeSuperAdmin();
+      }
     } catch (err) {
+      (req as any)._dbInitError = err;
       console.error('[SERVER] Failed to await db readiness:', err);
     }
     next();
   });
 
   app.use(resolveSession);
-
-  // Check super admin status
-  initializeSuperAdmin();
 
   // API Health Check
   const healthHandler = (req: express.Request, res: express.Response) => {

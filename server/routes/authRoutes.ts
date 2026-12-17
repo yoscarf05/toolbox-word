@@ -77,7 +77,18 @@ authRouter.post(
   rateLimiter({ windowMs: 60000, max: 10, actionName: 'auth_login', message: 'Demasiados intentos de inicio de sesión.' }),
   async (req: Request, res: Response) => {
     try {
-      const { email, password } = req.body;
+      try {
+        if ((req as any)._dbInitError) throw (req as any)._dbInitError;
+        await db.ensureReady();
+      } catch (dbInitErr) {
+        console.error('[AUTH] Database readiness error on login:', dbInitErr);
+        return res.status(503).json({
+          error: 'DatabaseUnavailable',
+          message: 'No pudimos conectar temporalmente con la base de datos. Intenta nuevamente en unos segundos.'
+        });
+      }
+
+      const { email, password } = req.body || {};
       if (!email || !password) {
         return res.status(400).json({ error: 'Credenciales incompletas', message: 'Por favor ingresa correo y contraseña.' });
       }
@@ -277,7 +288,18 @@ authRouter.post(
   rateLimiter({ windowMs: 60000, max: 10, actionName: 'auth_verify_2fa', message: 'Demasiados intentos de verificación 2FA.' }),
   async (req: Request, res: Response) => {
     try {
-      const { tempToken, code } = req.body;
+      try {
+        if ((req as any)._dbInitError) throw (req as any)._dbInitError;
+        await db.ensureReady();
+      } catch (dbInitErr) {
+        console.error('[AUTH] Database readiness error on verify-2fa:', dbInitErr);
+        return res.status(503).json({
+          error: 'DatabaseUnavailable',
+          message: 'No pudimos conectar temporalmente con la base de datos. Intenta nuevamente en unos segundos.'
+        });
+      }
+
+      const { tempToken, code } = req.body || {};
       if (!tempToken || !code) {
         return res.status(400).json({ error: 'Datos incompletos', message: 'Código y token temporal requeridos.' });
       }
@@ -425,7 +447,7 @@ authRouter.post(
   rateLimiter({ windowMs: 60000, max: 5, actionName: 'auth_reauth', message: 'Demasiados intentos de reautenticación.' }),
   async (req: AuthenticatedRequest, res: Response) => {
     try {
-      const { password, totpCode } = req.body;
+      const { password, totpCode } = req.body || {};
       const user = req.user!;
 
       if (!password) {
@@ -470,7 +492,18 @@ authRouter.post(
   rateLimiter({ windowMs: 60000, max: 5, actionName: 'auth_register', message: 'Límite de registros alcanzado temporalmente.' }),
   async (req: Request, res: Response) => {
     try {
-      const { name, email, password } = req.body;
+      try {
+        if ((req as any)._dbInitError) throw (req as any)._dbInitError;
+        await db.ensureReady();
+      } catch (dbInitErr) {
+        console.error('[AUTH] Database readiness error on register:', dbInitErr);
+        return res.status(503).json({
+          error: 'DatabaseUnavailable',
+          message: 'No pudimos conectar temporalmente con la base de datos. Intenta nuevamente en unos segundos.'
+        });
+      }
+
+      const { name, email, password } = req.body || {};
       if (!email || !password) {
         return res.status(400).json({ error: 'MissingFields', message: 'Correo y contraseña requeridos.' });
       }
@@ -569,21 +602,21 @@ authRouter.get('/sessions', requireAuth, (req: AuthenticatedRequest, res: Respon
   return res.json({ sessions: userSessions });
 });
 
-authRouter.delete('/sessions/:id', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+authRouter.delete('/sessions/:id', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   const targetId = req.params.id;
   const data = db.getData();
   const session = data.sessions.find((s) => s.id === targetId && s.userId === req.user!.id);
 
   if (session) {
     session.isValid = false;
-    db.save();
+    await db.saveSession(session);
     logAudit(req, 'session_revoked', 'auth/session', { targetSessionId: targetId });
   }
 
   return res.json({ success: true, message: 'Sesión revocada correctamente.' });
 });
 
-authRouter.post('/sessions/revoke-others', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+authRouter.post('/sessions/revoke-others', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   const data = db.getData();
   const currentId = req.sessionRecord!.id;
   let count = 0;
@@ -591,10 +624,10 @@ authRouter.post('/sessions/revoke-others', requireAuth, (req: AuthenticatedReque
   for (const s of data.sessions) {
     if (s.userId === req.user!.id && s.id !== currentId && s.isValid) {
       s.isValid = false;
+      await db.saveSession(s);
       count++;
     }
   }
-  db.save();
 
   logAudit(req, 'revoke_other_sessions', 'auth/session', { revokedCount: count });
   return res.json({ success: true, count, message: `${count} sesiones cerradas.` });
@@ -606,14 +639,13 @@ authRouter.post(
   rateLimiter({ windowMs: 15 * 60 * 1000, max: 5, actionName: 'auth_forgot_password', message: 'Demasiadas solicitudes de recuperación. Intenta más tarde.' }),
   async (req: Request, res: Response) => {
     try {
-      const { email } = req.body;
+      const { email } = req.body || {};
       if (!email || typeof email !== 'string') {
         return res.status(400).json({ error: 'MissingEmail', message: 'Ingresa un correo electrónico válido.' });
       }
 
       const cleanEmail = email.trim().toLowerCase();
-      const data = db.getData();
-      const user = data.users.find((u) => u.email.toLowerCase() === cleanEmail);
+      const user = await db.findUserByEmail(cleanEmail);
 
       if (user && user.status !== 'blocked') {
         // Generate single-use secure cryptographic token
@@ -622,7 +654,7 @@ authRouter.post(
 
         user.resetPasswordTokenHash = tokenHash;
         user.resetPasswordExpiresAt = Date.now() + 60 * 60 * 1000; // 1 hour expiration
-        db.save();
+        await db.saveUser(user);
 
         console.log(`[AUTH-RECOVERY] Password recovery token generated for account. Expiration: 1 hour.`);
       }
@@ -644,7 +676,8 @@ authRouter.post(
   rateLimiter({ windowMs: 15 * 60 * 1000, max: 5, actionName: 'auth_reset_password', message: 'Demasiados intentos. Espera unos minutos.' }),
   async (req: Request, res: Response) => {
     try {
-      const { token, newPassword } = req.body;
+      await db.ensureReady();
+      const { token, newPassword } = req.body || {};
 
       if (!token || typeof token !== 'string' || !newPassword || typeof newPassword !== 'string') {
         return res.status(400).json({
@@ -691,15 +724,15 @@ authRouter.post(
       // Reset any prior failed login attempts and unlock
       user.failedLoginAttempts = 0;
       user.lockedUntil = undefined;
+      await db.saveUser(user);
 
       // Invalidate ALL prior active sessions for this user across all devices
       for (const s of data.sessions) {
-        if (s.userId === user.id) {
+        if (s.userId === user.id && s.isValid) {
           s.isValid = false;
+          await db.saveSession(s);
         }
       }
-
-      db.save();
 
       return res.json({
         success: true,
@@ -720,8 +753,9 @@ authRouter.post(
 authRouter.get(
   '/bootstrap-status',
   rateLimiter({ windowMs: 60000, max: 30, actionName: 'auth_bootstrap_status' }),
-  async (_req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     try {
+      if ((req as any)._dbInitError) throw (req as any)._dbInitError;
       await db.ensureReady();
       const pool = db.getPool();
       const checkRes = await pool.query("SELECT COUNT(*) AS count FROM users WHERE role = 'super_admin'");
@@ -789,7 +823,7 @@ authRouter.post(
       }
 
       // Validate input parameters (ONLY name, email, password are accepted)
-      const { name, email, password } = req.body;
+      const { name, email, password } = req.body || {};
 
       if (!name || typeof name !== 'string' || !name.trim()) {
         await client.query('ROLLBACK');

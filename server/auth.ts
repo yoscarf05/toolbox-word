@@ -16,10 +16,18 @@ export function hashPassword(password: string, salt?: string): { hash: string; s
 }
 
 export function verifyPassword(password: string, hash: string, salt: string): boolean {
+  if (!password || !hash || !salt) {
+    return false;
+  }
   const computedHash = crypto
     .pbkdf2Sync(password, salt, HASH_ITERATIONS, KEY_LENGTH, DIGEST)
     .toString('hex');
-  return crypto.timingSafeEqual(Buffer.from(computedHash), Buffer.from(hash));
+  const a = Buffer.from(computedHash);
+  const b = Buffer.from(hash);
+  if (a.length !== b.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(a, b);
 }
 
 export function hashRecoveryCode(code: string): string {
@@ -130,7 +138,6 @@ export function createSession(
   };
 
   db.getData().sessions.push(session);
-  db.save();
   return session;
 }
 

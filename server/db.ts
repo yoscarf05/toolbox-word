@@ -48,11 +48,6 @@ class PostgresDatabase {
 
     const { pool } = getDb();
     this.pool = pool;
-
-    // Initiate initialization and database sync
-    this.initPromise = this.init().catch((err) => {
-      console.error('[POSTGRES-DB] Fatal initialization error:', err);
-    });
   }
 
   private getDefaultSchema(): DatabaseSchema {
@@ -136,12 +131,13 @@ class PostgresDatabase {
         }
       }
 
-      // Load all tables into memory cache
-      await this.syncFromPostgres();
+      // Load all tables into memory cache (throw on failure so failed cold starts retry cleanly)
+      await this.syncFromPostgres(true);
       this.isInitialized = true;
       console.log('[POSTGRES-DB] PostgreSQL Database service initialized and ready.');
     } catch (err) {
       console.error('[POSTGRES-DB] Error during PostgreSQL initialization:', err);
+      this.isInitialized = false;
       this.initPromise = null;
       throw err;
     }
@@ -151,13 +147,14 @@ class PostgresDatabase {
     if (this.isInitialized) return;
     if (!this.initPromise) {
       this.initPromise = this.init().catch((err) => {
-        console.error('[POSTGRES-DB] Retry initialization error:', err);
+        this.initPromise = null;
+        throw err;
       });
     }
     await this.initPromise;
   }
 
-  public async syncFromPostgres(): Promise<void> {
+  public async syncFromPostgres(throwOnError = false): Promise<void> {
     try {
       // 1. Settings
       const setRes = await this.pool.query("SELECT * FROM system_settings WHERE id = 'singleton'");
@@ -317,6 +314,9 @@ class PostgresDatabase {
       }
     } catch (err) {
       console.error('[POSTGRES-DB] Error reading from PostgreSQL tables:', err);
+      if (throwOnError) {
+        throw err;
+      }
     }
   }
 

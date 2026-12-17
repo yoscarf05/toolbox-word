@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 import { Pool as PgPool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from './schema';
@@ -14,9 +15,9 @@ let dbInstance: DbInstance | null = null;
 
 function createInMemoryPool(): any {
   try {
-    // Lazy load pg-mem only if fallback is needed
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { newDb } = require('pg-mem');
+    // Lazy load pg-mem only if fallback is needed (compatible with both CJS and ESM)
+    const loader = typeof require === 'function' ? require : createRequire(import.meta.url);
+    const { newDb } = loader('pg-mem');
     const memDb = newDb();
     const pgAdapter = memDb.adapters.createPg();
     return new pgAdapter.Pool();
@@ -247,15 +248,19 @@ export function getDb(): DbInstance {
   }
 
   // Check DATABASE_URL first; if valid, prefer it over POSTGRES_URL and non-pooling fallbacks
-  let databaseUrl = sanitizeDatabaseUrl(process.env.DATABASE_URL);
-  if (!databaseUrl) {
-    databaseUrl = sanitizeDatabaseUrl(process.env.POSTGRES_URL);
-  }
-  if (!databaseUrl) {
-    databaseUrl = sanitizeDatabaseUrl(process.env.POSTGRES_URL_NON_POOLING);
-  }
-  if (!databaseUrl) {
-    databaseUrl = sanitizeDatabaseUrl(process.env.DATABASE_URL_UNPOOLED);
+  const envCandidates = [
+    process.env.DATABASE_URL,
+    process.env.POSTGRES_URL,
+    process.env.POSTGRES_PRISMA_URL,
+    process.env.POSTGRES_URL_NON_POOLING,
+    process.env.DATABASE_URL_UNPOOLED,
+    process.env.NEON_DATABASE_URL
+  ];
+
+  let databaseUrl: string | undefined;
+  for (const candidate of envCandidates) {
+    databaseUrl = sanitizeDatabaseUrl(candidate);
+    if (databaseUrl) break;
   }
 
   // Fallback to read from .env if running in Node and process.env is missing it
@@ -285,8 +290,9 @@ export function getDb(): DbInstance {
       connectionString: databaseUrl,
       ssl: databaseUrl.includes('localhost') || databaseUrl.includes('127.0.0.1') ? false : { rejectUnauthorized: false },
       max: process.env.VERCEL ? 5 : 10,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 15000
+      idleTimeoutMillis: process.env.VERCEL ? 10000 : 30000,
+      connectionTimeoutMillis: process.env.VERCEL ? 5500 : 15000,
+      ...(process.env.VERCEL ? { query_timeout: 7500 } : {})
     });
 
     pool.on('error', (err) => {
@@ -341,7 +347,18 @@ export async function initializeDatabaseSchema(pool: any): Promise<void> {
       await pool.query('SELECT 1 FROM support_tickets LIMIT 1');
       await pool.query('SELECT ad_config FROM system_settings LIMIT 1');
       return;
-    } catch {
+    } catch (probeErr: any) {
+      const code = probeErr?.code || '';
+      const msg = String(probeErr?.message || '').toLowerCase();
+      const isSchemaMissing =
+        code === '42P01' ||
+        code === '42703' ||
+        msg.includes('does not exist') ||
+        msg.includes('no existe');
+      if (!isSchemaMissing) {
+        schemaPromise = null;
+        throw probeErr;
+      }
       // One or more tables or columns are missing; continue to run idempotent DDL
     }
 
